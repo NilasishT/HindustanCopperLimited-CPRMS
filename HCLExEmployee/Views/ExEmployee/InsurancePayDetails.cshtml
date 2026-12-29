@@ -1,0 +1,467 @@
+﻿@model IEnumerable<HCLExEmployee.Models.VW_ExEmployeeBeneficiary>
+@{
+    ViewBag.Title = "Insurance Payment Details";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+<style type="text/css">
+    .text {
+        display: block;
+        width: 100%;
+        padding: 4px 12px;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.44;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .form-group {
+        margin-bottom: 0px;
+    }
+
+    .col-lg-6 {
+        font-size: 15px;
+    }
+
+    .tabletext {
+        font-size: 15px;
+    }
+
+    tr {
+        height: 40px;
+    }
+</style>
+@using (Html.BeginForm("InsurancePayDetails", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row" style="z-index: 1; position: relative">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 2px #6f3706;">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size:25px; color:#6f3706;">
+                                        <b>Insurance Details </b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 self">
+                        <div class="well bs-component" style="text-align: center;margin-top:15px;">
+                            @foreach (var item in Model)
+                            {
+                                if (item.strRelation == "Self" && (item.strPremiumStatus == "Both Self and Spouse" || item.strPremiumStatus == "Single Premium( Self Only)"))
+                                { 
+                                 <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Beneficiary Name :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strBeneficiaryName</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Ex-Employee Code :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                <span class="text">@item.strEmployeeCode</span>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Relation :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                <span class="text">@item.strRelation</span>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Gender :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                <span class="text">@item.strSex</span>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Age :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                @if (@item.strRelation == "Self")
+                                                {
+                                                    <span class="text">@ViewBag.AgeEMP</span>
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Mobile Number :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                <span class="text">@item.strMobile</span>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="form-horizontal">
+                                    <fieldset>
+                                        <label class="col-lg-6 control-label">
+                                            Email Id :
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-4">
+                                                <span class="text">@item.strEmail</span>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                @*}*@
+                                <fieldset>
+                                    <div class="form-group" style="padding-top: 50px; padding-bottom: 50px">
+                                        <label>
+                                        </label>
+                                        <div class="col-lg-12">
+                                            <center>
+                                                <table class="tabletext" border="2" style="text-align: center; width: 80%">
+                                                    <tr>
+                                                        <td class="col-lg-2">
+                                                            <b>Financial Year</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>BIDR Name</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Premium Amount(Rs.)</b>
+                                                        </td>
+
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>
+                                                            @item.strFinYear
+                                                        </td>
+                                                        <td>
+                                                            @item.strBIDRName
+                                                        </td>
+                                                        @if (item.strRelation == "Self" && (item.strPremiumStatus == "Both Self and Spouse" || item.strPremiumStatus == "Single Premium( Self Only)"))
+                                                        {
+                                                            <td>
+                                                                @ViewBag.PremiumofExEmp
+                                                            </td>
+                                                        }
+
+                                                    </tr>
+                                                    @*}*@
+                                                </table>
+                                            </center>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <div class="form-horizontal">
+                                </div>
+                                <br />
+                                 }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 spouse">
+                        <div class="well bs-component" style="text-align: center;margin-top:15px;">
+                            @foreach (var item in Model)
+                            {
+                                if (item.strRelation == "Spouse" && (item.strPremiumStatus == "Both Self and Spouse" || item.strPremiumStatus == "Single Premium( Spouse Only)"))
+                                {
+
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Beneficiary Name :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strBeneficiaryName</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Ex-Employee Code :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strEmployeeCode</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Relation :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strRelation</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Gender :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strSex</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Age :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    @if (@item.strRelation == "Spouse")
+                                                    {
+                                                    <span class="text">@ViewBag.AgeSP</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Mobile Number :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strMobile</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label class="col-lg-6 control-label">
+                                                Email Id :
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-4">
+                                                    <span class="text">@item.strEmail</span>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    @*}*@
+                                    <fieldset>
+                                        <div class="form-group" style="padding-top: 50px; padding-bottom: 50px">
+                                            <label>
+                                            </label>
+                                            <div class="col-lg-12">
+                                                <center>
+                                                    <table class="tabletext" border="2" style="text-align: center; width: 80%">
+                                                        <tr>
+                                                            <td class="col-lg-2">
+                                                                <b>Financial Year</b>
+                                                            </td>
+                                                            <td class="col-lg-2">
+                                                                <b>BIDR Name</b>
+                                                            </td>
+                                                            <td class="col-lg-2">
+                                                                <b>Premium Amount(Rs.)</b>
+                                                            </td>
+
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                @item.strFinYear
+                                                            </td>
+                                                            <td>
+                                                                @item.strBIDRName
+                                                            </td>
+
+                                                            @if (item.strRelation == "Spouse" && (item.strPremiumStatus == "Both Self and Spouse" || item.strPremiumStatus == "Single Premium( Spouse Only)"))
+                                                            {
+                                                                <td>
+                                                                    @ViewBag.PremiumofSpouse
+                                                                </td>
+                                                            }
+                                                        </tr>
+                                                        @*}*@
+                                                    </table>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <div class="form-horizontal">
+                                    </div>
+                                    <br />
+                                }
+                            }
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center;margin-top:-40px;">
+                            <fieldset>
+                                <div class="form-group" style="padding-top: 50px; padding-bottom: 50px">
+                                    <label style="font-size: 20px; color: #6f3706; padding-bottom: 25px;">
+                                        Total  Insurance Payment Details
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <center>
+                                            <table class="tabletext" border="2" style="text-align: center; width: 80%">
+                                                <tr>
+                                                    <td class="col-lg-2">
+                                                        <b>Premium Amount(Rs.)  Ex-Employee</b>
+                                                    </td>
+                                                    <td class="col-lg-2">
+                                                        <b>Premium Amount(Rs.)  Spouse</b>
+                                                    </td>
+                                                    <td class="col-lg-2">
+                                                        <b>Total Premium Amount(Rs.) </b>
+                                                    </td>
+                                                    <td class="col-lg-2">
+                                                        <b>Payment Status </b>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>
+                                                        @ViewBag.PremiumofExEmp
+                                                    </td>
+                                                    <td>
+                                                        @ViewBag.PremiumofSpouse
+                                                    </td>
+
+                                                    <td>
+                                                        @ViewBag.PremiumTotal
+                                                    </td>
+                                                    <td>@ViewBag.PaymentStatus</td>
+                                                </tr>
+                                                @*}*@
+                                            </table>
+                                        </center>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="border-top: 2px solid #6f3706;">
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div class="col-lg-10 col-lg-offset-5">
+                                @if (ViewBag.UserFlag == true)
+                                {
+
+                                    <button type="submit" class="btn btn-primary" value="online" name="strSubmit" disabled>
+                                        Pay Online
+                                    </button>
+                                    @*<button type="submit" class="btn btn-primary" value="offline" name="strSubmit" disabled>
+                Pay Offline
+            </button>*@
+                                }
+                                else if (ViewBag.AdminFlag == true)
+                                {
+                                    <button type="submit" class="btn btn-primary" value="online" name="strSubmit">
+                                        Pay Online
+                                    </button>
+
+                                }
+                                else if (ViewBag.AdminFlag == false)
+                                {
+                                    <button type="submit" class="btn btn-primary" value="online" name="strSubmit" disabled>
+                                        Pay Online
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-primary" value="online" name="strSubmit" >
+                                        Pay Online
+                                    </button>
+
+                                }
+                                <button type="button" class="btn btn-primary" onclick="location.href = '../ExEmployee/Dashboard';"
+                                        value="Submit" name="strSubmit">
+                                    Dashboard
+                                </button>
+                            </div>
+                            @if (ViewBag.UserFlagMsg == true)
+                            {
+                                <div class="col-lg-10 col-lg-offset-5" style="font-size:17px;padding:10px 0px 0px 30px;">Premium Amount is Already Paid,Admin Approved</div>
+                            }
+                            
+
+                            @if (ViewBag.UserFlagMsg1 == true)
+                            { 
+                            
+                            <div class="col-lg-10 col-lg-offset-5" style="font-size:17px;padding:10px 0px 0px 30px;">Premium Amount is Already Paid,Waiting for Admin Approval </div>
+                            
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.Message");
+                     // window.location.href = '/ExEmployee/Dashboard';
+        }
+    </script>
+}
+

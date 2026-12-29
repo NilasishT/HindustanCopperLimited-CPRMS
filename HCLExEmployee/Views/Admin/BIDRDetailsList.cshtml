@@ -1,0 +1,72 @@
+﻿@model IEnumerable<HCLExEmployee.Models.tbl_mstBIDR>
+@{
+    ViewBag.Title = "BIDR Details List";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+
+<style>
+    a {
+        color: blue;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div class="well bs-component">
+
+        @using (Html.BeginForm())
+        {
+
+            @Html.ActionLink("Add BIDR", "BIDRDetails", null, new { @class = "btn btn-primary" })
+            <br />
+            <br />
+
+            <fieldset>
+                <div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+
+                                    <table id="myTable" class="table table-hover table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Edit</th>
+                                                <th>BIDR Name</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>Active</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @foreach (var item in Model)
+                                            {
+                                                <tr>
+                                                    <td>@Html.ActionLink("Edit", "BIDRDetails", new { id = item.pk_intBIDRId })</td>
+                                                    <td>@item.strBIDRName</td>
+                                                    <td> @item.dtStartDate.Value.ToShortDateString()</td>
+                                                    <td>@item.dtEndDate.Value.ToShortDateString()</td>
+                                                    @if (item.IsActive ==true || item.IsActive ==null)
+                                                    { <td>YES</td>}
+                                                    else {<td>NO</td> }
+                                                    
+                                                    
+                                                </tr>
+
+                                            }
+
+
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+        }
+    </div>
+</div>

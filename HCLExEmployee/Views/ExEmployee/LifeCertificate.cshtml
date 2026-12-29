@@ -1,0 +1,127 @@
+﻿@model HCLExEmployee.Models.tbl_mstExEmployeeProfileDetails
+@{
+    ViewBag.Title = "Life Certificate";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+
+<style>
+    a {
+        color: #6f3706;
+    }
+</style>
+@using (Html.BeginForm("LifeCertificate", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", @autocomplete = "off" }))
+{
+
+    @Html.AntiForgeryToken()
+
+<div class="row" style="z-index: 1; position: relative">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12" style="text-align: right">
+                    <span style="color: Red; font-size: 14px; padding-left: 65%">
+                        @*(*) Fields are Mandatory*@
+                    </span>
+                </div>
+                <fieldset>
+                    <legend><b><span style="color:#6f3706; font-size:24px; padding-left:30%">Life Certificate Upload for New Session</span>   <span style="color:Red; font-size:14px; padding-left:20%"> (*) Fields Mandatory </span></b></legend>
+                    <legend><b><span style="color:#6f3706; font-size:24px; padding-left:40%"></span><span style="color:Red; padding-left:30%; font-size:15px">(Upload Max. file size for PDF 250 KB/ Photo 50KB)</span></b></legend>
+                    <br />
+                    <br />
+                </fieldset>
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size: medium">
+
+                                </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" style="text-align:right;">
+                    <div class="well bs-component">
+                        <div class="form-horizontal " style="border-right: 1px solid #fff;text-align:right;">
+
+                            <label class="col-lg-6 control-label" style="margin-left: 45%;">
+                                Life Certificate Upload  <span style="color: Red">(*)</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="col-lg-3">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #fff">
+
+                                <input type="file" name="strFileUploadLifeCertificate" id="strFileUploadLifeCertificate" class="form-control" form-control />
+                                @if (ViewBag.strFileUploadLifeCertificate != null)
+                                {
+                                    <a href="@ViewBag.strFileUploadLifeCertificate.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Life Certificate</a>
+                                    @*<a href="@ViewBag.strFileUploadLifeCertificate.Replace("~", "../")" target="_blank">View Life Certificate</a>*@
+                                }
+                                else
+                                {<span class="text">File not uploaded</span>}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12" style="border-top: 1px solid #fff">
+    </div>
+    <div class="col-lg-12" style="border-top: 1px solid #fff">
+    </div>
+    <div class="col-lg-12" style="padding-top: 10px;margin-left:10%;">
+
+
+        @*Captcha*@
+        <div class="form-group">
+            <label class="col-lg-4 control-label"></label>
+            <div class="col-lg-3" style="font-size:20px;">
+                <label id="CaptchaQuery"> @HttpContext.Current.Session["query"].ToString()  = ? </label><br />
+                <input type="text" placeholder="Answer" name="answer" class="form-control always-enabled" required="" autocomplete="off" />
+                <p><a style="cursor:pointer" title="Click for a new shape" id="ReCaptcha"> <img style="width:20%; height:10%; margin:0; padding:0" src="@Url.Content("~/Content/images/reCAPTCHA.gif")" /></a></p>
+            </div>
+        </div>
+        @*Captcha*@
+        </div>
+        <div class="col-lg-12" style="padding-top: 10px">
+            <div class="form-group">
+                <div class="col-lg-10 col-lg-offset-5">
+
+                    <button type="submit" class="btn btn-primary" value="Submit" name="strSubmit" id="Submit" onclick="return submiterror()">
+                        Save
+                    </button>
+
+                    <button type="button" class="btn btn-primary" onclick="location.href = 'https://hindustancopper.com/cprms/ExEmployee/Dashboard';"
+                            value="Submit" name="strSubmit">
+                        Dashboard
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    }
+    @if (ViewBag.Message != null)
+    {
+        <script type="text/javascript">
+                    window.onload = function () {
+                        var aa = "@ViewBag.Message";
+                        alert(aa);
+                       // window.location.href = "/ExEmployee/Dashboard";
+                       window.location.href = "https://hindustancopper.com/cprms/Employee/Dashboard";
+                    };
+        </script>
+    }
+
+

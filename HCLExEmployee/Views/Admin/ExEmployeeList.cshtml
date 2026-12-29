@@ -1,0 +1,291 @@
+﻿@{
+    ViewBag.Title = "Ex-Employee Details List";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+<style>
+    a {
+        color: blue;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706;
+        margin: 8px; border: solid 1px #6f3706">
+        <div class="form-horizontal">
+            <fieldset>
+                <label style="font-size: medium">
+                    <b>Ex-Employee Details </b>
+                </label>
+            </fieldset>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="well bs-component">
+
+        @using (@Html.BeginForm("ExEmployeeList", "Admin", FormMethod.Post))
+        {
+            <fieldset>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <div class="form-group">
+                    <div class="col-lg-12" style="text-align: center; box-shadow: 2px 2px 4px #6f3706;
+                        padding: 4px; color: Maroon; margin: 8px; border: solid 1px #6f3706; background-color: transparent">
+                        <div class="col-lg-3">
+                            <label>
+                                Office Code
+                            </label>
+                            @Html.DropDownList("fk_OfficeMasterId", null, "Select", new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3">
+                            <label>
+                                Registration Status
+                            </label>
+                            @Html.DropDownList("RegistrationStatus", null, "Select", new { @class = "form-control" })
+                        </div>
+                        @*<div class="col-lg-3">
+                            <label>
+                                Approval Status
+                            </label>
+                            @Html.DropDownList("ApprovalStatus", null, "Select", new { @class = "form-control" })
+                        </div>*@
+
+                        @*<div class="col-lg-3">
+            <label>
+                From Date
+            </label>
+            @if (ViewBag.dtFromDate != "" && ViewBag.dtFromDate != null)
+            {
+                @Html.TextBox("dtFromDate", (string)ViewBag.dtFromDate, new { @class = "form-control date" })
+            }
+            else
+            {
+                @Html.TextBox("dtFromDate", null, new { @class = "form-control date" })
+            }
+
+
+        </div>
+
+        <div class="col-lg-3">
+            <label>
+                To Date
+            </label>
+            @if (ViewBag.dtToDate != "" && ViewBag.dtToDate != null)
+            {
+                @Html.TextBox("dtToDate", (string)ViewBag.dtToDate, new { @class = "form-control date" })
+            }
+            else
+            {
+                @Html.TextBox("dtToDate", null, new { @class = "form-control date" })
+            }
+        </div>
+        @*<div class="col-lg-3">
+                <label>
+                    Ex-Employee Age Band
+                </label>
+                @Html.DropDownList("fk_intAgeBand", null, "Select", new { @class = "form-control" })
+            </div>
+
+            <div class="col-lg-3">
+                <label>
+                    Ex-Employee Code
+                </label>
+                @Html.DropDownList("fk_EmpCode", null, "Select", new { @class = "form-control" })
+            </div>
+            <div class="col-lg-3">
+                <label>
+                    Financial Year
+                </label>
+                @Html.DropDownList("fk_FinYearId", null, "Select", new { @class = "form-control" })
+            </div>*@
+                        <div class="col-lg-3" style="padding: 0 0 3% 3%;">
+                            <br />
+                            <input type="submit" value="Search" id="search" class="newButton" name="newButton" style="height: 35px" />
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <div>
+                    <div class="row">
+                        <div class="col-md-18">
+                            <div class="card">
+                                <div class="card-body">
+                                    @*<input type="submit" value="Export To Excel Report" id="btnExport" class="btn btn-primary" name="newButton" style="margin-top: 10px; margin-bottom: 20px;" />
+                                    <br />*@
+
+                                    <div> 
+                 
+                 <input  type="submit" value="Export To Excel Report" id= "btnExport" class = "newButton" name="newButton"  style=" height:35px; background-color:#ff4800; color:#7d1010; width: 200px;"/>
+                 
+                 </div>
+                 <br />                
+                                    <div class="clear">
+                                    </div>
+                                    <table id="myTable" class="table table-hover table-bordered">
+                                        <thead>
+                                            <tr>
+                                                @*<th>
+            Select
+        </th>
+        <th>
+            Edit
+        </th>*@
+                                                <th>
+                                                    Ex-Employee Code
+                                                </th>
+                                                <th>
+                                                    Office Code
+                                                </th>
+                                                <th>
+                                                    Beneficiary Name
+                                                </th>
+                                                <th>
+                                                    Beneficiary Grade
+                                                </th>
+                                                <th>
+                                                    Date of Retirement
+                                                </th>
+                                                <th>
+                                                    Email
+                                                </th>
+                                                <th>
+                                                    Mobile
+                                                </th>
+                                                <th>
+                                                    Beneficiary Gender
+                                                </th>
+                                                <th>
+                                                    Age as On Date
+                                                </th>
+                                                <th>
+                                                    Date of Birth
+                                                </th>
+                                                <th>
+                                                    Beneficiary Age
+                                                </th>
+                                                <th>
+                                                    Beneficiary Age Band
+                                                </th>
+                                                <th>
+                                                    Beneficiary Relation
+                                                </th>
+                                                <th>Old/New Status</th>
+                                                <th>Payment Opt Date</th>
+                                                <th>
+                                                    Approval Status
+                                                </th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                          
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+
+        }
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+        $("#myTable").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "scrollX": true,
+
+            "ajax": {
+                "url": "../Admin/LoadExEmployeeList",
+                "type": "POST",
+                "datatype": "json"
+            },
+            createdRow: function (row, data, index) {
+
+                if (data.dtRetirementDate != null) {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtRetirementDate);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(4).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+                //if (data.dtRetirementDate != null) {
+                //    var pattern = /Date\(([^)]+)\)/;
+                //    var results = pattern.exec(data.dtRetirementDate);
+                //    var dt = new Date(parseFloat(results[1]));
+                //    $('td', row).eq(4).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                //}
+                if (data.dtAsOnDate != null) {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtAsOnDate);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(8).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+               
+                if (data.dtDOB != null) {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtDOB);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(9).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+                if (data.dtPaymentOptDate != null && data.dtPaymentOptDate != '') {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtPaymentOptDate);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(14).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+                if (data.IsAdminApproved != null && data.IsAdminApproved == true) {
+                    $('td', row).eq(15).text("Approved");
+                }
+                else {
+                    $('td', row).eq(15).text("Not Approved");
+                }
+
+            },
+
+            "columns": [
+                        
+                        { "data": "strEmployeeCode", "name": "strEmployeeCode", "autoWidth": true },
+                        { "data": "strOfficeCode", "name": "strOfficeCode", "autoWidth": true },
+                        { "data": "strBeneficiaryName", "name": "strBeneficiaryName", "autoWidth": true },
+                        { "data": "strExEmployeeGrade", "name": "strExEmployeeGrade", "autoWidth": true },
+                        { "data": "dtRetirementDate", "name": "dtRetirementDate", "autoWidth": true },
+                        { "data": "strEmail", "name": "strEmail", "autoWidth": true },
+                        { "data": "strMobile", "name": "strMobile", "autoWidth": true },
+                        { "data": "strSex", "name": "strSex", "autoWidth": true },
+                        { "data": "dtAsOnDate", "name": "dtAsOnDate", "autoWidth": true },
+                        { "data": "dtDOB", "name": "dtDOB", "autoWidth": true },
+                        { "data": "intAge", "name": "intAge", "autoWidth": true },
+                        { "data": "strAgeBand", "name": "strAgeBand", "autoWidth": true }, 
+                        { "data": "strRelation", "name": "strRelation", "autoWidth": true },
+                        { "data": "strExEmployeeOld_NewStatus", "name": "strExEmployeeOld_NewStatus", "autoWidth": true },
+                        { "data": "dtPaymentOptDate", "name": "dtPaymentOptDate", "autoWidth": true },
+
+                        { "data": "IsAdminApproved", "name": "IsAdminApproved", "autoWidth": true }
+                        
+                ]
+
+        });
+
+
+    });
+</script>
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.message");
+
+        };
+    </script>
+}

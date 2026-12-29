@@ -1,0 +1,19 @@
+﻿@*<li><a href="~/Admin/DashboardView">Dashboard</a></li>*@
+
+<li><a href="~/Admin/ExEmployeeList"> Ex-Employee List </a></li>
+<li><a href="~/Admin/ExEmployeeRegistrationNew" target="_blank"> Create New Ex-Employee  </a></li>
+<li><a href="~/Admin/ExEmployeeInfoDetails">Ex-Employee Information Details </a></li>
+
+<li><a href="~/Admin/ExEmployeeInsuranceDetails">Ex-Employee Insurance Details</a></li>
+
+@if (Convert.ToString(Session["strDesignation"]) == "SuperAdmin")
+{
+    <li> <a href="~/Admin/BIDRDetailsList">BIDR List</a></li>
+    <li><a href="~/Admin/FinancialYearDetailsList">Financial Year List</a></li>
+    <li><a href="~/Admin/InsuranceDetailsList">Insurance List</a></li>
+
+}
+<li><a href="~/Admin/NewtoOldStatus">New/Old Status  Change</a></li>
+<li><a href="~/Admin/AgeUpdation">Age Updation</a></li>
+<li><a href="~/Admin/TogglePaymentButton">Activate Payment Button</a></li>
+<li><a href="~/Admin/ChangePassword">Change Password</a></li>

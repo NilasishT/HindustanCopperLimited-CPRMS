@@ -1,0 +1,384 @@
+﻿
+@model HCLExEmployee.Models.VWExEmployeeInsuranceDetails
+@{
+    ViewBag.Title = "Ex-Employee Money Receipt";
+}
+
+<!DOCTYPE html>
+<html>
+
+
+<style>
+    #viewTable1 {
+        margin-top: 10px;
+    }
+
+        #viewTable1 table {
+            width: 100%;
+            border-bottom-width: 0px;
+            border-left-width: 0px;
+            /*border-bottom-style: solid;*/
+            border-left-style: solid;
+            /*border-bottom-color: #fff;*/
+            border-left-color: #000;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+        }
+
+            #viewTable1 table th {
+                border-top-width: 1px;
+                border-right-width: 1px;
+                border-left-width: 1px;
+                border-top-style: solid;
+                border-right-style: solid;
+                border-left-style: solid;
+                border-top-color: #000;
+                border-right-color: #000;
+                border-left-color: #000;
+                padding-top: 1px;
+                padding-bottom: 1px;
+                padding-left: 5px;
+                /*background-color:#0083ff;*/
+                font-family: 'Poppins', sans-serif;
+                font-size: 11px;
+                font-weight: 600;
+                color: #000;
+                text-decoration: none;
+                text-align: left;
+                height: 21px;
+            }
+
+        #viewTable1 td {
+            border-top-width: 1px;
+            border-right-width: 1px;
+            border-left-width: 1px;
+            border-bottom-width: 1px;
+            border-top-style: solid;
+            border-right-style: solid;
+            border-left-style: solid;
+            border-bottom-style: solid;
+            border-top-color: #000;
+            border-right-color: #000;
+            border-left-color: #000;
+            border-bottom-color: #000;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            padding-left: 5px;
+            padding-right: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+        }
+
+        #viewTable1 h3 {
+            font-weight: 600;
+            font-size: 12px;
+            text-align: left;
+            color: #4e4e4e;
+            margin: 8px;
+            padding: 0;
+        }
+
+
+
+
+    #viewTable2 {
+        margin-top: 10px;
+    }
+
+        #viewTable2 table {
+            width: 100%;
+            border-bottom-width: 0px;
+            border-left-width: 0px;
+            /*border-bottom-style: solid;*/
+            border-left-style: solid;
+            /*border-bottom-color: #fff;*/
+            border-left-color: #000;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+        }
+
+            #viewTable2 table th {
+                border-top-width: 1px;
+                border-right-width: 1px;
+                border-left-width: 1px;
+                border-top-style: solid;
+                border-right-style: solid;
+                border-left-style: solid;
+                border-top-color: #000;
+                border-right-color: #000;
+                border-left-color: #000;
+                padding-top: 1px;
+                padding-bottom: 1px;
+                padding-left: 5px;
+                /*background-color:#0083ff;*/
+                font-family: 'Poppins', sans-serif;
+                font-size: 11px;
+                font-weight: 600;
+                color: #000;
+                text-decoration: none;
+                text-align: left;
+                height: 21px;
+            }
+
+        #viewTable2 td {
+            border-top-width: 1px;
+            border-right-width: 1px;
+            border-left-width: 1px;
+            border-bottom-width: 1px;
+            border-top-style: solid;
+            border-right-style: solid;
+            border-left-style: solid;
+            border-bottom-style: solid;
+            border-top-color: #000;
+            border-right-color: #000;
+            border-left-color: #000;
+            border-bottom-color: #000;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            padding-left: 5px;
+            padding-right: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+        }
+
+        #viewTable2 h3 {
+            font-weight: 600;
+            font-size: 12px;
+            text-align: left;
+            color: #4e4e4e;
+            margin: 8px;
+            padding: 0;
+        }
+</style>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+
+
+
+<body>
+    <p style='text-align:center;'><img style="width:10%;" src="/Content/img/Logo.jpg" title="logo" /></p>
+    @*<p style='text-align:center;'><strong><span style='font-size:30px;font-family:"initial";color:#943634;'>MEDICAL CARD</span></strong></p>*@
+    <p style='font-family:"Calibri",sans-serif;text-align:center;'><span style='font-size:20px;font-family:"Arial",sans-serif;'>CPRMS INSURANCE PREMIUM RECEIPT</span></p>
+    <div id="viewTable1" style="padding-top:0%;">
+        <table width="98%" cellpadding="0" cellspacing="0">
+            <tr style="border:1px solid">
+                <td>
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;</span></p>
+                </td>
+                <td>
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;</span></p>
+                </td>
+            </tr>
+            @*<tr style="border:1px solid">*@
+            <tr>
+                <td>
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Received with Thanks</span>&nbsp;&nbsp;&nbsp;<span style="font-size:15px"><strong>@ViewBag.CurrencySymbol &nbsp;&nbsp;&nbsp;&nbsp;@Model.intPremiumAmountTotal</strong></span><span>through</span><span><strong>@Model.strPaymentMode</strong></span></p>
+                </td>
+                
+            </tr>
+            <tr>
+                <td>
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>From:</span></p>
+                </td>                
+            </tr>
+            <tr>
+                <td>
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Smt./Ms./Shri</span><span></span></p>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+    <table width="98%" cellpadding="0" cellspacing="0">
+        <tr style='font-size:13px;font-family:"Arial",sans-serif;'>
+            <td style="width:50%;font-size:13px;font-family:'Arial',sans-serif;">DOB of Employee: <strong> @ViewBag.DOBEmp </strong></td>
+            <td>DOB of Spouse:<strong> @ViewBag.DOBSpouse</strong></td>
+        </tr>
+    </table>
+    @*<p><span style='font-size:13px;font-family:"Arial",sans-serif;'>DOB of Employee:</span><strong> @ViewBag.DOBEmp </strong><span style='font-size: 13px; padding-left: 35%; font-family:"Arial",sans-serif;'>DOB of Spouse:<strong> @ViewBag.DOBSpouse</strong></span></p>*@
+    <div id="viewTable2" style="padding-top:0%;">
+        <table width="98%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>1</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Card No</span></p>
+                </td>
+                <td style="vertical-align: top; padding-top:5px; padding-bottom:5px">
+                    <table width="98%" cellpadding="0" cellspacing="0">
+                        <tr>
+                            @foreach (var num in ViewBag.strHealthCardNo)
+                            {
+                                <td style="vertical-align: top;">
+                                    <p style=" text-align: center;"><span style='font-size:13px; line-height:    107%;font-family:"Arial",sans-serif;'>&nbsp;@num</span></p>
+                                </td>
+                            }
+
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>2</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Employee Code</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strEmployeeCode</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>3</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Name of the Retired Employee</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>@Model.strEmployeeName</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>4</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Name of the Spouse</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strSpouseName</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>5</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Date of Retirement</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>@Model.dtYearOfRetirement&nbsp;</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>6</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Designation at the time of retirement</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strLastDesignation</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>7</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Grade at the time of retirement</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strExEmployeeGrade</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>8</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Unit from where retired</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strOfficeCode</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>9</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Present Address&nbsp;</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strPermanentAddress</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>10</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>MobileNumber</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strMobile</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>11</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Name of the Nominee&nbsp;</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strNomineeName</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>12</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Mail Id</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strEmail</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>13</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Contact No</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@Model.strMobile</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <p style='text-align:right;'><span style='font-size:13px;font-family:"Arial",sans-serif;'>14</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>Validity period of the card &nbsp;</span></p>
+                </td>
+                <td style="vertical-align: top;">
+                    <p><span style='font-size:13px;font-family:"Arial",sans-serif;'>&nbsp;@ViewBag.Validity</span></p>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+    <p>&nbsp;</p>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

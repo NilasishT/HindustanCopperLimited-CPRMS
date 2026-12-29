@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html>
+<noscript>
+    <div style="position: fixed; top: 0px; left: 0px; z-index: 3000;
+                height: 100%; width: 100%; background-color: #FFFFFF">
+        <p style="margin-left: 10px">JavaScript is not enabled.</p>
+    </div>
+</noscript>
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- CSS-->
+
+    <script src="@Url.Content("~/Content/js/jquery-1.10.2.min.js")"></script>
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/css/main.css")">
+    <link href="@Url.Content("~/Content/css/bootstrap-datepicker.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/css/style.css")" rel="stylesheet">
+    <script src="@Url.Content("~/Content/js/bootstrap-datepicker.js")"></script>
+
+    <title>@ViewBag.Title</title>
+    <style>
+        .example::-webkit-scrollbar {
+            display: none;
+        }
+       
+    </style>
+</head>
+<body class="sidebar-mini fixed example">
+    <div class="wrapper">  
+            <div class="container" style="background-color: #fff;">
+            @*<div class="container">*@
+                <div class="navbar-header" style="width:25%; margin-top:1%;margin-bottom:3%">
+                    <button class="navbar-toggle" type="button" data-toggle="collapse" data-target=".js-navbar-collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+                    <a class="logo" href="@Url.Action("Index", "Home")"><img class="img-responsive" src="@Url.Content("~/Content/images/logo2.png")" alt="logo"></a>
+                </div>
+                @*<div class="navbar-header" style="width:50%; margin-top:4%; padding-left:48%">
+                         <span> <a href="/"><img class="img-responsive" src="@Url.Content("~/Content/images/Home.png")" alt="logo" width="30px;"></a></span>
+                     </div>
+                    <div class="navbar-header" style="width: 20%; margin-top: 4.5%; padding-left:3%;">
+                         <span style="font-size: 14px; color: #6f3706;">Welcome  @Session["AdminDispalayName"]</span>
+                     </div>*@
+            </div>
+
+            <hr style="width: 100%; text-align: left; margin-bottom: 15px; border: 0; border-top: 2px solid #6f3706;margin-top:0px; ">
+
+
+
+            @RenderBody()
+
+        </div>
+    </body>
+</html>
+
+
+<script type="text/javascript">
+
+      $(document).ready(function () {
+
+          //          MotionCAPTCHA
+
+
+          $("form").on('focus', ':input', function () {
+              $(this).attr('autocomplete', 'off');
+          });
+      });
+
+      //          MotionCAPTCHA
+
+      $('#spinner').hide();
+      $('.date').datepicker({ format: 'dd-mm-yyyy', endDate: '+0d',
+          autoclose: true
+      }).datepicker().on('changeDate', function (ev) {
+          $(this).next("span").remove();
+
+      });
+
+      $('.date-own').datepicker({
+          minViewMode: 2,
+          format: 'yyyy',
+          endDate: '+0y'
+      }).on('changeDate', function (ev) {
+          $(this).next("span").remove();
+
+      });
+      $('.date-ownm').datepicker({
+          minViewMode: 1,
+          format: 'MM'
+      }).on('changeDate', function (ev) {
+          $(this).next("span").remove();
+
+      });
+      //Shoumya
+      var date = new Date();
+      date.setDate(date.getDate());
+
+
+
+      $('.currentDate').datepicker({
+          startDate: date,
+          format: 'dd-mm-yyyy'
+      }).on('changeDate', function (ev) {
+          $(this).next("span").remove();
+
+      });
+
+      $("input,textarea").keyup(function () {
+          var str1 = this.value;
+          if (str1.indexOf('(') > -1) {
+              alert('Invalid input');
+              this.value = "";
+          }
+          if (str1.indexOf(';') > -1) {
+              alert('Invalid input');
+              this.value = "";
+          }
+          if (str1.indexOf('script') > -1) {
+              alert('Invalid input');
+              this.value = "";
+          }
+          if (str1.indexOf('alert') > -1) {
+              alert('Invalid input');
+              this.value = "";
+          }
+      });
+
+
+</script>

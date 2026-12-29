@@ -1,0 +1,340 @@
+﻿@model IList <HCLExEmployee.Models.VW_ExEmployeeBeneficiary>
+@{
+    ViewBag.Title = "Insurance Details";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+
+<style>
+    th, td {
+        padding: 5px;
+    }
+</style>
+<div class="row" style="z-index: 1; position: relative">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="row">
+                <div class="col-lg-12">
+                    <legend>
+                        <b>
+                            <span style=" font-size: 20px; padding-left: 76%; font-family: Monotype Corsiva ; color:#6f3706;">
+                                Welcome &nbsp;&nbsp;
+                                <span style=" font-size: 25px;">@Session["strName"]</span>
+
+                            </span>
+                        </b>
+                    </legend>
+                    <div class="well bs-component" style="text-align: center; padding: 4px; color: #fff;
+                        margin: 8px; border: solid 2px #6f3706;">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size:25px; color:#6f3706;">
+                                    <b>Insurance Details </b>
+                                </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12" style="padding-top: 50px; font-size: 14px">
+                    <div class="well bs-component">
+                        @using (Html.BeginForm("InsuranceDetails", "ExEmployee", FormMethod.Post))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <label>
+                                        </label>
+                                        <div class="col-lg-12">
+                                            <center>
+                                                <br />
+                                                <br />
+                                                <table border="2" style="text-align: center; width: 100%;">
+                                                    <tr>
+                                                        <td class="col-lg-2">
+                                                            <b>Beneficiary Name</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Ex-Employee Code</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Ex-Employee Grade</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Relation</b>
+                                                        </td>
+                                                        <td class="col-lg-1">
+                                                            <b>Gender</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Age</b>
+                                                        </td>
+                                                        <td class="col-lg-1">
+                                                            <b>Age Band</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>Financial Year</b>
+                                                        </td>
+                                                        <td class="col-lg-2">
+                                                            <b>BIDR Name</b>
+                                                        </td>
+                                                        <td class="col-lg-1">
+                                                            <b>Premium Amount</b>
+                                                        </td>
+                                                        <td class="col-lg-1">
+                                                            <b>Active Status</b>
+                                                        </td>
+                                                        <td>
+                                                            <b> Payment Option Date</b>
+                                                        </td>
+
+                                                    </tr>
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        if (item.strRelation == "Self" && (item.strPremiumStatus == "Single Premium( Self Only)" || item.strPremiumStatus == "Both Self and Spouse"))
+                                                        {
+                                                <tr>
+                                                    <td>
+                                                        @item.strBeneficiaryName
+                                                    </td>
+                                                    <td>
+                                                        @item.strEmployeeCode
+                                                    </td>
+                                                    <td>
+                                                        @item.strExEmployeeGrade
+                                                    </td>
+                                                    <td>
+                                                        @item.strRelation
+                                                    </td>
+                                                    <td>
+                                                        @item.strSex
+                                                    </td>
+                                                    <td>
+                                                        @item.intAge
+                                                    </td>
+                                                    <td>
+                                                        @item.strAgeBand
+                                                    </td>
+                                                    <td>
+                                                        @item.strFinYear
+                                                    </td>
+                                                    <td>
+                                                        @item.strBIDRName
+                                                    </td>
+                                                    @if (item.strRelation == "Self")
+                                                    {
+                                                        <td>
+                                                            @ViewBag.PremiumValEMP
+                                                        </td>
+                                                    }
+                                                    @if (item.strRelation == "Spouse")
+                                                    {
+                                                        <td>
+                                                            @ViewBag.PremiumValSP
+                                                        </td>
+                                                    }
+                                                    @if(item.IsActive.Value)
+                                                    {
+                                                    <td>
+
+                                                        Active
+
+                                                    </td>
+                                                    }
+                                                    <td>
+                                                        @item.dtPaymentOptDate.Value.ToShortDateString()
+                                                    </td>
+
+                                                </tr>
+
+                                                            }
+                                                        if (item.strRelation == "Spouse" && (item.strPremiumStatus == "Single Premium( Spouse Only)" || item.strPremiumStatus == "Both Self and Spouse"))
+                                                        {
+                                                <tr>
+                                                    <td>
+                                                        @item.strBeneficiaryName
+                                                    </td>
+                                                    <td>
+                                                        @item.strEmployeeCode
+                                                    </td>
+                                                    <td>
+                                                        @item.strExEmployeeGrade
+                                                    </td>
+                                                    <td>
+                                                        @item.strRelation
+                                                    </td>
+                                                    <td>
+                                                        @item.strSex
+                                                    </td>
+                                                    <td>
+                                                        @ViewBag.AgeSP
+
+                                                    </td>
+                                                    <td>
+                                                        @ViewBag.AgeBandSP
+                                                    </td>
+                                                    <td>
+                                                        @item.strFinYear
+                                                    </td>
+                                                    <td>
+                                                        @item.strBIDRName
+                                                    </td>
+                                                    <td>
+                                                        @ViewBag.PremiumValSP
+                                                    </td>
+                                                    @if (item.IsActive.Value)
+                                                    {
+                                                        <td>
+
+                                                            Active
+
+                                                        </td>
+                                                        }
+                                                        <td>
+                                                            @item.dtPaymentOptDate.Value.ToShortDateString()
+                                                        </td>
+                                                    </tr>
+                                                        }
+                                                                @*else if (item.strRelation == "Spouse" && (item.strPremiumStatus == "Both Self and Spouse" || item.strPremiumStatus != "Single Premium( Spouse Only)"))
+                    {
+                        <td>Not Active</td>
+                    }*@
+
+
+
+
+
+                                                                @*@if (item.dtApplicationEndDate != null && item.dtApplicationEndDate >= current)
+                    {
+                    <td>
+                        <button type="button" class="btn btn-primary" value="Pay" name="strSubmit" onclick="location.href = '../ExEmployee/InsurancePayDetails/@item.pk_intExEmployeeId';">
+                            Pay
+                        </button>
+                    </td>
+                    @*}
+                    else if (item.dtApplicationEndDate == null)
+                    {
+                        <td>
+                            <button type="button" class="btn btn-primary" value="Pay" name="strSubmit" onclick="location.href = '../Applicant/PayDetails/@item.Pk_intID';">
+                                Pay
+                            </button>
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            <button type="button" class="btn btn-primary" value="Pay" name="strSubmit" disabled onclick="location.href = '#'">
+                                Pay
+                            </button>
+                        </td>
+                    }*@
+                                                            <!--</tr>
+                                                            
+                                                        }-->
+                                                    }
+                                                    @*@if (@ViewBag.EmpListforBoth!=null)
+                                                    {
+                                                        foreach (var objEmp in ViewBag.EmpListforBoth)
+                                                        {
+                                                            if (objEmp.strPremiumStatus == "Both Self and Spouse")
+                                                            { 
+                                                <tr>
+                                                    <td>
+                                                        @objEmp.strBeneficiaryName
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.strEmployeeCode
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.strExEmployeeGrade
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.strRelation
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.strSex
+                                                    </td>
+                                                    @if (@objEmp.strRelation == "Self")
+                                                    {
+                                                        <td>
+
+                                                            @ViewBag.AgeEMP
+                                                        </td>
+                                                        <td>
+                                                            @ViewBag.AgeBandEMP
+                                                        </td>
+                                                    }
+                                                    @if (@objEmp.strRelation == "Spouse")
+                                                    {
+                                                        <td>
+
+                                                            @ViewBag.AgeSP
+                                                        </td>
+                                                        <td>
+                                                            @ViewBag.AgeBandSP
+                                                        </td>
+                                                    }
+                                                    <td>
+                                                        @objEmp.strFinYear
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.strBIDRName
+                                                    </td>
+                                                    @if (@objEmp.strRelation == "Self")
+                                                    {
+                                                        <td>
+                                                            @ViewBag.PremiumValEMP
+                                                        </td>
+                                                    }
+                                                    @if (@objEmp.strRelation == "Spouse")
+                                                    {
+                                                        <td>
+                                                            @ViewBag.PremiumValSP
+                                                        </td>
+                                                    }
+                                                    <td>
+                                                        Active
+                                                    </td>
+                                                    <td>
+                                                        @objEmp.dtPaymentOptDate.ToShortDateString()
+                                                    </td>
+
+                                                </tr>
+                                                            }
+                                                        }
+                                                    }*@
+                                                </table>
+                                            </center>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-12" style="border-top: 1px solid #6f3706">
+                </div>
+                <div class="col-lg-12" style="padding-top: 10px">
+                    <div class="form-group">
+                        <div class="col-lg-10 col-lg-offset-5">
+                            <button type="button" class="btn btn-primary" style="width: 135px;" value="Pay" name="strSubmit" onclick="location.href = '../ExEmployee/InsurancePayDetails';">
+                                Pay
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="location.href = '../ExEmployee/Dashboard';"
+                                    value="Submit" name="strSubmit">
+                                Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload() = function () {
+            alert("@ViewBag.Message");
+            //            window.location.href = '/Applicant/ProjectList';
+        }
+    </script>
+}

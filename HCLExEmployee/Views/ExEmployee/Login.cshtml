@@ -1,0 +1,212 @@
+﻿@model HCLExEmployee.Models.tbl_mstExEmployeeProfileDetails
+@{
+    ViewBag.Title = "";
+    Layout = "~/Views/Shared/DashboardWithoutSideBar.cshtml";
+    DateTime current = DateTime.UtcNow + TimeSpan.Parse("05:30:00");
+}
+<br />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .login-page {
+        position: relative;
+    }
+
+        .login-page::before {
+            content: '';
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: -1;
+            background: url(/Content/images/bgImage.jpg) no-repeat;
+            background-size: cover;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        .login-page .form-holder {
+            width: 100%;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+            .login-page .form-holder .info {
+                color: #000;
+            }
+
+                .login-page .form-holder .info h1 {
+                    font-size: 35px;
+                    font-weight: 600;
+                }
+
+            .login-page .form-holder .form {
+                background-color: rgba(255,255,255,0.5);
+            }
+
+                .login-page .form-holder .form form {
+                    width: 90%;
+                    margin: 0 auto;
+                }
+
+                .login-page .form-holder .form .form-group {
+                    position: relative;
+                    margin-bottom: 30px;
+                }
+
+    input.input-material {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid #444951;
+        padding: 10px 0;
+        background: none;
+        color: black;
+        font-size: 20px;
+    }
+
+    input {
+        outline: none;
+    }
+
+    .logo img {
+        width: 74%;
+        margin-top: 10px;
+    }
+
+    .form-control {
+        height: calc(2.4rem + 2px);
+        border: 1px solid #444951;
+        background: transparent;
+        border-radius: 0;
+        color: #979a9f;
+        padding: 0.45rem 0.75rem;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        height: calc(1.5em + .75rem + 2px);
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        font-size: 20px;
+    }
+
+    .forgetPass {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .btn-color {
+        background-color: #703509;
+        color: #fff;
+    }
+</style>
+
+<div class="login-page">
+    <div class="container d-flex align-items-center">
+        <div class="form-holder has-shadow">
+            <div class="row">
+                <!-- Logo & Information Panel-->
+                <div class="col-lg-6">
+                    <div class="info d-flex align-items-center">
+                        <div class="content">
+                            <div class="logo">
+                                <h1>
+                                    Welcome!<br />
+                                    CPRMS Portal for <br />
+                                    Ex-Employees of<br />
+                                    Hindustan Copper
+                                </h1>
+                                <img src="/Content/images/cprms025.jpg" alt="image" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Form Panel    -->
+                <div class="col-lg-6">
+                    @using (Html.BeginForm("Login", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal form-validate mb-4", @autocomplete = "off" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="form d-flex align-items-center">
+                            <div class="content" style="margin-left:30px">
+                                <br />
+                                <br />
+                                <br /><br />
+                                @*<form method="post" class="form-validate mb-4" novalidate="novalidate">*@
+                                <div class="form-group">
+                                    <input id="strEmployeeCode" type="text" name="strEmployeeCode" data-msg="Please enter your username" class="input-material" placeholder="Ex-Employee Code" required>
+                                </div>
+                                <div class="form-group">
+                                    <input id="strPassword" type="password" name="strPassword" data-msg="Please enter your password" class="input-material" placeholder="Password" required>
+                                    @*@Html.PasswordFor(model => model.strPassword, new { @class = "form-control", @autocomplete = "off" })*@
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label class="col-lg-4 control-label"></label>
+                                    <div class="col-lg-8">
+                                        <center>
+                                            <div style="font-size:30px; text-align:center;">
+                                                @HttpContext.Current.Session["query"].ToString()  = ?
+                                                <input type="text" placeholder="Answer" name="answer" class="form-control" required>
+                                                <p><a href="@Url.Action("Login", "ExEmployee")" title="Click for a new shape"> <img style="width:30%; height:10%; margin:0; padding:0" src="/Content/images/reCAPTCHA.gif" /></a></p>
+                                            </div>
+                                        </center>
+                                    </div>
+                                </div>
+
+                                <div style="width: 100%; float:left; text-align:center;">
+                                    <p class="forgetPass"><a href="@Url.Action("ForgetPassword")" style="color:Blue ; font-size:large ; font-style:inherit"> Forgot Password ?</a></p>
+                                </div>
+
+                                <div style="width: 100%; float:left;">
+                                    <div style="font-size:medium; color:red; text-align:center; padding-bottom:10px"><b>@ViewBag.Message</b></div>
+                                    <div style="width: 20%; float:left;">
+                                        <button type="submit" class="btn btn-color">LOG IN</button>
+                                    </div>
+                                    <div style="width: 80%; float:left; text-align: left;">
+                                        @*<p><a href="@Url.Action("ExEmployeeRegistration")"><span style="color:Black; font-size:16px">New User? Please Register</span></a></p>*@
+                                        <p><a href="@Url.Action("ExEmployeeRegistration")"><span style="color:Black; font-size:16px">New Joinee? Please Register</span></a></p>
+                                    </div>
+                                </div>
+
+
+                                
+
+                                <div style="width: 100%; float:left; margin-top: 10px;">
+                                    <div style="width: 40%; float:left; margin-bottom: 30px;">
+                                        @*<button type="button" onclick="location.href='..cprms/admin/login';" class="btn btn-color">ADMIN LOG IN</button>*@
+                                        <button type="button" style="background-color: #703509;"><a href="https://hindustancopper.com/cprms/admin/login" target="_blank"><span style="background-color: #703509; color:White">ADMIN LOG IN</span></a></button>
+                                    </div>
+
+                                </div>
+
+                                @*</form>*@
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

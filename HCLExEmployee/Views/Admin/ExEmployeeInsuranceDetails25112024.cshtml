@@ -1,0 +1,342 @@
+﻿@{
+    ViewBag.Title = "Ex-Employee Insurance Details";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+<style>
+    a {
+        color: blue;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706;
+        margin: 8px; border: solid 1px #6f3706">
+        <div class="form-horizontal">
+            <fieldset>
+                <label style="font-size: medium">
+                    <b>Ex-Employee Insurance Details </b>
+                </label>
+            </fieldset>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="well bs-component">
+        @using (@Html.BeginForm("ExEmployeeInsuranceDetails", "Admin", FormMethod.Post))
+        {
+            <fieldset>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <div class="form-group">
+                    <div class="col-lg-12" style="text-align: center; box-shadow: 2px 2px 4px #6f3706;
+                        padding: 4px; color: Maroon; margin: 8px; border: solid 1px #6f3706; background-color: transparent">
+                        <div class="col-lg-3">
+                            <label>
+                                Office Code
+                            </label>
+                            @Html.DropDownList("fk_OfficeMasterId", null, "Select", new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3">
+                            <label>
+                                Payment Status
+                            </label>
+                            @Html.DropDownList("PaymentStatus", null, "Select", new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3">
+                            <label>
+                                Approval Status
+                            </label>
+                            @Html.DropDownList("ApprovalStatus", null, "Select", new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3">
+                            <label>
+                                From Date
+                            </label>
+                            @if (ViewBag.dtFromDate != "" && ViewBag.dtFromDate != null)
+                            {
+                                @Html.TextBox("dtFromDate", (string)ViewBag.dtFromDate, new { @class = "form-control date" })
+                            }
+                            else
+                            {
+                                @Html.TextBox("dtFromDate", null, new { @class = "form-control date" })
+                            }
+
+
+                        </div>
+
+                        <div class="col-lg-offset-6 col-lg-3">
+                            <label>
+                                To Date
+                            </label>
+                            @if (ViewBag.dtToDate != "" && ViewBag.dtToDate != null)
+                            {
+                                @Html.TextBox("dtToDate", (string)ViewBag.dtToDate, new { @class = "form-control date" })
+                            }
+                            else
+                            {
+                                @Html.TextBox("dtToDate", null, new { @class = "form-control date" })
+                            }
+
+
+                        </div>
+                        <div class="col-lg-3" style="padding-bottom: 10px;">
+                            <br />
+                            <input type="submit" value="Search" id="search" class="newButton" style="height: 35px" />
+                        </div>
+                        <br />
+                    </div>
+                </div>
+            </fieldset>
+
+
+            <fieldset>
+                <div>
+                    <div class="row">
+                        <div class="col-md-18">
+                            <div class="card">
+                                <div class="card-body">
+                                    @*<input type="submit" value="Export To Excel Report" id="btnExport" class="btn btn-primary" name="newButton" style="margin-top: 10px; margin-bottom: 20px;" />*@
+                                    <br />
+                                    <input type="button" class="btn btn-primary" value="Approve" id="btnApprove" style="margin-bottom: 2%" />
+                                    <div class="clear">
+                                    </div>
+                                    <table id="myTable" class="table table-hover table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Ex-Employee Code</th>
+                                                <th> Office Name</th>
+                                                <th>Ex-Employee Grade</th>
+                                                <th>Ex-Employee Name</th>
+                                                <th>Relation</th>
+                                                <th>Gender</th>
+                                                @*<th>Ex-Employee Age</th>
+        <th>Ex-Employee Age Band</th>
+
+
+        <th>Spouse Name</th>
+        <th>Relation</th>
+        <th>Gender</th>
+        <th>Spouse Age</th>
+        <th>Spouse Age Band</th>
+        <th>Financial Year </th>
+        <th>BIDR Name</th>
+        <th>Premium Amount(Rs.)of Ex-Employee</th>
+        <th>Premium Amount(Rs.)of Spouse</th>*@
+                                                <th>Transaction Id</th>
+                                                <th>Payment Mode</th>
+                                                @*<th>Total Premium Amount(Rs.)</th>*@
+                                            <th>Total Premium Amount(Rs.)</th>
+                                                <th>PayU Amount</th>
+                                                <th>MihPay Id</th>
+                                                <th>PayU Status</th>
+                                                <th>Error</th>
+                                                <th>Pg Type</th>
+                                                <th>Bank Ref.No.</th>
+                                                <th>Unmapped Status</th>
+                                                <th>PayUMoney Id</th>
+                                                <th>Transaction date</th>
+
+                                                @*<th>Total Premium Amount(Rs.)</th>*@
+                                                <th>Payment Status</th>
+                                                <th>Approval Status</th>
+                                                <th> Approval Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+
+        }
+    </div>
+</div>
+<script type="text/javascript">
+
+    Array.prototype.remove_by_value = function (val) {
+        for (var i = 0; i < this.length; i++) {
+            if (this[i] === val) {
+                this.splice(i, 1);
+                i--;
+            }
+        }
+        return this;
+    }
+    var array = [];
+
+    $('body').on('change', 'input[type="checkbox"]', function () {
+        var id = this.id.split('_')[1];
+        if ($(this).is(':checked')) {
+            array.push(id);
+        }
+        else {
+            array.remove_by_value(id);
+        }
+    }
+    );
+    $("#btnApprove").click(function () {
+
+        var arrToString = array.toString();
+        $.ajax({
+            url: "../Admin/GetDataFromExEmployeeInsurance",
+            type: "POST",
+            datatype: "json",
+            serverSide: true,
+            data: { "arrToString": arrToString },
+            success: function (Data) {
+                alert(Data.message);
+                window.location.href = "../Admin/ExEmployeeInsuranceDetails";
+            },
+            error: function () {
+                alert('Error');
+            }
+        })
+
+
+    });
+
+
+    $(document).ready(function () {
+        $("#myTable").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "scrollX": true,
+
+            "ajax": {
+                "url": "../Admin/LoadExEmployeeInsuranceDetails",
+                "type": "POST",
+                "datatype": "json"
+            },
+            createdRow: function (row, data, index) {
+                if (data.IsAdminApproved != null && data.IsAdminApproved == true) {
+
+                    $('td', row).eq(0).find('input[type=checkbox]').attr("checked", true);
+                    $('td', row).eq(0).find('input[type=checkbox]').attr("disabled", true);
+                }
+                else {
+                    $('td', row).eq(0).find('input[type=checkbox]').attr("disabled", false);
+                }
+
+                //if (data.intPremiumAmountEmp != null && data.intPremiumAmountEmp != ""
+                //    && data.intPremiumAmountSpouse != null && data.intPremiumAmountSpouse != "") {
+                //    var intPremiumAmountTotal = data.intPremiumAmountEmp + data.intPremiumAmountSpouse;
+
+                //    $('td', row).eq(19).text(intPremiumAmountTotal);
+                //}
+                //else if (data.intPremiumAmountSpouse == null && data.intPremiumAmountSpouse == "") {
+                //    $('td', row).eq(19).text(data.intPremiumAmountEmp);
+                //}
+                //else {
+                //    $('td', row).eq(19).text(data.intPremiumAmountSpouse);
+                //}
+                if (data.dtTransactionsDate != null && data.dtTransactionsDate != '') {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtTransactionsDate);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(18).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+
+                
+                if (data.strStatus != null && data.strStatus == "success") {
+                    $('td', row).eq(19).text("Paid");
+                }
+                else {
+                    $('td', row).eq(19).text("Not Paid");
+                }
+                if (data.IsAdminApproved != null && data.IsAdminApproved == true) {
+                    $('td', row).eq(20).text("Approved");
+                }
+                else {
+                    $('td', row).eq(20).text("Not Approved");
+                }
+
+                if (data.dtAdminApprovedDate != null && data.dtAdminApprovedDate != '') {
+                    var pattern = /Date\(([^)]+)\)/;
+                    var results = pattern.exec(data.dtAdminApprovedDate);
+                    var dt = new Date(parseFloat(results[1]));
+                    $('td', row).eq(21).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear());
+                }
+
+            },
+
+            "columns": [
+                { "data": "pk_intTransactionsId", "fnCreatedCell": function (nTd, sData, oData, iRow, iCol) { $(nTd).html("<input class='clickMeAppeared' type='checkbox' id='Check_" + oData.pk_intTransactionsId + "'name='chkAppeared' />"); } },
+                { "data": "strEmpCode", "fnCreatedCell": function (nTd, sData, oData, iRow, iCol) { $(nTd).html("<a href='../Admin/EmpInsuranceDetails/" + oData.pk_intTransactionsId + "' target='_blank'>" + oData.strEmpCode + "</a>"); } },
+                { "data": "strOfficeCode", "name": "strOfficeCode", "autoWidth": true },
+                //{ "data": "strBeneficiaryName", "name": "strBeneficiaryName", "autoWidth": true },
+                { "data": "strExEmployeeGradeEMP", "name": "strExEmployeeGradeEMP", "autoWidth": true },
+                { "data": "strEmployeeName", "name": "strEmployeeName", "autoWidth": true },
+                { "data": "strRelationEMP", "name": "strRelationEMP", "autoWidth": true },
+                { "data": "strSexEMP", "name": "strSexEMP", "autoWidth": true },
+                //{ "data": "intAgeEMP", "name": "intAgeEMP", "autoWidth": true },
+                //{ "data": "strAgeBandEMP", "name": "strAgeBandEMP", "autoWidth": true },
+
+
+                //{ "data": "strSpouseName", "name": "strSpouseName", "autoWidth": true },
+                //{ "data": "strRelationSP", "name": "strRelationSP", "autoWidth": true },
+                //{ "data": "strSexSP", "name": "strSexSP", "autoWidth": true },
+                //{ "data": "intAgeSP", "name": "intAgeSP", "autoWidth": true },
+                //{ "data": "strAgeBandSP", "name": "strAgeBandSP", "autoWidth": true },
+                //{ "data": "strFinYearEMP", "name": "strFinYear", "autoWidth": true },
+                //{ "data": "strBIDRNameEMP", "name": "strBIDRName", "autoWidth": true },
+                //{ "data": "intBeneficiaryFullPremiumEMP", "name": "intBeneficiaryFullPremiumEMP", "autoWidth": true },
+                //{ "data": "intBeneficiaryFullPremiumSP", "name": "intBeneficiaryFullPremiumSP", "autoWidth": true },
+
+                { "data": "strTransactionsId", "name": "strTransactionsId", "autoWidth": true },
+                { "data": "strMode", "name": "strMode", "autoWidth": true },
+                { "data": "decHCLAmount", "name": "decHCLAmount", "autoWidth": true },
+                { "data": "decPayuAmount", "name": "decPayuAmount", "autoWidth": true },
+                { "data": "strMihPayId", "name": "strMihPayId", "autoWidth": true },
+                { "data": "strStatus", "name": "strStatus", "autoWidth": true },
+                { "data": "strError", "name": "strError", "autoWidth": true },
+                { "data": "strPgType", "name": "strPgType", "autoWidth": true },
+                { "data": "strBankRefNum", "name": "strBankRefNum", "autoWidth": true },
+                { "data": "strUnmappedstatus", "name": "strUnmappedstatus", "autoWidth": true },
+                { "data": "strPayUMoneyId", "name": "strPayUMoneyId", "autoWidth": true },
+                { "data": "dtTransactionsDate", "name": "dtTransactionsDate", "autoWidth": true },
+
+               /* { "data": "intPremiumAmountTotal", "name": "intPremiumAmountTotal", "autoWidth": true },*/
+                { "data": "strStatus", "name": "strStatus", "autoWidth": true },
+                { "data": "IsAdminApproved", "name": "IsAdminApproved", "autoWidth": true },
+                { "data": "dtAdminApprovedDate", "name": "dtAdminApprovedDate", "autoWidth": true }
+            ]
+
+        });
+
+
+    });
+
+
+
+
+
+    function ifNull(value) {
+        if (value == null) {
+            return "";
+        }
+        else {
+            return value;
+        }
+    }
+
+</script>
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.message");
+
+        };
+    </script>
+}
+

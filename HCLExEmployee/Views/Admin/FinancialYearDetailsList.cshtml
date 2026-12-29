@@ -1,0 +1,71 @@
+﻿@model IEnumerable<HCLExEmployee.Models.tbl_mstFinancialYear>
+@{
+    ViewBag.Title = "Financial Year Details List";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+
+<style>
+    a {
+        color: blue;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div class="well bs-component">
+
+        @using (Html.BeginForm())
+        {
+
+            @Html.ActionLink("Add Financial Year Details", "FinancialYear", null, new { @class = "btn btn-primary" })
+            <br />
+            <br />
+
+            <fieldset>
+                <div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+
+                                    <table id="sampleTable" class="table table-hover table-bordered"width="100%">
+                                        <thead>
+                                            <tr style="text-align:center;">
+                                                <th>Edit</th>
+                                                <th>Financial Year</th>
+                                                <th>Start Year</th>
+                                                <th>End Year</th>
+                                                <th>Active Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @foreach (var item in Model)
+                                            {
+                                                <tr style="text-align:center;">
+                                                    <td>@Html.ActionLink("Edit", "FinancialYear", new { id = item.pk_intFinYearId })</td>
+                                                    <td>@item.strFinYear</td>
+                                                    <td> @item.intStartYear</td>
+                                                    <td>@item.intEndYear</td>
+                                                    
+                                                    @if (item.IsActive == true)
+                                                    {
+                                                        <td>YES</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>NO</td>
+                                                    }
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        }
+    </div>
+</div>

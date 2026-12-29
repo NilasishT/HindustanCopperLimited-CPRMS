@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0C2E0205-6EE8-4ACD-B825-5031A4A673AF}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HCLExEmployee</RootNamespace>
+    <AssemblyName>HCLExEmployee</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.6\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.20710.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="TiyaFoundation">
+      <HintPath>..\..\TiyaFoundation\TiyaFoundation\bin\TiyaFoundation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\ExEmployeeController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\UserMenuController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalClass\RoleAttribute.cs" />
+    <Compile Include="GlobalClass\SessionContext.cs" />
+    <Compile Include="GlobalClass\Utility Old.cs" />
+    <Compile Include="GlobalClass\Utility.cs" />
+    <Compile Include="Models\AuditLog.cs" />
+    <Compile Include="Models\EmployeeMasterViewModel.cs" />
+    <Compile Include="Models\HCLExEmployee.cs" />
+    <Compile Include="Models\Login.cs" />
+    <Compile Include="Models\MenuModel.cs" />
+    <Compile Include="Models\StatusResponse.cs" />
+    <Compile Include="Models\tbl_EmployeeInsuranceTransaction.cs" />
+    <Compile Include="Models\tbl_mstAdminUser.cs" />
+    <Compile Include="Models\tbl_mstAgeBand.cs" />
+    <Compile Include="Models\tbl_mstBIDR.cs" />
+    <Compile Include="Models\tbl_mstExEmployeeGrade.cs" />
+    <Compile Include="Models\tbl_mstExEmployeeProfileDetails.cs" />
+    <Compile Include="Models\tbl_mstExEmployee_Beneficiary.cs" />
+    <Compile Include="Models\tbl_mstFinancialYear.cs" />
+    <Compile Include="Models\tbl_mstInsuranceSlab.cs" />
+    <Compile Include="Models\tbl_mstOfficeMaster.cs" />
+    <Compile Include="Models\tbl_mstRegistration.cs" />
+    <Compile Include="Models\tbl_mstUser.cs" />
+    <Compile Include="Models\tbl_PaymentButtonFeatures.cs" />
+    <Compile Include="Models\tbl_transactions.cs" />
+    <Compile Include="Models\tbl_userMenu.cs" />
+    <Compile Include="Models\VWExEmployeeInsuranceDetails.cs" />
+    <Compile Include="Models\VWExEmployeeProfileDetails.cs" />
+    <Compile Include="Models\VWExEmployeeProfileDetails_New.cs" />
+    <Compile Include="Models\VWTransactionInsuranceDetails.cs" />
+    <Compile Include="Models\VW_ExEmployeeBeneficiary.cs" />
+    <Compile Include="Models\VW_ExEmployeeBeneficiary1.cs" />
+    <Compile Include="Models\VW_ExEmployeeBeneficiaryAll.cs" />
+    <Compile Include="Models\VW_ExEmployeeBeneficiaryAllSSG.cs" />
+    <Compile Include="Models\VW_ExEmployeeBeneficiary_NEW.cs" />
+    <Compile Include="Models\VW_ExEmployeeInformationDetailsSSG.cs" />
+    <Compile Include="Models\VW_InsuranceBIDRAgeBand.cs" />
+    <Compile Include="Models\VW_TransactionInsuranceDetailsNew.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="VW_TransactionsExEmployee.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Content Include="AdminCssJs\css\bootstrap-datepicker.css" />
+    <Content Include="AdminCssJs\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="AdminCssJs\css\chosen.css" />
+    <Content Include="AdminCssJs\css\login.css" />
+    <Content Include="AdminCssJs\css\main.css" />
+    <Content Include="AdminCssJs\css\main1.css" />
+    <Content Include="AdminCssJs\css\topheader.css" />
+    <Content Include="AdminCssJs\fonts\fontawesome-webfont.svg" />
+    <Content Include="AdminCssJs\images\logo.png" />
+    <Content Include="AdminCssJs\images\user.png" />
+    <Content Include="AdminCssJs\js\bootstrap-datepicker.js" />
+    <Content Include="AdminCssJs\js\bootstrap-datetimepicker.fr.js" />
+    <Content Include="AdminCssJs\js\bootstrap-datetimepicker.js" />
+    <Content Include="AdminCssJs\js\bootstrap.min.js" />
+    <Content Include="AdminCssJs\js\chosen.jquery.js" />
+    <Content Include="AdminCssJs\js\chosen.jquery.min.js" />
+    <Content Include="AdminCssJs\js\date_time.js" />
+    <Content Include="AdminCssJs\js\essential-plugins.js" />
+    <Content Include="AdminCssJs\js\jquery-1.10.2.min.js" />
+    <Content Include="AdminCssJs\js\jquery-2.1.4.min.js" />
+    <Content Include="AdminCssJs\js\jquery.number.js" />
+    <Content Include="AdminCssJs\js\main.js" />
+    <Content Include="AdminCssJs\js\numericInput.min.js" />
+    <Content Include="AdminCssJs\js\plugins\bootstrap-datepicker.min.js" />
+    <Content Include="AdminCssJs\js\plugins\bootstrap-notify.min.js" />
+    <Content Include="AdminCssJs\js\plugins\chart.js" />
+    <Content Include="AdminCssJs\js\plugins\dataTables.bootstrap.min.js" />
+    <Content Include="AdminCssJs\js\plugins\fullcalendar.min.js" />
+    <Content Include="AdminCssJs\js\plugins\jquery-ui.custom.min.js" />
+    <Content Include="AdminCssJs\js\plugins\jquery.dataTables.min.js" />
+    <Content Include="AdminCssJs\js\plugins\jquery.vmap.min.js" />
+    <Content Include="AdminCssJs\js\plugins\jquery.vmap.sampledata.js" />
+    <Content Include="AdminCssJs\js\plugins\jquery.vmap.world.js" />
+    <Content Include="AdminCssJs\js\plugins\moment.min.js" />
+    <Content Include="AdminCssJs\js\plugins\pace.min.js" />
+    <Content Include="AdminCssJs\js\plugins\select2.min.js" />
+    <Content Include="AdminCssJs\js\plugins\sweetalert.min.js" />
+    <Content Include="Content\css\bootstrap-datepicker.css" />
+    <Content Include="Content\css\main.css" />
+    <Content Include="Content\css\multiple-select.css" />
+    <Content Include="Content\css\style.css" />
+    <Content Include="Content\images\details_open.png" />
+    <Content Include="Content\images\documents.png" />
+    <Content Include="Content\images\GoogleMap.png" />
+    <Content Include="Content\images\Home.png" />
+    <Content Include="Content\images\logo.png" />
+    <Content Include="Content\images\logo2.png" />
+    <Content Include="Content\images\logoHindi.png" />
+    <Content Include="Content\images\NoPicture.jpg" />
+    <Content Include="Content\images\reCAPTCHA.gif" />
+    <Content Include="Content\images\welcome1.jpg" />
+    <Content Include="Content\Index\css\animate.min.css" />
+    <Content Include="Content\Index\css\bootstrap.min.css" />
+    <Content Include="Content\Index\css\button.css" />
+    <Content Include="Content\Index\css\font-awesome.css" />
+    <Content Include="Content\Index\css\font-awesome.min.css" />
+    <Content Include="Content\Index\css\jquery.fancybox.css" />
+    <Content Include="Content\Index\css\main.css" />
+    <Content Include="Content\Index\css\original\bootstrap.min.css" />
+    <Content Include="Content\Index\css\original\css-backup\bootstrap.min.css" />
+    <Content Include="Content\Index\css\original\css-backup\button.css" />
+    <Content Include="Content\Index\css\original\css-backup\font-awesome.min.css" />
+    <Content Include="Content\Index\css\original\css-backup\jquery.fancybox.css" />
+    <Content Include="Content\Index\css\original\css-backup\responsiveslides.css" />
+    <Content Include="Content\Index\css\original\css-backup\slider.css" />
+    <Content Include="Content\Index\css\original\css-backup\style.css" />
+    <Content Include="Content\Index\css\original\css-backup\styleHover.css" />
+    <Content Include="Content\Index\css\original\css-backup\style_commonHover.css" />
+    <Content Include="Content\Index\css\owl.carousel.css" />
+    <Content Include="Content\Index\css\owl.transitions.css" />
+    <Content Include="Content\Index\css\prettyPhoto.css" />
+    <Content Include="Content\Index\css\responsive.css" />
+    <Content Include="Content\Index\css\responsiveslides.css" />
+    <Content Include="Content\Index\css\slider.css" />
+    <Content Include="Content\Index\css\style.css" />
+    <Content Include="Content\Index\css\styleHover.css" />
+    <Content Include="Content\Index\css\styleReport.css" />
+    <Content Include="Content\Index\css\style_commonHover.css" />
+    <Content Include="Content\Index\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\Index\fonts\icomoon.dev.svg" />
+    <Content Include="Content\Index\fonts\icomoon.svg" />
+    <Content Include="Content\Index\fonts\license.txt" />
+    <Content Include="Content\Index\images\Black-dot30.png" />
+    <Content Include="Content\Index\images\Logo.png" />
+    <Content Include="Content\Index\images\pic-01.jpg" />
+    <Content Include="Content\Index\images\pic-02.jpg" />
+    <Content Include="Content\Index\images\pic-03.jpg" />
+    <Content Include="Content\Index\images\pic-04.jpg" />
+    <Content Include="Content\Index\images\slider-1.jpg" />
+    <Content Include="Content\Index\images\slider-2.jpg" />
+    <Content Include="Content\Index\images\slider-3.jpg" />
+    <Content Include="Content\Index\images\thumbnails\slider-1.jpg" />
+    <Content Include="Content\Index\images\thumbnails\slider-2.jpg" />
+    <Content Include="Content\Index\images\thumbnails\slider-3.jpg" />
+    <Content Include="Content\Index\images\wdot.png" />
+    <Content Include="Content\Index\js\bootstrap.min.js" />
+    <Content Include="Content\Index\js\camera.min.js" />
+    <Content Include="Content\Index\js\float-panel.js" />
+    <Content Include="Content\Index\js\jquery-1.10.1.min.js" />
+    <Content Include="Content\Index\js\jquery.animate-enhanced.min.js" />
+    <Content Include="Content\Index\js\jquery.bootstrap.newsbox.min.js" />
+    <Content Include="Content\Index\js\jquery.easing.1.3.js" />
+    <Content Include="Content\Index\js\jquery.fancybox.js" />
+    <Content Include="Content\Index\js\jquery.inview.min.js" />
+    <Content Include="Content\Index\js\jquery.js" />
+    <Content Include="Content\Index\js\jquery.min.js" />
+    <Content Include="Content\Index\js\jquery.numeric.js" />
+    <Content Include="Content\Index\js\jquery.prettyPhoto.js" />
+    <Content Include="Content\Index\js\main.js" />
+    <Content Include="Content\Index\js\mousescroll.js" />
+    <Content Include="Content\Index\js\numericInput.min.js" />
+    <Content Include="Content\Index\js\Original\bootstrap.min.js" />
+    <Content Include="Content\Index\js\Original\js\bootstrap.min.js" />
+    <Content Include="Content\Index\js\Original\js\camera.min.js" />
+    <Content Include="Content\Index\js\Original\js\float-panel.js" />
+    <Content Include="Content\Index\js\Original\js\jquery-1.10.1.min.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.animate-enhanced.min.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.bootstrap.newsbox.min.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.easing.1.3.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.fancybox.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.min.js" />
+    <Content Include="Content\Index\js\Original\js\jquery.numeric.js" />
+    <Content Include="Content\Index\js\Original\js\numericInput.min.js" />
+    <Content Include="Content\Index\js\Original\js\responsiveslides.min.js" />
+    <Content Include="Content\Index\js\Original\js\slick.min.js" />
+    <Content Include="Content\Index\js\owl.carousel.min.js" />
+    <Content Include="Content\Index\js\responsiveslides.min.js" />
+    <Content Include="Content\Index\js\slick.min.js" />
+    <Content Include="Content\Index\js\wow.min.js" />
+    <Content Include="Content\js\bootstrap-datepicker.js" />
+    <Content Include="Content\js\date_time.js" />
+    <Content Include="Content\js\jquery-1.10.2.min.js" />
+    <Content Include="Content\js\jquery.multiple.select.js" />
+    <Content Include="Content\js\jquery.number.js" />
+    <Content Include="Content\js\jquery.numeric.js" />
+    <Content Include="Global.asax" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="UploadFile\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\Applicant.cshtml" />
+    <Content Include="Views\Shared\Dashboard.cshtml" />
+    <Content Include="Views\Shared\DashboardWithoutSideBar.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\MenuDashboard.cshtml" />
+    <Content Include="Views\Shared\WebsitePage.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\Dashboard.cshtml" />
+    <Content Include="Views\Admin\DashboardView.cshtml" />
+    <Content Include="Views\Admin\EmployeeDetailsbyEmployeeCode.cshtml" />
+    <Content Include="Views\Admin\ExEmployeeInfoDetails.cshtml" />
+    <Content Include="Views\Admin\Login.cshtml" />
+    <Content Include="Views\Admin\Report.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ExEmployee\ChangePassword.cshtml" />
+    <Content Include="Views\ExEmployee\Dashboard.cshtml" />
+    <Content Include="Views\ExEmployee\ExEmployeeRegistration.cshtml" />
+    <Content Include="Views\ExEmployee\ExEmployeeRegistrationNew.cshtml" />
+    <Content Include="Views\ExEmployee\Login.cshtml" />
+    <Content Include="Views\ExEmployee\Verification.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdminCssJs\css\main.css.map" />
+    <Content Include="AdminCssJs\fonts\fontawesome-webfont.eot" />
+    <Content Include="AdminCssJs\fonts\fontawesome-webfont.ttf" />
+    <Content Include="AdminCssJs\fonts\fontawesome-webfont.woff" />
+    <Content Include="AdminCssJs\fonts\fontawesome-webfont.woff2" />
+    <Content Include="AdminCssJs\fonts\FontAwesome.otf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\Index\fonts\Amble-Regular-webfont.ttf" />
+    <Content Include="Content\Index\fonts\BonvenoCF-Light-webfont.ttf" />
+    <Content Include="Content\Index\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\Index\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\Index\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\Index\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\Index\fonts\icomoon.eot" />
+    <Content Include="Content\Index\fonts\icomoon.ttf" />
+    <Content Include="Content\Index\fonts\icomoon.woff" />
+    <Content Include="Content\Index\images\logo.psd" />
+    <Content Include="Content\Index\images\thumbnails\Thumbs.db" />
+    <Content Include="Content\Index\images\Thumbs.db" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ExEmployee\ExEmployeeRegistrationView.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ExEmployee\ExEmployeeHeathCard.cshtml" />
+    <Content Include="Views\ExEmployee\ExEmployeeMoneyReceipt.cshtml" />
+    <Content Include="Views\ExEmployee\Failed.cshtml" />
+    <Content Include="Views\ExEmployee\ForgetPassword.cshtml" />
+    <Content Include="Views\ExEmployee\InsuranceDetails.cshtml" />
+    <Content Include="Views\ExEmployee\InsurancePayDetails.cshtml" />
+    <Content Include="Views\ExEmployee\Success.cshtml" />
+    <Content Include="Views\ExEmployee\UpdateAge.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\AddInsuranceDetails.cshtml" />
+    <Content Include="Views\Admin\BIDRDetails.cshtml" />
+    <Content Include="Views\Admin\BIDRDetailsList.cshtml" />
+    <Content Include="Views\Admin\ChangePassword.cshtml" />
+    <Content Include="Views\Admin\EmpInsuranceDetails.cshtml" />
+    <Content Include="Views\Admin\ExEmployeeInsuranceDetails.cshtml" />
+    <Content Include="Views\Admin\ExEmployeeList.cshtml" />
+    <Content Include="Views\Admin\ExEmployeeRegistration.cshtml" />
+    <Content Include="Views\Admin\ExEmployeeRegistrationNew.cshtml" />
+    <Content Include="Views\Admin\InsuranceDetailsList.cshtml" />
+    <Content Include="Views\Admin\InsurancePremiumDetailsList.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\FinancialYear.cshtml" />
+    <Content Include="Views\Admin\FinancialYearDetailsList.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\AgeUpdation.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\NewtoOldStatus.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ExEmployee\LifeCertificate.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Admin\TogglePaymentButton.cshtml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>56630</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

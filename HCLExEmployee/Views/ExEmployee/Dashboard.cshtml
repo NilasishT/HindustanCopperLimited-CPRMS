@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/Applicant.cshtml";
+}
+<style>
+    table {
+        margin-top: 50px;
+        width: 60%;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+        text-align: center;
+    }
+
+    .tableHead {
+        font-size: 24px;
+        font-family: Monotype Corsiva;
+        font-weight: bold;
+    }
+
+    .tableSubHead, .tableSubHead a {
+        font-size: 30px;
+        font-family: Monotype Corsiva;
+        font-weight: bold;
+        color: #fff;
+    }
+</style>
+<legend><b><span style="color: #6f3706; font-size: 24px; padding-left: 45%">Dashboard</span></b></legend>
+<legend>
+    <b>
+        <span style="color: #6f3706; font-size: 20px; padding-left: 76%; font-family: Monotype Corsiva">
+            Welcome &nbsp;&nbsp;  <span style=" font-size: 25px;">@Session["strName"]</span><br />
+          <span style=" font-size: 20px;padding-left:76%;">Employee Code :&nbsp;&nbsp;</span> <span style=" font-size: 25px;"> @Session["strEmployeeCode"]</span>
+        </span>
+    </b>
+</legend>
+<center>
+
+     <legend>
+        <b>
+            <span style="color: #6f3706; font-size: 20px; padding-left:
+76%; font-family: Monotype Corsiva">
+               </span><br />
+               @if (ViewBag.CheckEmpRegApproval != 0)
+                {
+   
+                <span style=" font-size: 18px;color: blue;"></span>
+                }
+                 else
+                    {
+                    <span style=" font-size: 18px;color: blue;">Your Registration in Under Approval  </span>
+                    }
+         </b>
+    </legend>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="2" class="tableHead">
+                    Name : @ViewBag.Name
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2" class="tableSubHead">
+                    <a style="color:#6f3706;" href="@Url.Action("ExEmployeeRegistration", "ExEmployee")">Ex-Employee Details </a>
+                </td>
+            </tr>
+            @*<tr>
+            <td colspan="2" class="tableSubHead">
+                <a style="color:#6f3706;" href="@Url.Action("UpdateAge", "ExEmployee")">Age Updation </a>
+            </td>
+        </tr>*@
+
+            @if (ViewBag.CheckEmpRegApproval > 0)
+            {
+                <tr>
+                    <td colspan="2" class="tableSubHead">
+
+
+                        <a style="color:#6f3706;" href="@Url.Action("InsuranceDetails", "ExEmployee")">Insurance Details </a>
+
+
+                    </td>
+                </tr>
+            }
+            @if (ViewBag.CheckEmpInsuranceApproval > 0)
+            {
+                <tr>
+                    <td colspan="2" class="tableSubHead">
+                        @* @if (ViewBag.CheckEmpRegApproval > 0)*@
+                        @*{*@
+                        <a style="color:#6f3706;" href="@Url.Action("ExEmployeeHeathCard", "ExEmployee")" target="_blank">Health Card</a>
+                        @* }*@
+
+                    </td>
+                </tr>
+            }
+            @if (ViewBag.CheckLifeCertificate_Old > 0)
+            { 
+                <tr>
+                    <td colspan="2" class="tableSubHead">
+                       
+                        <a style="color:#6f3706;" href="@Url.Action("LifeCertificate", "ExEmployee")" target="_blank">Life Certificate</a>
+                        
+
+                    </td>
+                </tr>
+
+            }
+            <tr>
+                <td colspan="2" class="tableSubHead">
+                    <a style="color:#6f3706;" href="@Url.Action("ChangePassword", "ExEmployee")">Change Password </a>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="tableSubHead">
+                    <a style="color:#6f3706;" href="@Url.Action("Logout", "ExEmployee")">Logout </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</center>
+@if (ViewBag.msg != null)
+{
+    <script type="text/javascript">
+                    window.onload = function () {
+                        var aa = "@ViewBag.msg";
+                        alert(aa);
+                       // window.location.href = "/ExEmployee/Login";
+                    };
+    </script>
+}

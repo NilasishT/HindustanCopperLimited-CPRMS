@@ -1,0 +1,267 @@
+﻿@model HCLExEmployee.Models.tbl_mstInsuranceSlab
+@{
+    ViewBag.Title = "Insurance Details";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+<style>
+    fieldset {
+        min-width: 0;
+        padding-right: 20%;
+        margin: 0;
+        border: 0;
+    }
+
+    .col-lg-1 {
+        width: 5%;
+    }
+
+    .form-group {
+        padding-bottom: 40px;
+    }
+</style>
+<div class="col-lg-2">
+</div>
+<div class="col-lg-8">
+    <div class="well bs-component">
+        @using (@Html.BeginForm("AddInsuranceDetails", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+        <fieldset style="margin-top:60px;">
+            <legend>
+                Add/Edit Insurance Details<span style="color:Red; font-size:14px; padding-left:15%">
+                    (*) Fields are Required
+                </span>
+            </legend>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Financial Year<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.DropDownList("fk_FinYearId", null, "--Select--", new { @class = "form-control choosenDropdown" })
+                    @Html.ValidationMessageFor(model => model.fk_FinYearId, null, new { @style = "color:red" })
+                    @Html.HiddenFor(model => model.pk_intInsuranceId)
+                    @Html.HiddenFor(model => model.dtUpdateDate)
+
+
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    BIDR Name<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.DropDownList("fk_intBIDRId", null, "--Select--", new { @class = "form-control choosenDropdown" })
+                    @Html.ValidationMessageFor(model => model.fk_intBIDRId, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Age Band<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.DropDownList("fk_AgeBandId", null, "--Select--", new { @class = "form-control choosenDropdown" })
+
+                    @Html.ValidationMessageFor(model => model.fk_AgeBandId, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Total Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intTotalPremiumAmount, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intTotalPremiumAmount, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Full Premium Amount(Beneficiary)<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intBeneficiaryFullPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intBeneficiaryFullPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    January Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intJanuaryPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intJanuaryPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    February Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intFebruaryPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intFebruaryPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    March Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intMarchPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intMarchPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    April Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intAprilPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intAprilPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    May Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intMayPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intMayPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    June Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intJunePremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intJunePremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    July Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intJulyPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intJulyPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    August Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intAugustPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intAugustPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    September Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intSeptemberPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intSeptemberPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    October Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intOctoberPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intOctoberPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    November Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intNovemberPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intNovemberPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    December Premium Amount<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.intDecemberPremium, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.intDecemberPremium, null, new { @style = "color:red" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Start Date<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.dtStartDate, new { @class = "form-control date" })
+
+                    @Html.ValidationMessageFor(model => model.dtStartDate, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    End Date<span style="color:Red"> (*)</span>
+                </label>
+                <div class="col-lg-6">
+                    @Html.TextBoxFor(model => model.dtEndDate, new { @class = "form-control date" })
+
+                    @Html.ValidationMessageFor(model => model.dtEndDate, null, new { @style = "color:red" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-lg-6 control-label">
+                    Active Status
+                </label>
+                <div class="col-lg-6">
+                    @Html.DropDownListFor(model=>model.IsActive, new SelectListItem[]{
+
+                         new SelectListItem() {Text = "YES", Value="true"},
+                             new SelectListItem() {Text = "NO", Value="false"}}, new { @class = "form-control choosenDropdown" })
+
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-lg-6 col-lg-offset-6">
+                    <button type="submit" class="btn btn-primary">
+                        Submit
+                    </button>
+                    @Html.ActionLink("Cancel", "InsuranceDetailsList", null, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        </fieldset>
+        }
+    </div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+<script type="text/javascript">
+    window.onload = function () {
+
+        var aa = "@ViewBag.Message";
+                        alert(aa);
+            @*if (@ViewBag.Message== "Data Saved Successfully")
+            alert("@ViewBag.Message");*@
+
+            window.location.href = '/Admin/InsuranceDetailsList';
+
+        };
+</script>
+}

@@ -1,0 +1,174 @@
+﻿@{
+    ViewBag.Title = "Insurance Details for Admin";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+<style type="text/css">
+    .text {
+        display: block;
+        width: 100%;
+        padding: 4px 12px;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.44;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .form-group {
+        margin-bottom: 0px;
+    }
+
+    .col-lg-6 {
+        font-size: 15px;
+    }
+
+    .tabletext {
+        font-size: 15px;
+    }
+
+    tr {
+        height: 40px;
+    }
+</style>
+@using (Html.BeginForm("EmpInsuranceDetails", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row" style="z-index: 1; position: relative">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 2px #6f3706;">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size:25px; color:#6f3706;">
+                                        <b>Insurance Payment Details </b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center;margin-top:-40px;">
+                            <fieldset>
+                                <div class="form-group" style="padding-top: 50px; padding-bottom: 50px">
+                                    @*<label style="font-size: 20px; color: #6f3706; padding-bottom: 25px;">
+                            Insurance Payment Details
+                        </label>*@
+                                    <div class="col-lg-12">
+                                        <center>
+                                            <table class="tabletext" border="2" style="text-align: center; width: 80%">
+                                                <tr>
+                                                    <td class="col-lg-2"><b>Beneficiary Name</b> </td>
+                                                    <td class="col-lg-2"><b>Ex-Employee Code</b></td>
+                                                    <td class="col-lg-2"><b>Relation</b></td>
+                                                    <td class="col-lg-2"><b>Gender</b></td>
+                                                    <td class="col-lg-2"><b>Age</b></td>
+                                                    <td class="col-lg-2"><b>Age Band</b></td>
+                                                    <td class="col-lg-2"><b>Financial Year</b></td>
+                                                    <td class="col-lg-2"><b>BIDR Name</b></td>
+                                                    <td class="col-lg-2"><b>Premium Amount(Rs.)</b></td>
+                                                    <td class="col-lg-2"><b>Total Premium Amount(Rs.)</b></td>
+                                                    <td class="col-lg-2"><b>Premium Amount Paid(Rs.)</b></td>
+                                                    <td class="col-lg-2"><b>Payment Status </b></td>
+                                                </tr>
+                                                @foreach (var item in ViewBag.InsuranceDetails)
+                                                {
+                                                    <tr>
+                                                        <td> @item.strEmployeeName</td>
+                                                        <td> @item.strEmpCode </td>
+                                                        <td> @item.strRelationEMP</td>
+                                                        <td>@item.strSexEMP</td>
+                                                        <td>@item.intAgeEMP</td>
+                                                        <td>@item.strAgeBandEMP</td>
+                                                        <td>@item.strFinYearEMP</td>
+                                                        <td>@item.strBIDRNameEMP</td>
+                                                        <td>@item.EmployeeInsuranceAmount</td>
+                                                        <td rowspan="2">@item.decHCLAmount</td>
+                                                        <td rowspan="2">@item.decPayuAmount</td>
+                                                        @if (@item.strStatus == "success")
+                                                        {
+                                                            <td>Paid</td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td>Not Paid </td>
+}
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td> @item.strSpouseName</td>
+                                                        <td> @item.strEmpCode </td>
+                                                        <td> @item.strRelationSP</td>
+                                                        <td>@item.strSexSP</td>
+                                                        <td>@item.intAgeSP</td>
+                                                        <td>@item.strAgeBandSP</td>
+                                                        <td>@item.strFinYearSP</td>
+                                                        <td>@item.strBIDRNameSP</td>
+                                                        <td>@item.SpouseInsuranceAmount</td>
+                                                        @*<td>@item.intBeneficiaryFullPremiumSP</td>*@
+                                                        @*<td rowspan="2">@item.intTotalPremiumAmountSP</td>*@
+                                                        @if (@item.strStatus == "success")
+                                                        {
+                                                            <td>Paid</td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td>Not Paid </td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </table>
+                                        </center>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="border-top: 2px solid #6f3706;">
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="well bs-component">
+                            <div class="form-horizontal">
+                                <fieldset style="padding-left:130px;">
+                                    <div class="form-group" style="padding-top:-7px; padding-bottom:50px">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-4 control-label" style="color: #6f3706; font-size:large;padding-top:20px; padding-bottom:20px;">Admin Remarks</label>
+                                        <div class="col-lg-4">
+                                            @Html.TextArea("strRemarks", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="padding:25px">
+                                        <div class="col-lg-8 col-lg-offset-4">
+                                           
+                                                <button type="submit" class="btn btn-primary" value="Approved" name="btnSubmit">Approve</button>
+                                                <button type="submit" class="btn btn-primary" value="Reject" name="btnSubmit">Reject</button>
+                                                <button type="button" class="btn btn-primary" onclick="location.href = '../Dashboard';"
+                                                        value="Submit" name="strSubmit">
+                                                    Dashboard
+                                                </button>
+                                            </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.Message");
+            window.location.href = '../ExEmployeeInsuranceDetails';
+        }
+    </script>
+}

@@ -1,0 +1,205 @@
+﻿@model IEnumerable<HCLExEmployee.Models.tbl_mstExEmployee_Beneficiary>
+@{
+    ViewBag.Title = "UpdateAge";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+<style>
+    .col-lg-6 {
+        padding-top: 9px;
+        font-size: 15px;
+    }
+</style>
+
+@using (Html.BeginForm("UpdateAge", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", @autocomplete = "off" }))
+{
+
+    @Html.AntiForgeryToken()
+    <div class="row" style="z-index: 1; position: relative">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="row">
+                    <fieldset>
+                        <legend><b><span style="color:#6f3706; font-size:24px; padding-left:40%">Ex-Employee Age Updation</span></b></legend>
+                        <br />
+                        <br />
+                    </fieldset>
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Personal Information</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-lg-6">
+                            <div class="well bs-component">
+                                <div class="form-horizontal" style="border-right: 1px solid #fff">
+                                    <fieldset>
+                                        <label class="col-lg-4 control-label">
+                                            Ex-Employee Code
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6" style="padding-top: 1%">
+
+                                                @Html.DisplayFor(m => item.strEmployeeCode, null, new { @class = "form-control" })
+
+
+                                            </div>
+                                        </div>
+
+
+
+
+                                        @if (item.strRelation == "Self")
+                                        {
+                                            <label class="col-lg-4 control-label">
+                                                Ex-Employee Name
+                                            </label>
+                                        }
+                                        else
+                                        {
+                                            <label class="col-lg-4 control-label">
+                                                Spouse Name
+                                            </label>
+
+                                        }
+
+
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.DisplayFor(m => item.strBeneficiaryName, null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                                @*@Html.HiddenFor(model => model.pk_intEmployeeId)
+                                    @Html.HiddenFor(model => model.dtEntryDate)*@
+                                            </div>
+                                        </div>
+
+                                        @*<label class="col-lg-4 control-label">
+                                    Ex-Employee Designation<span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBox("strLastDesignation", null, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            <label class="col-lg-4 control-label">
+                                Relation
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.DisplayFor(m => item.strRelation, null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                </div>
+                            </div>*@
+
+                                        <label class="col-lg-4 control-label">
+                                            Date of Birth
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @{
+                                                    string DOBValue = item.dtDOB.ToShortDateString();
+                                                }
+                                                @Html.DisplayFor(m => DOBValue, null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Age As on Date
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @{
+                                                    string AsOnDateValue = item.dtAsOnDate.Value.ToShortDateString();
+                                                }
+                                                @Html.DisplayFor(m => AsOnDateValue, null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+
+                                        <label class="col-lg-4 control-label">
+                                            Age
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.DisplayFor(m => item.intAge, null, new { @class = "form-control", @readonly = "readonly" })
+                                                Years
+                                            </div>
+                                        </div>
+
+
+
+                                        @*<label class="col-lg-4 control-label">
+                                Ex-Employee Age Band
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6" style="padding-top: 1%">
+                                    @Html.TextBox("strAgeBand_Self", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                </div>
+                            </div>
+
+                            <label class="col-lg-4 control-label">
+                                Email<span style="color: Red">(*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBox("strEmail", null, new { @class = "form-control" })
+
+                                </div>
+                            </div>
+
+                            <label class="col-lg-4 control-label">
+                                MobileNo. <span style="color: Red">(*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBox("strMobile", null, new { @class = "form-control", type = "number" })
+
+                                </div>
+                            </div>*@
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-lg-12" style="border-top: 1px solid #fff">
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div class="col-lg-10 col-lg-offset-5">
+                                @if (ViewBag.IsAdminApproved == null || ViewBag.IsAdminApproved != true)
+                                {
+                                    <button type="submit" class="btn btn-primary" value="Submit" name="strSubmit" id="Submit" onclick="return submiterror()">
+                                        Update
+                                    </button>
+                                }
+                                <button type="button" class="btn btn-primary" onclick="location.href = '../ExEmployee/Dashboard';"
+                                        value="Submit" name="strSubmit">
+                                    Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div style="color: Red; text-align: center; font-size: 16px">@ViewBag.Message1</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}

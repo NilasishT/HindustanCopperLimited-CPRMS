@@ -1,0 +1,153 @@
+﻿@{
+    ViewBag.Title = "Toggle Payment Status";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+
+
+
+<style>
+    fieldset {
+        min-width: 0;
+        padding-right: 20%;
+        margin: 0;
+        border: 0;
+    }
+
+    .col-lg-1 {
+        width: 5%;
+    }
+
+    .form-group {
+        padding-bottom: 40px;
+    }
+</style>
+<div class="col-lg-2">
+</div>
+<div class="col-lg-12" style="margin: 8px; border: solid 1px #6f3706">
+
+    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706;
+        margin: 8px; border: solid 1px #6f3706">
+        <div class="form-horizontal">
+            <fieldset style="padding-right:0%;">
+                <label style="font-size: medium">
+                    <b>Active /Deactive Payment Button of Ex-Employees </b>
+                </label>
+            </fieldset>
+        </div>
+    </div>
+    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706;
+        margin: 8px; border: solid 1px #6f3706">
+        <div class="form-horizontal">
+            <fieldset style="padding-right:0%;">
+                <label style="font-size: medium; color: #C46127;">
+                    @{
+
+                        if (@ViewBag.userflag != null)
+                        {
+                            var IsEnabledVal = @ViewBag.userflag ? "Activated" : "Deactivated";
+                            <b><span style="color: #6f3706;" >Status: </span>Payment Button Is @IsEnabledVal </b>
+
+                        }
+
+                    }
+
+                    <br />
+
+                </label>
+            </fieldset>
+        </div>
+    </div>
+</div>
+@using (@Html.BeginForm("TogglePaymentButton", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <fieldset style="margin-top:60px;">
+        <legend>
+
+            <span style="color:Red; font-size:14px; padding-left:45%">
+
+            </span>
+        </legend>
+
+
+        <div class="form-group">
+            <div class="col-lg-4 col-lg-offset-6">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-lg-6 col-lg-offset-6">
+                @*<button type="submit" class="btn btn-primary">
+            Submit
+        </button>*@
+                @if(ViewBag.userflag==false)
+                {
+                <button type="submit" class="btn btn-primary" value="Activate" id="btnActive" name="strButtonName">
+                    Activate Payment Button
+                </button>
+                }
+                else
+                {
+                <button type="submit" class="btn btn-primary" value="Deactivate" id="btnDeactive" name="strButtonName">
+                    Deactivate Payment Button
+                </button>
+                }
+            </div>
+        </div>
+    </fieldset>
+}
+</div>
+
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.Message");
+            window.location.href = '/Admin/Dashboard';
+
+        };
+    </script>
+}
+<script type="text/javascript">
+
+   
+   
+    $(document).ready(function () {
+        /*$('#btnDeactive').hide();*/
+
+        //$('#btnActive').click(function () {
+        //    var currentText = $(this).val();
+        //   // alert(currentText);
+        //    if (currentText === 'Activate Payment Button') {
+        //       // alert('True');
+        //        $('#btnSubmit').val('Deactivate Payment Button');
+
+        //    }
+        //    else {
+        //       // alert('False');
+        //      //  $('#btnSubmit').html('Activate Payment Button').addClass('btn btn-primary').bind('click');
+        //        $('#btnSubmit').val('Activate Payment Button');
+
+                
+        //    }
+
+        //});
+
+        $('#btnActive').click(function () {
+
+            $('#btnDeactive').show();
+            $('#btnActive').hide();
+
+        });
+        $('#btnDeactive').click(function () {
+
+            $('#btnActive').show();
+            $('#btnDeactive').hide();
+
+        });
+
+    });
+</script>
+
+

@@ -1,0 +1,111 @@
+﻿@model HCLExEmployee.Models.tbl_mstFinancialYear
+@{
+    ViewBag.Title = "Financial Year Details";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+<style>
+    fieldset {
+        min-width: 0;
+        padding-right: 20%;
+        margin: 0;
+        border: 0;
+    }
+
+    .col-lg-1 {
+        width: 5%;
+    }
+
+    .form-group {
+        padding-bottom: 40px;
+    }
+</style>
+<div class="col-lg-2">
+</div>
+<div class="col-lg-8">
+    <div class="well bs-component">
+        @using (@Html.BeginForm("FinancialYear", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <fieldset style="margin-top:60px;">
+                <legend>
+                    Add/Edit Year Details<span style="color:Red; font-size:14px; padding-left:25%">
+                        (*) Fields are Required
+                    </span>
+                </legend>
+                <div class="form-group">
+                    <label class="col-lg-6 control-label">
+                        Financial Year<span style="color:Red"> (*)</span>
+                    </label>
+                    <div class="col-lg-6">
+                        @*@Html.DropDownList("pk_intFinYearId", null, "--Select--", new { @class = "form-control choosenDropdown" })*@
+
+                        @Html.DropDownList("strFinYear", new List<SelectListItem>
+    {
+    new SelectListItem { Value = "2025-2026", Text = "2025-2026" },
+    new SelectListItem { Value = "2026-2027", Text = "2026-2027" },
+    new SelectListItem { Value = "2024-2025", Text = "2024-2025" },
+    new SelectListItem { Value = "2027-2028", Text = "2027-2028" },
+    new SelectListItem { Value = "2028-2029", Text = "2028-2029" }
+    }, "--Select--",new{@class = "form-control"})
+    @Html.ValidationMessageFor(model => model.pk_intFinYearId, null, new { @style = "color:red" })
+    @Html.HiddenFor(model => model.pk_intFinYearId)
+    @Html.HiddenFor(model => model.dtUpdateDate)
+
+</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="col-lg-6 control-label">
+                        Start Year<span style="color:Red"> (*)</span>
+                    </label>
+                    <div class="col-lg-6">
+                        @Html.TextBoxFor(model => model.intStartYear, new { @class = "form-control" })
+
+                        @Html.ValidationMessageFor(model => model.intStartYear, null, new { @style = "color:red" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-6 control-label">
+                        End Year<span style="color:Red"> (*)</span>
+                    </label>
+                    <div class="col-lg-6">
+                        @Html.TextBoxFor(model => model.intEndYear, new { @class = "form-control" })
+
+                        @Html.ValidationMessageFor(model => model.intEndYear, null, new { @style = "color:red" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-6 control-label">
+                        Active Status
+                    </label>
+                    <div class="col-lg-6">
+                        @Html.DropDownListFor(model=>model.IsActive, new SelectListItem[]{
+
+                             new SelectListItem() {Text = "YES", Value="True"},
+                                 new SelectListItem() {Text = "NO", Value="False"}}, new { @class = "form-control choosenDropdown" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-lg-6 col-lg-offset-6">
+                        <button type="submit" class="btn btn-primary">
+                            Submit
+                        </button>
+                        @Html.ActionLink("Cancel", "FinancialYearDetailsList", null, new { @class = "btn btn-default" })
+                    </div>
+                </div>
+            </fieldset>
+        }
+    </div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.Message");
+            window.location.href = '/Admin/FinancialYearDetailsList';
+
+        };
+    </script>
+}

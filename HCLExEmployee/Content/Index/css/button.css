@@ -1,0 +1,53 @@
+@charset "utf-8";
+.newButton {
+	
+	/*Step 2: Basic newButton Styles*/
+	display: block;
+	height: 22px;
+	width: 100px;
+	background: #34696f;
+	border: 1px solid #d2680a;
+	
+	/*Step 3: Text Styles*/
+	color:#051b64;
+	text-align: center;
+	font-family:'Poppins', sans-serif;
+	font-size:14px;
+	font-weight:400;
+	padding-top:6px;
+	text-decoration:none;
+	
+	/*Step 4: Fancy CSS3 Styles*/
+	/*background: -webkit-linear-gradient(top, #34696f, #2f5f63);
+	background: -moz-linear-gradient(top, #34696f, #2f5f63);
+	background: -o-linear-gradient(top, #34696f, #2f5f63);
+	background: -ms-linear-gradient(top, #34696f, #2f5f63);
+	background: linear-gradient(top, #34696f, #2f5f63);*/
+	
+	background: #ea811a; /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(#084fb9, #c1fcff); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(#084fb9, #c1fcff); /* For Opera 11.1 to 12.0   #ea811a, #f8db4b*/
+    background: -moz-linear-gradient(#084fb9, #c1fcff); /* For Firefox 3.6 to 15 f2c785*/
+    background: linear-gradient(#084fb9, #c1fcff); /* Standard syntax */
+	
+	-webkit-border-radius: 50px;
+	-khtml-border-radius: 50px;
+	-moz-border-radius: 50px;
+	border-radius: 20px;
+	
+	-webkit-box-shadow: 0 8px 0 #8a3a08;
+	-moz-box-shadow: 0 8px 0 #8a3a08;
+	box-shadow: 0 1px 0 #8a3a08;
+	
+	text-shadow: 0 2px 2px rgba(255, 255, 255, 0.2);
+	
+}
+ 
+
+a.newButton:hover {
+	background: #ea811a; /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(#eebd71, #ffffff); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(#eebd71, #ffffff); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(#eebd71, #ffffff); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(#eebd71, #ffffff); /* Standard syntax */
+}

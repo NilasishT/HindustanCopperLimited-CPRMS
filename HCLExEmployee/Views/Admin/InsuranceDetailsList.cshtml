@@ -1,0 +1,208 @@
+﻿@model IEnumerable<HCLExEmployee.Models.VW_InsuranceBIDRAgeBand>
+@{
+    ViewBag.Title = "Insurance Details List";
+    Layout = "~/Views/Shared/Dashboard.cshtml";
+}
+
+<style>
+    a {
+        color: blue;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div class="well bs-component">
+
+        @using (Html.BeginForm())
+        {
+
+            @Html.ActionLink("Add Insurance Details", "AddInsuranceDetails", null, new { @class = "btn btn-primary" })
+            <br />
+            <br />
+
+            <fieldset>
+                <div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            <br />
+                            <input type="button" class="btn btn-primary" value="Set ACTIVE Status NO" id="btnApprove" style="margin-bottom: 2%" />
+
+                            <div class="clear">
+                            </div>
+
+                            <div class="card">
+                                <div class="card-body">
+                                    <input type="checkbox" id="selectAll" /> <label for="selectAll" style="font-size: larger;">Select All</label>
+
+                                    <div class="clear">
+                                    </div>
+                                    <table id="sampleTable" class="table table-hover table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Edit</th>
+                                                <th>Financial Year</th>
+                                                <th>BIDR Name</th>
+                                                <th>Age Band</th>
+                                                <th>Total Premium Amount</th>
+                                                <th>Full Premium Amount(Beneficiary)</th>
+                                                <th>January Premium Amount</th>
+                                                <th>February Premium Amount</th>
+                                                <th>March Premium Amount</th>
+                                                <th>April Premium Amount</th>
+                                                <th>May Premium Amount</th>
+                                                <th>June Premium Amount</th>
+                                                <th>July Premium Amount</th>
+                                                <th>August Premium Amount</th>
+                                                <th>September Premium Amount</th>
+                                                <th>October Premium Amount</th>
+                                                <th>November Premium Amount</th>
+                                                <th>December Premium Amount</th>
+
+                                                <th>Active Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @foreach (var item in Model)
+                                            {
+                                                <tr>
+                                                    @if (item.IsActive == true)
+                                                    {
+                                                        <td>
+                                                            @Html.CheckBox(item.pk_intInsuranceId.ToString(), false, new { id = item.pk_intInsuranceId.ToString(), @class = "individualCheckbox" })
+
+
+
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>@Html.CheckBox(item.pk_intInsuranceId.ToString(), true, new { id = item.pk_intInsuranceId.ToString(), @class = "individualCheckbox" })</td>
+                                                    }
+                                                    <td>@Html.ActionLink("Edit", "AddInsuranceDetails", new { id = item.pk_intInsuranceId })</td>
+                                                    <td>@item.strFinYear</td>
+                                                    <td> @item.strBIDRName</td>
+                                                    <td>@item.strAgeBand</td>
+                                                    <td>@item.intTotalPremiumAmount</td>
+                                                    <td>@item.intBeneficiaryFullPremium</td>
+                                                    <td>@item.intJanuaryPremium</td>
+                                                    <td>@item.intFebruaryPremium</td>
+                                                    <td>@item.intMarchPremium</td>
+                                                    <td>@item.intAprilPremium</td>
+                                                    <td>@item.intMayPremium</td>
+                                                    <td>@item.intJunePremium</td>
+                                                    <td>@item.intJulyPremium</td>
+                                                    <td>@item.intAugustPremium</td>
+                                                    <td>@item.intSeptemberPremium</td>
+                                                    <td>@item.intOctoberPremium</td>
+                                                    <td>@item.intNovemberPremium</td>
+                                                    <td>@item.intDecemberPremium</td>
+                                                    @if (item.IsActive == true)
+                                                    {
+                                                        <td>YES</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>NO</td>
+                                                    }
+
+                                                </tr>
+
+                                            }
+
+
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+        }
+    </div>
+</div>
+<script type="text/javascript">
+
+    Array.prototype.remove_by_value = function (val) {
+        for (var i = 0; i < this.length; i++) {
+            if (this[i] === val) {
+                this.splice(i, 1);
+                i--;
+            }
+        }
+        return this;
+    }
+    var array = [];
+
+    //$('body').on('change', 'input[type="checkbox"]', function () {
+    //    //var id = this.id.split('_')[1];
+    //    var id = this.id;
+    //    if ($(this).is(':checked')) {
+    //        alert(id);
+    //        array.push(id);
+    //        alert(array);
+
+    //    }
+    //    else {
+
+    //        array.remove_by_value(id);
+
+    //    }
+    //});
+
+    $("#btnApprove").click(function () {
+       // alert(arrToString);
+        var arrToString = array.toString();
+        $.ajax({
+            url: "../Admin/GetDataFromInsurance",
+            type: "POST",
+            datatype: "json",
+            serverSide: true,
+            data: { "arrToString": arrToString },
+            success: function (Data) {
+                /* alert(Data.message);*/
+                //window.location.href = "../ExEmployeeInfoDetails";
+                window.location.href = '/Admin/Dashboard';
+                window.location.href = "https://hindustancopper.com/cprms/Admin/InsuranceDetailsList";
+            },
+            error: function () {
+                alert('Error');
+            }
+        })
+    });
+
+    
+    // When the "Select All" checkbox is clicked
+    $("#selectAll").on("change", function () {
+        var id;
+        // Get the checked status of the "Select All" checkbox
+        var isChecked = $(this).prop("checked");
+
+        // Set the checked status of all individual checkboxes
+        $(".individualCheckbox").prop("checked", isChecked);
+
+        $(".individualCheckbox").each(function () {
+                       
+            if ($(this).is(':checked')) {
+                id = this.id;
+               // alert(id);
+                array.push(id);
+                //alert(array);                
+            }
+            else {
+            array.remove_by_value(id);
+        }
+        });
+    });
+
+
+</script>
+
+
+

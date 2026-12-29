@@ -1,0 +1,2509 @@
+﻿@model HCLExEmployee.Models.tbl_mstExEmployeeProfileDetails
+@{
+    ViewBag.Title = "Ex-Employee Registration";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+<style>
+    a {
+        color: #6f3706;
+    }
+</style>
+
+@using (Html.BeginForm("ExEmployeeRegistration", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", @autocomplete = "off" }))
+{
+
+    @Html.AntiForgeryToken()
+
+    <div class="row" style="z-index: 1; position: relative">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-12" style="text-align: right">
+                        <span style="color: Red; font-size: 14px; padding-left: 65%">
+                            @*(*) Fields are Mandatory*@
+                        </span>
+                    </div>
+                    <fieldset>
+                        <legend><b><span style="color:#6f3706; font-size:24px; padding-left:40%">Ex-Employee Registration</span>   <span style="color:Red; font-size:14px; padding-left:20%"> (*) Fields are Mandatory </span></b></legend>
+                        <legend><b><span style="color:#6f3706; font-size:24px; padding-left:40%"></span><span style="color:Red; padding-left:30%; font-size:15px">(Upload Max. file size for PDF 250 KB/ Photo 50KB)</span></b></legend>
+                        <br />
+                        <br />
+                    </fieldset>
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Personal Information</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #fff">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Code <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+
+                                            @Html.TextBox("strEmployeeCode", null, new { @class = "form-control" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Office Name <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+                                            @Html.DropDownList("fk_OfficeMasterId", null, "--Select--", new { @class = "form-control" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Name
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strBeneficiaryName", null, new { @class = "form-control" })
+
+
+                                            @*@Html.HiddenFor(model => model.pk_intEmployeeId)
+                                @Html.HiddenFor(model => model.dtEntryDate)*@
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Designation<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @if (ViewBag.strLastDesignation != null)
+                                            {
+                                                @Html.TextBox("strLastDesignation", (string)ViewBag.strLastDesignation, new { @class = "form-control" })}
+                                            else
+                                            {
+                                                @Html.TextBox("strLastDesignation", null, new { @class = "form-control" })
+                                            }
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Grade <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @*@Html.TextBox("strExEmployeeGrade", null, new { @class = "form-control", @readonly = "readonly" })*@
+                                            @Html.DropDownList("fk_intEmpGradeId", null, "--Select--", new { @class = "form-control" })
+
+                                        </div>
+                                    </div>
+                                    <div class="self">
+                                        <label class="col-lg-4 control-label">
+                                            Relation
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strRelation", null, new { @class = "form-control" })
+
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Gender
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strSex", null, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+
+                                        <label class="col-lg-4 control-label">
+                                            Date of Birth
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("dtDOB", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+
+                                        <label class="col-lg-4 control-label">
+                                            Age
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("intAge", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Age As on Date
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("dtAsOnDate", (string)ViewBag.dtAsOnDate, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Ex-Employee Age Band
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6" style="padding-top: 1%">
+                                                @Html.TextBox("strAgeBand_Self", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Email<span style="color: Red">(*)</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strEmail", null, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            MobileNo. <span style="color: Red">(*)</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strMobile", null, new { @class = "form-control", type = "number" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #fff">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Registration Entry Date<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("RegDate", (string)ViewBag.RegDate, new { @class = "form-control", @readonly = "readonly" })
+
+                                            @Html.HiddenFor(model => model.pk_intEmployeeId)
+                                            @Html.HiddenFor(model => model.dtEntryDate)
+                                            @Html.HiddenFor(model => model.IsActive)
+                                            @Html.HiddenFor(model => model.IsAdminApproved)
+                                            @*@Html.HiddenFor(model => model.strEmail)*@
+                                            @Html.HiddenFor(model => model.strEmailOTP)
+                                            @Html.HiddenFor(model => model.strVerify)
+                                            @Html.HiddenFor(model => model.strPassword)
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Premium Status<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @*@Html.DropDownList("strPremiumStatus", new List<SelectListItem> {
+                                new SelectListItem {Text="Both Self and Spouse",Value="Both Self and Spouse"},
+                                new SelectListItem {Text="Single Premium( Self Only)",Value="Single Premium( Self Only)"},
+                                new SelectListItem {Text="Single Premium( Spouse Only)",Value="Single Premium( Spouse Only)"}
+                                                         }, "--Select--", new { @class = "form-control" })*@
+
+                                            @Html.DropDownList("strPremiumStatus", null, "--Select--", new { @class = "form-control" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Premium Payment Opt Date
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+
+                                            @*@if (Model != null && Model.dtPaymentOptDate != null)
+                                {
+                                      @Html.TextBoxFor(m => m.dtPaymentOptDate, (string)ViewBag.dtPaymentOptDate, new { @class = "form-control",@readonly="readonly" })
+
+                                }
+                                else
+                                {
+                                 Model.dtPaymentOptDate = Convert.ToDateTime("2025-01-01");
+                                @Html.TextBoxFor(m => m.dtPaymentOptDate,"{0:d}", new { @class = "form-control", @readonly = "readonly"})
+
+                                }*@
+
+                                            @*ssg new code 15/12/2024*@
+                                            @if (Model != null && Model.dtPaymentOptDate != null)
+                                            {
+                                                @Html.TextBoxFor(m => m.dtPaymentOptDate, "{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                                            }
+                                            else
+                                            {
+                                                // Initialize Model.dtPaymentOptDate if it is null
+                                                if (Model != null)
+                                                {
+                                                    Model.dtPaymentOptDate = Convert.ToDateTime("2025-02-01");
+                                                }
+
+                                                // Now render the TextBoxFor element
+                                                @Html.TextBoxFor(m => m.dtPaymentOptDate, "{0:d}", new { @class = "form-control", @readonly = "readonly" })
+                                            }
+
+                                            @*ssg new code ends*@
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="spouse">
+
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Name
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strBeneficiaryName_Spouse", null, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">
+                                            Relation
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strRelation_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Gender
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strSex_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Date of Birth
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("dtDOB_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Age
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("intAge_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Age As on Date
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("dtAsOnDate_Spouse", (string)ViewBag.dtAsOnDate_Spouse, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Age Band
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6" style="padding-top: 1%">
+                                                @Html.TextBox("strAgeBand_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Spouse Email<span style="color: Red">(*)</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @Html.TextBox("strEmail_Spouse", null, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label">
+                                            Spouse MobileNo. <span style="color: Red">(*)</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+
+                                                @Html.TextBox("strMobile_Spouse", null, new { @class = "form-control", type = "number" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="spouse">
+                            <label class="col-lg-4 control-label">
+                                Year of Separation(If Any)
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.DropDownList("intYearOfSeparation", null, "--Select--", new { @class = "form-control" })
+
+
+                                </div>
+                            </div>
+                        </div>*@
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Personal Details</b><br />
+                                        <p style="color:Red">(Upload Max. file size for PDF 250 KB/ Photo 50KB)</p>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #fff">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Date of Retirement <span style="color: Red"></span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtRetirementDate", null, new { @class = "form-control", @readonly = "readonly" })
+                                            @*@Html.TextBoxFor(model => model.intYearOfRetirement, null, new { @class = "form-control date", @id = "intYearOfRetirement" })*@
+                                            @* <select id="intYearOfRetirement" class="form-control" style="width: 100%; display:inline-block;" value=""></select>*@
+                                            @*@Html.DropDownList("intYearOfRetirement", null, "--Select--", new { @class = "form-control" })*@
+
+                                        </div>
+                                    </div>
+                                    <div class="self">
+                                        <label class="col-lg-4 control-label">
+                                            Service Certificate Upload<span style="color: Red"> (*)</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                                            <input type="file" name="strFileUploadservicecertificate" id="strFileUploadservicecertificate" class="form-control" form-control />
+                                            @if (ViewBag.strFileUploadservicecertificate != null)
+                                            {
+                                                <a href="@ViewBag.strFileUploadservicecertificate.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Service Certificate</a>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                            @Html.HiddenFor(model => model.strFileUploadservicecertificate, new { id = "hdstrFileUploadservicecertificate" })
+
+
+
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Life Certificate Upload <span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                                            <input type="file" name="strFileUploadLifeCertificate" id="strFileUploadLifeCertificate" class="form-control" form-control />
+                                            @if (ViewBag.strFileUploadLifeCertificate != null)
+                                            {
+                                                @*<a href="@ViewBag.strFileUploadLifeCertificate.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Life Certificate</a>*@
+                                                <a href="@ViewBag.strFileUploadLifeCertificate.Replace("~", "/")" target="_blank">View Life Certificate</a>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    @Html.HiddenFor(model => model.strFileUploadLifeCertificate, new { id = "hdstrFileUploadLifeCertificate" })
+
+                                </div>
+                            </div>
+
+                            <label class="col-lg-4 control-label">
+                                Is Ex-Employee Expired
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.CheckBoxFor(model => model.IsEmployeeExpired, new { @class = "form-control" })
+
+                                </div>
+                                @Html.HiddenFor(model => model.IsEmployeeExpired, new { id = "hdIsEmployeeExpired" })
+                            </div>
+
+
+                            <label class="col-lg-4 control-label">
+                                Death Certificate Upload of Ex-Employee(If Any)
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                                <input type="file" name="strFileUploadDeathCertificateofEmployee"
+                                       id="strFileUploadDeathCertificateofEmployee" class="form-control" form-control />
+
+                                @if (ViewBag.strFileUploadDeathCertificateofEmployee != null)
+                                {
+                                    <a href="@ViewBag.strFileUploadDeathCertificateofEmployee.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Death Certificate</a>
+                                }
+                                else
+                                {<span class="text">File not uploaded</span>}
+                            </div>
+                            @Html.HiddenFor(model => model.strFileUploadDeathCertificateofEmployee, new { id = "hdstrFileUploadDeathCertificateofEmployee" })
+                        </div>
+                        <div class="spouse">
+                            <label class="col-lg-4 control-label">
+                                Death Certificate Upload of Spouse(If Any)
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+
+                                <input type="file" name="strFileUploadDeathCertificateofSpouse"
+                                       id="strFileUploadDeathCertificateofSpouse" class="form-control" form-control />
+
+                                @if (ViewBag.strFileUploadDeathCertificateofSpouse != null)
+                                {
+                                    <a href="@ViewBag.strFileUploadDeathCertificateofSpouse.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Death Certificate</a>
+                                }
+                                else
+                                {<span class="text">File not uploaded</span>}
+                            </div>
+                            @Html.HiddenFor(model => model.strFileUploadDeathCertificateofSpouse, new { id = "hdstrFileUploadDeathCertificateofSpouse" })
+                        </div>
+                    </div>
+                    <div class="self">
+                        <label class="col-lg-4 control-label">
+                            PAN No.of Ex-Employee <span style="color: Red">(*)</span>
+                        </label>
+                        <div class="form-group">
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.strPANNoEmployee, null, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.strPANNoEmployee, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <label class="col-lg-4 control-label">
+                            PAN Card of Ex-Employee Upload <span style="color: Red">(*)</span>
+                        </label>
+                        <div class="form-group">
+                            <div class="col-lg-6">
+                                @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+
+                            <input type="file" name="strFileUploadPANNoEmployee" class="form-control" form-control
+                                   id="strFileUploadPANNoEmployee" />
+
+                            @if (ViewBag.strFileUploadPANNoEmployee != null)
+                            {
+                                <a href="@ViewBag.strFileUploadPANNoEmployee.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View PAN No.Document</a>
+                            }
+                            else
+                            {<span class="text">File not uploaded</span>}
+                        </div>
+                        @Html.HiddenFor(model => model.strFileUploadPANNoEmployee, new { id = "hdstrFileUploadPANNoEmployee" })
+
+                    </div>
+                </div>
+                <div class="spouse">
+                    <label class="col-lg-4 control-label">
+                        PAN No. of Spouse<span style="color: Red"> (*)</span>
+                    </label>
+                    <div class="form-group">
+                        <div class="col-lg-6">
+
+                            @Html.TextBoxFor(model => model.strPANNoBeneficiary, null, new { @class = "form-control" })
+                            @*@Html.ValidationMessageFor(model => model.strPANNoBeneficiary, null, new { @class = "text-danger" })*@
+                        </div>
+                    </div>
+                    <label class="col-lg-4 control-label">
+                        PAN Card of Spouse Upload<span style="color: Red"> (*)</span>
+                    </label>
+                    <div class="form-group">
+                        <div class="col-lg-6">
+                            @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                        <input type="file" name="strFileUploadPANNoBeneficiary" class="form-control" form-control
+                               id="strFileUploadPANNoBeneficiary" />
+
+                        @if (ViewBag.strFileUploadPANNoBeneficiary != null)
+                        {
+                            <a href="@ViewBag.strFileUploadPANNoBeneficiary.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View PAN No.Document</a>
+                        }
+                        else
+                        {<span class="text">File not uploaded</span>}
+                    </div>
+                    @Html.HiddenFor(model => model.strFileUploadPANNoBeneficiary, new { id = "hdstrFileUploadPANNoBeneficiary" })
+                </div>
+                </div>
+                </fieldset>
+                </div>
+                </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset>
+                            <div class="self">
+                                <label class="col-lg-4 control-label">
+                                    Aadhar No. of Ex-Employee <span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strAadharNoEmployee, new { @class = "form-control", type = "number" })
+
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Aadhar Card of Ex-Employee Upload<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                                    <input type="file" name="strFileUploadAadharNoEmployee" class="form-control" form-control
+                                           id="strFileUploadAadharNoEmployee" />
+
+                                    @if (ViewBag.strFileUploadAadharNoEmployee != null)
+                                    {
+                                        <a href="@ViewBag.strFileUploadAadharNoEmployee.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View  Aadhar Document</a>
+                                    }
+                                    else
+                                    {<span class="text">File not uploaded</span>}
+                                </div>
+                                @Html.HiddenFor(model => model.strFileUploadAadharNoEmployee, new { id = "hdstrFileUploadAadharNoEmployee" })
+
+                            </div>
+                        </div>
+                        <div class="spouse">
+                            <label class="col-lg-4 control-label">
+                                Aadhar No. of Spouse<span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBoxFor(model => model.strAadharNoBeneficiary, null, new { @class = "form-control", type = "number" })
+                                </div>
+                            </div>
+                            <label class="col-lg-4 control-label">
+                                Aadhar Card of Spouse Upload <span style="color: Red">(*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+
+                                <input type="file" name="strFileUploadAadharNoBeneficiary" class="form-control" form-control
+                                       id="strFileUploadAadharNoBeneficiary" />
+
+                                @if (ViewBag.strFileUploadAadharNoBeneficiary != null)
+                                {
+                                    <a href="@ViewBag.strFileUploadAadharNoBeneficiary.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View  Aadhar Document</a>
+                                }
+                                else
+                                {<span class="text">File not uploaded</span>}
+                            </div>
+                            @Html.HiddenFor(model => model.strFileUploadAadharNoBeneficiary, new { id = "hdstrFileUploadAadharNoBeneficiary" })
+
+                        </div>
+                    </div>
+                    <div class="self">
+                        <label class="col-lg-4 control-label">
+                            Ex-Employee Image Upload <span style="color: Red">(*)</span>
+                        </label>
+                        <div class="form-group">
+                            <div class="col-lg-6">
+                                @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+
+                            <input type="file" name="strFileUploadImageEmployee" class="form-control" form-control
+                                   id="strFileUploadImageEmployee" />
+
+                            @if (ViewBag.strFileUploadImageEmployee != null)
+                            {
+                                <a href="@ViewBag.strFileUploadImageEmployee.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Employee Photo</a>
+                            }
+                            else
+                            {<span class="text">File not uploaded</span>}
+                        </div>
+                        @Html.HiddenFor(model => model.strFileUploadImageEmployee, new { id = "hdstrFileUploadImageEmployee" })
+
+                    </div>
+                </div>
+                <div class="spouse">
+                    <label class="col-lg-4 control-label">
+                        Spouse Image Upload<span style="color: Red"> (*)</span>
+                    </label>
+                    <div class="form-group">
+                        <div class="col-lg-6">
+                            @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                        <input type="file" name="strFileUploadImageBeneficiary" class="form-control" form-control
+                               id="strFileUploadImageBeneficiary" />
+
+                        @if (ViewBag.strFileUploadImageBeneficiary != null)
+                        {
+                            <a href="@ViewBag.strFileUploadImageBeneficiary.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Spouse Photo</a>
+                        }
+                        else
+                        {<span class="text">File not uploaded</span>}
+                    </div>
+                    @Html.HiddenFor(model => model.strFileUploadImageBeneficiary, new { id = "hdstrFileUploadImageBeneficiary" })
+
+                </div>
+                </div>
+                <label class="col-lg-4 control-label">
+                    Cancelled Cheque Upload<span style="color: Red"> (*)</span>
+                </label>
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                    <input type="file" name="strFileUploadCancelledCheque" class="form-control" form-control
+                           id="strFileUploadCancelledCheque" />
+
+                    @if (ViewBag.strFileUploadCancelledCheque != null)
+                    {
+                        <a href="@ViewBag.strFileUploadCancelledCheque.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Cancelled Cheque Document</a>
+                    }
+                    else
+                    {<span class="text">File not uploaded</span>}
+                </div>
+                @Html.HiddenFor(model => model.strFileUploadCancelledCheque, new { id = "hdstrFileUploadCancelledCheque" })
+
+                </div>
+
+
+
+                @* <label class="col-lg-4 control-label">
+        ECS Mandate Upload<span style="color: Red"> (*)</span>
+    </label>
+    <div class="form-group">
+        <div class="col-lg-6"><span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>
+            <input type="file" name="strFileUploadECSMandate" class="form-control" form-control
+                   id="strFileUploadECSMandate" />
+            @if (ViewBag.strFileUploadECSMandate != null)
+            {
+                <a href="@ViewBag.strFileUploadECSMandate.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View ECS Mandate Certificate</a>
+            }
+        </div>
+        @Html.HiddenFor(model => model.strFileUploadECSMandate, new { id = "hdstrFileUploadECSMandate" })
+
+    </div>*@
+
+
+                <label class="col-lg-4 control-label">
+                    Spouse Life Certificate Upload <span style="color: Red"> </span>
+                </label>
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        @*<span style="color:Red">Max. size for PDF 250 KB/ Photo 50KB</span>*@
+                    <input type="file" name="strFileUploadLifeCertificateBeneficiary" id="strFileUploadLifeCertificateBeneficiary" class="form-control" form-control />
+                    @if (ViewBag.strFileUploadLifeCertificateBeneficiary != null)
+                    {
+                        <a href="@ViewBag.strFileUploadLifeCertificateBeneficiary.Replace("~", "https://hindustancopper.com/cprms")" target="_blank">View Life Certificate</a>
+                    }
+                    else
+                    {<span class="text">File not uploaded</span>}
+                </div>
+                @Html.HiddenFor(model => model.strFileUploadLifeCertificateBeneficiary, new { id = "hdstrFileUploadLifeCertificateBeneficiary" })
+
+                </div>
+
+                </fieldset>
+                </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size: medium">
+                                    <b>Address Details</b>
+                                </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="well bs-component">
+                        <div class="form-horizontal" style="border-right: 1px solid #fff">
+                            <fieldset>
+                                <label class="col-lg-4 control-label">
+                                    Present Address<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextAreaFor(model => model.strPresentAddress, new { @class = "form-control" })
+
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset>
+                            <label class="col-lg-4 control-label">
+                                Permanent Address <span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextAreaFor(model => model.strPermanentAddress, new { @class = "form-control" })
+
+                                    <label>
+                                        <input type="radio" name="SameF" id="SameF" runat="server" />Same As Present
+                                        Address
+                                    </label>
+                                </div>
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #fff">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size: medium">
+                                    <b>Details of Bank A/c.</b>
+                                </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="well bs-component">
+                        <div class="form-horizontal" style="border-right: 1px solid #fff">
+                            <fieldset>
+                                <label class="col-lg-4 control-label">
+                                    Account Holder Name<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strAccountHolderName, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strAccountHolderName, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Name of the Bank<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strBankName, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strBankName, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    IFS Code<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strIFSCCode, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strIFSCCode, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                @*<label class="col-lg-4 control-label">
+                                   Employee Active Status<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                       @if(@ViewBag.IsActiveEmp!=null && @ViewBag.IsActiveEmp==true)
+                                       {
+                                        <input type="checkbox" id="IsActive" class = "form-control" name="IsActive" value="true" checked />
+                                               }
+                                               else
+                                               {
+                                                   <input type = "checkbox" id = "IsActive" class = "form-control" name="IsActive" value="true"  />
+                                        }
+                                    </div>
+                                </div>*@
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset>
+                            <label class="col-lg-4 control-label">
+                                Account No<span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBoxFor(model => model.strAccountNumber, new { @class = "form-control" })
+                                    <span style="color: red; font-weight: bold">[First/ sole applicant's A/C No. Only allowes]</span>
+                                    @Html.ValidationMessageFor(model => model.strAccountNumber, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <label class="col-lg-4 control-label">
+                                Branch Address with PIN code<span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBoxFor(model => model.strBankBranchAddresswithPIN, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.strBankBranchAddresswithPIN, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+
+                            <label class="col-lg-4 control-label">
+                                Nominee Name <span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @Html.TextBoxFor(model => model.strNomineeName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.strNomineeName, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            @*<label class="col-lg-4 control-label">
+                                Spouse Active Status<span style="color: Red"> (*)</span>
+                            </label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @if (@ViewBag.IsActiveSp != null && @ViewBag.IsActiveSp==true)
+                                    {
+                                        <input type="checkbox" id="IsActive" class="form-control" name="IsActive" value="true" checked />
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" id="IsActive" class="form-control" name="IsActive" value="true" />
+                                    }
+                                </div>
+                            </div>*@
+                        </fieldset>
+                    </div>
+                </div>
+               
+
+                    <div class="col-lg-12" style="border-top: 1px solid #fff">
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div class="col-lg-10 col-lg-offset-5">
+                                @*@if (ViewBag.IsAdminApproved == null || ViewBag.IsAdminApproved != true)
+                                {*@
+                                    <button type="submit" class="btn btn-primary" value="Submit" name="strSubmit" id="Submit" onclick="return submiterror()">
+                                        Save
+                                    </button>
+
+
+                                @*}*@
+
+                                @if (ViewBag.strVerify == "Yes")
+                                {
+                                    <button type="button" class="btn btn-primary" onclick="location.href = 'https://hindustancopper.com/cprms/ExEmployee/Dashboard';"
+                                            value="Submit" name="strSubmit">
+                                        Dashboard
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div style="color: Red; text-align: center; font-size: 16px">@ViewBag.Message1</div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </div>
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+                    window.onload = function () {
+                        var aa = "@ViewBag.Message";
+                        alert(aa);
+                        //window.location.href = "/ExEmployee/Dashboard";
+                        window.location.href = "https://hindustancopper.com/cprms/Admin/Dashboard";
+                    };
+    </script>
+}
+@if (ViewBag.Message2 != null)
+{
+    <script type="text/javascript">
+                    window.onload = function () {
+                        var aa = "@ViewBag.Message2";
+                        alert(aa);
+                        window.location.href = "https://hindustancopper.com/cprms/Admin/Login";
+                    };
+    </script>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#intAge").val('');
+        $("#intAge_Spouse").val('');
+        if ($('#dtDOB').val() != null && $('#dtDOB').val() != "") {
+            $("#intAge").val(@ViewBag.intAge);
+        }
+        if ($('#dtDOB_Spouse').val() != null && $('#dtDOB_Spouse').val() != "") {
+            $("#intAge_Spouse").val(@ViewBag.intAge_Spouse);
+        }
+
+        //$("#dtPaymentOptDate").datepicker("setDate", new Date(new Date().getFullYear(), 0, 1));
+
+        //$("#dtAsOnDate").datepicker("setDate", new Date(new Date().getFullYear(), 0, 1));
+        //$("#dtAsOnDate_Spouse").datepicker("setDate", new Date(new Date().getFullYear(), 0, 1));
+        //$('#dtAsOnDate').datepicker("option", "minDate", -1);
+        //$('#dtAsOnDate').datepicker("option", "maxDate", -2);
+        //$('#dtPaymentOptDate').datepicker();
+
+        //$('#dtAsOnDate_Spouse').datepicker("option", "minDate", -1);
+        //$('#dtAsOnDate_Spouse').datepicker("option", "maxDate", -2);
+
+        //var dtAsOnDate = $("#dtAsOnDate").val();
+        //  alert(dtAsOnDate);
+        //$('#dtAsOnDate').val(dtAsOnDate);
+        //$('#dtAsOnDate_Spouse').val(dtAsOnDate);
+        //alert( $('#dtAsOnDate_EMP').val());
+        document.getElementById("dtAsOnDate").disabled = true;
+        document.getElementById("dtAsOnDate_Spouse").disabled = true;
+        //$("#dtAsOnDate").val(date("1/1/" & presentYear));
+
+        //04/12/2024
+        //var PremiumStatus = $("#strPremiumStatus").val();
+        //alert(PremiumStatus);
+       
+
+//        if (PremiumStatus === "Single Premium( Self Only)") {
+//            $(".spouse :input").prop("disabled", true);
+//        }
+//        else if (PremiumStatus === "Single Premium( Spouse Only)" ) {
+//            $(".self :input").prop("disabled", true);
+//            $(".spouse :input").prop("disabled", false);
+//        }
+//        else {
+//            $(".self :input").prop("disabled", false);
+//            $(".spouse :input").prop("disabled", false);
+//        }
+
+//04/12/2024
+
+});
+
+//04/12/2024
+//    $("#strPremiumStatus").change(function () {
+//        var PremiumStatus = $("#strPremiumStatus").val();
+//        
+//        if (PremiumStatus === "Single Premium( Self Only)") {
+//            $(".spouse :input").prop("disabled", true);
+//            submiterror();
+//        }
+//        else if (PremiumStatus === "Single Premium( Spouse Only)") {
+//           
+//            $(".self :input").prop("disabled", true);
+//            $(".spouse :input").prop("disabled", false);
+//            submiterror();
+//        }
+//        else {
+//           
+//            $(".self :input").prop("disabled", false);
+//            $(".spouse :input").prop("disabled", false);
+//            submiterror();
+//        }
+//    });
+//04/12/2024
+
+                //SameAddress
+    $('#SameF').click(function () {
+        // alert("in");
+        if (this.checked) {
+            var strPresentAddress = $("#strPresentAddress").val();
+            $("#strPermanentAddress").val(strPresentAddress);
+        }
+
+        else {
+            $("#strPermanentAddress").val("");
+        }
+    });
+
+    $('#strEmployeeCode').change(function () {
+    var strEmployeeCode = $('#strEmployeeCode').val();
+    // alert(strEmployeeCode);
+    if (strEmployeeCode != "") {
+        $.ajax({
+            type: 'POST',
+            dataType: 'json',
+            url: '../ExEmployee/ExEmployeeDetailsbyEmpCode',
+            data: { 'strEmployeeCode': strEmployeeCode },
+            success: function (Data) {
+
+                if (Data.Data == "Employee Code Already Exists, Please Login") {
+                    alert("Employee Code Already Exists, Please Login");
+                    window.location.href = 'https://hindustancopper.com/cprms/ExEmployee/login';
+                }
+
+                else if (Data.Data !== null && !isNaN(Data.Data)) {
+                    //alert(Data.Data);
+                    // alert(isNaN(Data.Data));
+                    // alert(Object.keys(Data).length);
+                    alert("Employee Code Already Exists,Account Verification is Pending");
+                        window.location.href = 'https://hindustancopper.com/cprms/ExEmployee/Verification/' + Data.Data;
+                        }
+                else if (Data.Data !== null && isNaN(Data.Data)) {
+                        //alert(isNaN(Data.Data));
+                            $.each(Data, function (result) {
+                            //if (result != null) {
+                                $.each(this, function (index, itemdata) {
+                                var pattern = /Date\(([^)]+)\)/;
+                                    var strOfficeCode_Self = this.strOfficeCode_Self;
+
+                                var strBeneficiaryName_Self = this.strBeneficiaryName_Self;
+                                var OfficeMasterId_Self = this.fk_OfficeMasterId_Self;
+                                var fk_intEmpGradeId = this.fk_intEmpGradeId;
+                                var strSex_Self = this.strSex_Self;
+                                var age_Self = this.intAge_Self;
+                                var strRelation_Self = this.strRelation_Self;
+                                var strExEmployeeGrade_Self = this.strExEmployeeGrade_Self;
+                                var fk_intEmpGradeId = this.fk_intEmpGradeId;
+                                var strMobile_Self = this.strMobile_Self;
+                                var strEmail_Self = this.strEmail_Self;
+                                var strLastDesignation = this.strLastDesignation;
+                                var strAgeBand_Self = this.strAgeBand_Self;
+
+                                                    
+                                var resultsSelf = this.dtDOB_Self != null? pattern.exec(this.dtDOB_Self) : "";
+                                var dt = this.dtDOB_Self != null ? new Date(parseFloat(resultsSelf[1])) : "";
+                                var dtDOB_Self = this.dtDOB_Self != null ? dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear() : "";
+
+                                var resultsSelf = this.dtRetirementDate != null? pattern.exec(this.dtRetirementDate) : "";
+                                var dt = this.dtRetirementDate != null ? new Date(parseFloat(resultsSelf[1])) : "";
+                                var dtRetirementDate = this.dtRetirementDate != null ? dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear() : "";
+
+                                //var ageAsOn_Self = this.dtAsOnDate_Self != null ? pattern.exec(this.dtAsOnDate_Self) : "";
+                                //var dtasonDate = this.dtAsOnDate_Self != null ? new Date(parseFloat(ageAsOn_Self[1])) : "";
+                                //var ageOnDate_Self = this.dtAsOnDate_Self != null ? dtasonDate.getDate() + "/" + (dtasonDate.getMonth() + 1) + "/" + dtasonDate.getFullYear() : "";
+
+                                $('#strBeneficiaryName').val(strBeneficiaryName_Self);
+                                $('#strOfficeCode').val(strOfficeCode_Self);
+
+
+                            // $('#fk_OfficeMasterId').val(OfficeMasterId_Self);
+                                if (OfficeMasterId_Self != null) {
+                                    $('#fk_OfficeMasterId').prop('selectedIndex', OfficeMasterId_Self);
+                                }
+
+                                //$('#strExEmployeeGrade').val(strExEmployeeGrade_Self);
+                                // $('#fk_intEmpGradeId').val(fk_intEmpGradeId);
+                                if (fk_intEmpGradeId != null) {
+                                    $('#fk_intEmpGradeId').prop('selectedIndex', fk_intEmpGradeId);
+                                }
+
+                                $('#strSex').val(strSex_Self);
+                                $('#dtDOB').val(dtDOB_Self);
+                                $('#dtRetirementDate').val(dtRetirementDate);
+                                $('#strRelation').val(strRelation_Self);
+
+                                $('#intAge').val(age_Self);
+                               // $('#dtAsOnDate').val(ageOnDate_Self);
+                                $('#strMobile').val(strMobile_Self);
+                                $('#strEmail').val(strEmail_Self);
+                                $('#strAgeBand_Self').val(strAgeBand_Self);
+                                if (strLastDesignation != null && strLastDesignation != "")
+                                {
+                                    $('#strLastDesignation').val(strLastDesignation);
+                                }
+
+                              //var PremiumStatus = $("#strPremiumStatus").val();
+                                    //if (PremiumStatus === "Both Self and Spouse") {
+                                        if (this.strBeneficiaryName_Spouse != "" && this.strBeneficiaryName_Spouse != null) {
+                                            var strOfficeCode_Spouse = this.strOfficeCode_Spouse;
+                                            var strBeneficiaryName_Spouse = this.strBeneficiaryName_Spouse;
+                                            var strSex_Spouse = this.strSex_Spouse;
+
+                                            var resultsSpouse = pattern.exec(this.dtDOB_Spouse);
+                                            var dtspouse = new Date(parseFloat(resultsSpouse[1]));
+                                            var dtDOB_Spouse = dtspouse.getDate() + "/" + (dtspouse.getMonth() + 1) + "/" + dtspouse.getFullYear();
+
+
+                                            var age_Spouse = this.intAge_Spouse;
+
+                                            var ageAsOn_Spouse = pattern.exec(this.dtAsOnDate_Spouse);
+                                            //var dtasonDate_Spouse = new Date(parseFloat(ageAsOn_Spouse[1]));
+                                            //var ageOnDate_Spouse = dtasonDate_Spouse.getDate() + "/" + (dtasonDate_Spouse.getMonth() + 1) + "/" + dtasonDate_Spouse.getFullYear();
+
+                                            var strRelation_Spouse = this.strRelation_Spouse;
+                                            var strExEmployeeGrade_Spouse = this.strExEmployeeGrade_Spouse;
+                                            var strMobile_Spouse = this.strMobile_Spouse;
+                                            var strEmail_Spouse = this.strEmail_Spouse;
+                                            var strAgeBand_Spouse = this.strAgeBand_Spouse;
+                                            var OfficeMasterId_Spouse = this.fk_OfficeMasterId_Spouse;
+                                                            
+                                            if (OfficeMasterId_Self == 0 && OfficeMasterId_Spouse != null) {
+                                                $('#fk_OfficeMasterId').prop('selectedIndex', OfficeMasterId_Spouse);
+                                            }
+                                            var fk_intEmpGradeId = this.fk_intEmpGradeId;
+                                            if (fk_intEmpGradeId != null) {
+                                                $('#fk_intEmpGradeId').prop('selectedIndex', fk_intEmpGradeId);
+                                            }
+
+                                            if ($('#strOfficeCode').val() == "" && $('#strOfficeCode').val() == null) {
+                                                $('#strOfficeCode').val(strOfficeCode_Spouse);
+                                            }
+
+
+                                            $('#strBeneficiaryName_Spouse').val(strBeneficiaryName_Spouse);
+                                            $('#strSex_Spouse').val(strSex_Spouse);
+                                            $('#dtDOB_Spouse').val(dtDOB_Spouse);
+                                            $('#strRelation_Spouse').val(strRelation_Spouse);
+                                            $('#strExEmployeeGrade_Spouse').val(strExEmployeeGrade_Spouse);
+                                            $('#intAge_Spouse').val(age_Spouse);
+                                            //$('#dtAsOnDate_Spouse').val(ageOnDate_Spouse);
+                                            $('#strMobile_Spouse').val(strMobile_Spouse);
+                                            $('#strEmail_Spouse').val(strEmail_Spouse);
+                                            $('#strAgeBand_Spouse').val(strAgeBand_Spouse);
+
+                                        }
+                                    //}
+                            });
+                        });
+                        }
+
+                else {
+                        //alert("This Ex-EmployeeCode is not found, please enter your all information ");
+                    alert("Invalid Ex-Employee Code");                                        
+                    window.location.href = 'https://hindustancopper.com/cprms/ExEmployee/ExEmployeeRegistration';
+
+                        }
+                //}
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+    else {
+        $('#strBeneficiaryName').val('');
+
+        $('#strOfficeCode').val('');
+        $('#strSex').val('');;
+        $('#dtDOB').val('');
+        $('#dtRetirementDate').val('');
+        $('#strRelation').val('');
+        $('#strExEmployeeGrade').val('');
+        $('#fk_intEmpGradeId').prop('selectedIndex', 0);
+        $('#intAge').val('');
+        $('#dtAsOnDate').val('');
+        $('#strMobile').val('');
+        $('#strEmail').val('');
+        $('#strLastDesignation').val('');
+
+
+        $('#strOfficeCode_Spouse').val('');
+        $('#strBeneficiaryName_Spouse').val('');
+        $('#strSex_Spouse').val('');
+        $('#dtDOB_Spouse').val('');
+        $('#strRelation_Spouse').val('');
+        $('#strExEmployeeGrade_Spouse').val('');
+        $('#intAge_Spouse').val('');
+        $('#dtAsOnDate_Spouse').val('');
+        $('#strMobile_Spouse').val('');
+        $('#strEmail_Spouse').val('');
+        $('#fk_OfficeMasterId').prop('selectedIndex', 0);
+        }
+
+    });
+
+   function DateDiff(date1, date2) {
+                var DMY = date1.split('/'); //splits the date string by '/' and stores in a array.
+                var DMY1 = date2.split('/');
+
+                var day = DMY[0];
+                var month = DMY[1];
+                var year = DMY[2];
+
+                var day1 = DMY1[0];
+                var month1 = DMY1[1];
+                var year1 = DMY1[2];
+
+                var dateTemp1 = new Date(year, (parseInt(month) - 1), day);
+                var dateTemp2 = new Date(year1, (parseInt(month1) - 1), day1);
+                var Days = Math.ceil(((dateTemp2.getTime() - dateTemp1.getTime()) / (1000 * 60 * 60 * 24)));
+                return Days + 1;
+
+                }
+
+    $("#dtDOB").change(function () {
+
+                    var fromDate = this.value;
+                    var DATE = new Date();
+                    var toDate = "01-01-" + DATE.getFullYear();
+
+
+                var x = DateDiff(fromDate.toString().replace('-', '/').replace('-', '/'), toDate.toString().replace('-', '/').replace('-', '/'));
+                var y = 365;
+                var y2 = 30;
+                var remainder = x % y;
+                var casio = remainder % y2;
+                year = (x - remainder) / y;
+                month = (remainder - casio) / y2;
+                    //if (month > 6) {
+                    //    year = year+1
+                    //}
+                    $("#intAge").val(year);
+
+                //$("#AgeMonthdfs").val(month);
+                });
+     $("#dtDOB_Spouse").change(function () {
+                var fromDate = this.value;
+                var DATE = new Date();
+                var toDate = "01-01-" + DATE.getFullYear();
+
+                var x = DateDiff(fromDate.toString().replace('-', '/').replace('-', '/'), toDate.toString().replace('-', '/').replace('-', '/'));
+                var y = 365;
+                var y2 = 30;
+                var remainder = x % y;
+                var casio = remainder % y2;
+                year = (x - remainder) / y;
+                month = (remainder - casio) / y2;
+
+                    //if (month > 6) {
+                    //    year = year + 1
+                    //}
+                $("#intAge_Spouse").val(year);
+                //$("#AgeMonthdfs").val(month);
+                });
+
+
+
+
+    //function LimtCharacters(txtMsg, CharLength) {
+    //    $(txtMsg).next("span").remove();
+    //    chars = txtMsg.value.length;
+    //    if (chars > CharLength && chars > 0 && chars < CharLength) {
+    //        txtMsg.value = txtMsg.value.substring(0, CharLength);
+    //        $(txtMsg).after("<span style='color:Red'> Max Length reached..</span>");
+    //    }
+    //}
+
+    function LimtCharacters(txtMsg, CharLength) {
+        $(txtMsg).next("span").remove();
+        chars = txtMsg.value.length;
+        if (chars > CharLength && chars > 0) {
+            txtMsg.value = txtMsg.value.substring(0, CharLength);
+            $(txtMsg).after("<span style='color:Red'> Max Length reached..</span>");
+        }
+        else {
+            $(txtMsg).next("span").remove();
+        }
+    }
+
+    $("#strEmployeeCode").on("input", function () {
+        LimtCharacters(this, 5);
+    });
+    $("#strMobile").on("input", function () {
+        LimtCharacters(this, 10);
+    });
+    $("#strPANNoEmployee").on("input", function () {
+        LimtCharacters(this, 10);
+    });
+    $("#strAadharNoEmployee").on("input", function () {
+        LimtCharacters(this, 12);
+    });
+
+
+    $("#strMobile_Spouse").on("input", function () {
+        LimtCharacters(this, 10);
+    });    
+    $("#strPANNoBeneficiary").on("input", function () {
+        LimtCharacters(this, 10);
+    });    
+    $("#strAadharNoBeneficiary").on("input", function () {
+        LimtCharacters(this, 12);
+    });
+
+    var EmplCode = /^\d{5}$/;
+    var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+    var PhoneReg = /[^0-9]+/g;
+    var PANNo = /^([A-Za-z]){5}([0-9]){4}([A-Za-z]){1}$/;
+
+    $("#strEmployeeCode").keyup(function () {
+        var strEmployeeCode = $("#strEmployeeCode").val();
+        $("#strEmployeeCode").next("span").remove();
+        if (strEmployeeCode == "") {
+            $("#strEmployeeCode").after("<span style='color:Red'> Ex-Employee Code is required</span>");
+        }
+        else if (!EmplCode.test(strEmployeeCode)) {
+            console.log(!EmplCode.test(strEmployeeCode));
+            $("#strEmployeeCode").next("span").remove();
+            $("#strEmployeeCode").after("<span style='color:Red'>Please Enter Valid Ex-Employee Code </span>");
+        }
+        else if (strEmployeeCode.CharLength == 5) {
+            $("#strEmployeeCode").next("span").remove();
+        }
+    });
+    $("#fk_OfficeMasterId").keyup(function () {
+        var fk_OfficeMasterId = $("#fk_OfficeMasterId").val();
+        $("#fk_OfficeMasterId").next("span").remove();
+        if (fk_OfficeMasterId == "") {
+            $("#fk_OfficeMasterId").after("<span style='color:Red'> Office Name is required</span>");
+        }
+        else {
+            $("#fk_OfficeMasterId").next("span").remove();
+        }
+    });
+    $("#strLastDesignation").keyup(function () {
+        var strLastDesignation = $("#strLastDesignation").val();
+        $("#strLastDesignation").next("span").remove();
+        if (strLastDesignation == "") {
+            $("#strLastDesignation").after("<span style='color:Red'> Last Designation is required</span>");
+        }
+        else {
+            $("#strLastDesignation").next("span").remove();
+        }
+    });
+    $("#fk_OfficeMasterId").keyup(function () {
+        var fk_OfficeMasterId = $("#fk_OfficeMasterId").val();
+        $("#fk_OfficeMasterId").next("span").remove();
+        if (fk_OfficeMasterId == "") {
+            $("#fk_OfficeMasterId").after("<span style='color:Red'> Office Name is required</span>");
+        }
+        else {
+            $("#fk_OfficeMasterId").next("span").remove();
+        }
+    });
+
+    //self
+    $("#strEmail").keyup(function () {
+        var strEmail = $("#strEmail").val();
+        $("#strEmail").next("span").remove();
+        if (strEmail == "") {
+            $("#strEmail").after("<span style='color:Red'> Email is required</span>");
+        }
+        else {
+            $("#strEmail").next("span").remove();
+        }
+    });
+    $("#strMobile").keyup(function () {
+        var strMobile = $("#strMobile").val();
+        $("#strMobile").next("span").remove();
+        if (strMobile == "") {
+            $("#strMobile").after("<span style='color:Red'> Mobile No. is required</span>");
+        }
+        else {
+            $("#strMobile").next("span").remove();
+        }
+    });
+    $("#strPANNoEmployee").keyup(function () {
+        var strPANNoEmployee = $("#strPANNoEmployee").val();
+        $("#strPANNoEmployee").next("span").remove();
+        if (strPANNoEmployee == "") {
+            $("#strPANNoEmployee").after("<span style='color:Red'> PAN No. is required</span>");
+        }
+        else {
+            $("#strPANNoEmployee").next("span").remove();
+        }
+    });
+    $("#strAadharNoEmployee").keyup(function () {
+        var strAadharNoEmployee = $("#strAadharNoEmployee").val();
+        $("#strAadharNoEmployee").next("span").remove();
+        if (strAadharNoEmployee == "") {
+            $("#strAadharNoEmployee").after("<span style='color:Red'> Aadhar No. is required</span>");
+        }
+        else {
+            $("#strAadharNoEmployee").next("span").remove();
+        }
+    });
+    $("#strFileUploadservicecertificate").keyup(function () {
+        var strFileUploadservicecertificate = $("#strFileUploadservicecertificate").val();
+        $("#strFileUploadservicecertificate").next("span").remove();
+        if (strFileUploadservicecertificate == "") {
+            $("#strFileUploadservicecertificate").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+           
+            $("#strFileUploadservicecertificate").next("span").remove();
+        }
+    });
+    $("#strFileUploadLifeCertificate").keyup(function () {
+        var strFileUploadLifeCertificate = $("#strFileUploadLifeCertificate").val();
+        $("#strFileUploadLifeCertificate").next("span").remove();
+        if (strFileUploadLifeCertificate == "") {
+            $("#strFileUploadLifeCertificate").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadLifeCertificate").next("span").remove();
+        }
+    });
+//    $("#strFileUploadLifeCertificateBeneficiary").keyup(function () {
+//        var strFileUploadLifeCertificateBeneficiary = $("#strFileUploadLifeCertificateBeneficiary").val();
+//        $("#strFileUploadLifeCertificateBeneficiary").next("span").remove();
+//        if (strFileUploadLifeCertificateBeneficiary == "") {
+//            $("#strFileUploadLifeCertificateBeneficiary").after("<span style='color:Red'>This field is required</span>");
+//        }
+//        else {
+//            $("#strFileUploadLifeCertificateBeneficiary").next("span").remove();
+//        }
+//    });
+    $("#strFileUploadPANNoEmployee").keyup(function () {
+        var strFileUploadPANNoEmployee = $("#strFileUploadPANNoEmployee").val();
+        $("#strFileUploadPANNoEmployee").next("span").remove();
+        if (strFileUploadPANNoEmployee == "") {
+            $("#strFileUploadPANNoEmployee").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadPANNoEmployee").next("span").remove();
+        }
+    });
+    $("#strFileUploadAadharNoEmployee").keyup(function () {
+        var strFileUploadAadharNoEmployee = $("#strFileUploadAadharNoEmployee").val();
+        $("#strFileUploadAadharNoEmployee").next("span").remove();
+        if (strFileUploadAadharNoEmployee == "") {
+            $("#strFileUploadAadharNoEmployee").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadAadharNoEmployee").next("span").remove();
+        }
+    });
+    $("#strFileUploadImageEmployee").keyup(function () {
+        var strFileUploadImageEmployee = $("#strFileUploadImageEmployee").val();
+        $("#strFileUploadImageEmployee").next("span").remove();
+        if (strFileUploadImageEmployee == "") {
+            $("#strFileUploadImageEmployee").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadImageEmployee").next("span").remove();
+        }
+    });
+    
+        
+   
+    
+
+
+    //spouse
+    $("#strEmail_Spouse").keyup(function () {
+        var strEmail_Spouse = $("#strEmail_Spouse").val();
+        $("#strEmail_Spouse").next("span").remove();
+        if (strEmail_Spouse == "") {
+            $("#strEmail_Spouse").after("<span style='color:Red'> Email is required</span>");
+        }
+        else {
+            $("#strEmail_Spouse").next("span").remove();
+        }
+    });
+    $("#strMobile_Spouse").keyup(function () {
+        var strMobile_Spouse = $("#strMobile_Spouse").val();
+        $("#strMobile_Spouse").next("span").remove();
+        if (strMobile_Spouse == "") {
+            $("#strMobile_Spouse").after("<span style='color:Red'> Mobile N0.is required</span>");
+        }
+        else {
+            $("#strMobile_Spouse").next("span").remove();
+        }
+    });   
+    $("#strPANNoBeneficiary").keyup(function () {
+       var hid = $("#hdstrFileUploadPANNoBeneficiary").val();
+        var strPANNoBeneficiary = $("#strPANNoBeneficiary").val();
+        $("#strPANNoBeneficiary").next("span").remove();
+        if (strPANNoBeneficiary == "" ) {
+            $("#strPANNoBeneficiary").after("<span style='color:Red'> PAN No.is required</span>");
+        }
+        else {
+            $("#strPANNoBeneficiary").next("span").remove();
+        }
+    });    
+    $("#strAadharNoBeneficiary").keyup(function () {
+        var strAadharNoBeneficiary = $("#strAadharNoBeneficiary").val();
+        $("#strAadharNoBeneficiary").next("span").remove();
+        if (strAadharNoBeneficiary == "") {
+            $("#strAadharNoBeneficiary").after("<span style='color:Red'> Aadhar No. is required</span>");
+        }
+        else {
+            $("#strAadharNoBeneficiary").next("span").remove();
+        }
+    });
+    $("#strFileUploadPANNoBeneficiary").keyup(function () {
+        var strFileUploadPANNoBeneficiary = $("#strFileUploadPANNoBeneficiary").val();
+        $("#strFileUploadPANNoBeneficiary").next("span").remove();
+        if (strFileUploadPANNoBeneficiary == "") {
+            $("#strFileUploadPANNoBeneficiary").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadPANNoBeneficiary").next("span").remove();
+        }
+    });
+    $("#strFileUploadAadharNoBeneficiary").keyup(function () {
+        var strFileUploadAadharNoBeneficiary = $("#strFileUploadAadharNoBeneficiary").val();
+        $("#strFileUploadAadharNoBeneficiary").next("span").remove();
+        if (strFileUploadAadharNoBeneficiary == "") {
+            $("#strFileUploadAadharNoBeneficiary").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadAadharNoBeneficiary").next("span").remove();
+        }
+    });
+    $("#strFileUploadImageBeneficiary").keyup(function () {
+        var strFileUploadImageBeneficiary = $("#strFileUploadImageBeneficiary").val();
+        $("#strFileUploadImageBeneficiary").next("span").remove();
+        if (strFileUploadImageBeneficiary == "") {
+            $("#strFileUploadImageBeneficiary").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadImageBeneficiary").next("span").remove();
+        }
+    });
+
+   
+
+
+    $("#strPresentAddress").keyup(function () {
+        var strPresentAddress = $("#strPresentAddress").val();
+        $("#strPresentAddress").next("span").remove();
+        if (strPresentAddress == "") {
+            $("#strPresentAddress").after("<span style='color:Red'> Present Address is required</span>");
+        }
+        else {
+            $("#strPresentAddress").next("span").remove();
+        }
+    });
+    $("#strPermanentAddress").keyup(function () {
+        var strPermanentAddress = $("#strPermanentAddress").val();
+        $("#strPermanentAddress").next("span").remove();
+        if (strPermanentAddress == "") {
+            $("#strPermanentAddress").after("<span style='color:Red'> Permanent Address is required</span>");
+        }
+        else {
+            $("#strPermanentAddress").next("span").remove();
+        }
+    });
+    $("#strAccountHolderName").keyup(function () {
+        var strAccountHolderName = $("#strAccountHolderName").val();
+        $("#strAccountHolderName").next("span").remove();
+        if (strAccountHolderName == "") {
+            $("#strAccountHolderName").after("<span style='color:Red'> Account Holder Name is required</span>");
+        }
+        else {
+            $("#strAccountHolderName").next("span").remove();
+        }
+    });
+    $("#strBankName").keyup(function () {
+        var strBankName = $("#strBankName").val();
+        $("#strBankName").next("span").remove();
+        if (strBankName == "") {
+            $("#strBankName").after("<span style='color:Red'> Bank Name is required</span>");
+        }
+        else {
+            $("#strBankName").next("span").remove();
+        }
+    });
+    $("#strIFSCCode").keyup(function () {
+        var strIFSCCode = $("#strIFSCCode").val();
+        $("#strIFSCCode").next("span").remove();
+        if (strIFSCCode == "") {
+            $("#strIFSCCode").after("<span style='color:Red'> IFSC Code is required</span>");
+        }
+        else {
+            $("#strIFSCCode").next("span").remove();
+        }
+    });
+    $("#strNomineeName").keyup(function () {
+        var strNomineeName = $("#strNomineeName").val();
+        $("#strNomineeName").next("span").remove();
+        if (strNomineeName == "") {
+            $("#strNomineeName").after("<span style='color:Red'> Name of Nominee is required</span>");
+        }
+        else {
+            $("#strIFSCCode").next("span").remove();
+        }
+    });
+    $("#strAccountNumber").keyup(function () {
+        var strAccountNumber = $("#strAccountNumber").val();
+        $("#strAccountNumber").next("span").remove();
+        if (strAccountNumber == "") {
+            $("#strAccountNumber").after("<span style='color:Red'> Account Number is required</span>");
+        }
+        else {
+            $("#strAccountNumber").next("span").remove();
+        }
+    });
+    $("#strBankBranchAddresswithPIN").keyup(function () {
+        var strBankBranchAddresswithPIN = $("#strBankBranchAddresswithPIN").val();
+        $("#strBankBranchAddresswithPIN").next("span").remove();
+        if (strBankBranchAddresswithPIN == "") {
+            $("#strBankBranchAddresswithPIN").after("<span style='color:Red'> This Field is required</span>");
+        }
+        else {
+            $("#strBankBranchAddresswithPIN").next("span").remove();
+        }
+    });
+
+    
+    $("#strPremiumStatus").keyup(function () {
+        var strPremiumStatus = $("#strPremiumStatus").val();
+        $("#strPremiumStatus").next("span").remove();
+        if (strPremiumStatus == "") {
+            $("#strPremiumStatus").after("<span style='color:Red'> Premium Status is required</span>");
+        }
+        else {
+            $("#strPremiumStatus").next("span").remove();
+        }
+    });
+    $("#strFileUploadCancelledCheque").keyup(function () {
+        var strFileUploadCancelledCheque = $("#strFileUploadCancelledCheque").val();
+        $("#strFileUploadCancelledCheque").next("span").remove();
+        if (strFileUploadCancelledCheque == "") {
+            $("#strFileUploadCancelledCheque").after("<span style='color:Red'>This field is required</span>");
+        }
+        else {
+            $("#strFileUploadCancelledCheque").next("span").remove();
+        }
+    });
+//    $("#strFileUploadECSMandate").keyup(function () {
+//        var strFileUploadECSMandate = $("#strFileUploadECSMandate").val();
+//        $("#strFileUploadECSMandate").next("span").remove();
+//        if (strFileUploadECSMandate == "") {
+//            $("#strFileUploadECSMandate").after("<span style='color:Red'>This field is required</span>");
+//        }
+//        else {
+//            $("#strFileUploadECSMandate").next("span").remove();
+//        }
+//    });
+
+//    $("#intYearOfRetirement").keyup(function () {
+//        var intYearOfRetirement = $("#intYearOfRetirement").val();
+//        $("#intYearOfRetirement").next("span").remove();
+//        if (intYearOfRetirement == "") {
+//            $("#intYearOfRetirement").after("<span style='color:Red'> Date of Retirement is required</span>");
+//        }
+//        else {
+//            $("#intYearOfRetirement").next("span").remove();
+//        }
+//    });
+
+
+    //function CheckFileSize(fileUpload) {
+    //    var fileUploadId ="'#"+fileUpload+"'";
+    //    $(fileUploadId).on('change', function () {
+
+    //        const size =
+    //            //(this.files[0].size / 1024 / 1024).toFixed(2);
+    //            (this.files[0].size).toFixed(2);
+
+    //        if (size > 409600) {
+    //            alert("File Size Exceeds 400 KB");
+    //        }
+    //    });
+    //}
+   
+
+   //Avi 02-09-2024
+    $('#strFileUploadservicecertificate').on('change', function () {
+        var filename = $('#strFileUploadservicecertificate').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadservicecertificate').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadservicecertificate').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadservicecertificate').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadservicecertificate').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadservicecertificate').val('');
+        }
+    });
+
+
+    $('#strFileUploadLifeCertificate').on('change', function () {
+        var filename = $('#strFileUploadLifeCertificate').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadLifeCertificate').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadLifeCertificate').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificate').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificate').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificate').val('');
+        }
+    });
+
+
+     $('#strFileUploadLifeCertificateBeneficiary').on('change', function () {
+        var filename = $('#strFileUploadLifeCertificateBeneficiary').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadLifeCertificateBeneficiary').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadLifeCertificateBeneficiary').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificateBeneficiary').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificateBeneficiary').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadLifeCertificateBeneficiary').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadDeathCertificateofEmployee').on('change', function () {
+        var filename = $('#strFileUploadDeathCertificateofEmployee').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadDeathCertificateofEmployee').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadDeathCertificateofEmployee').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofEmployee').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofEmployee').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofEmployee').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadDeathCertificateofSpouse').on('change', function () {
+        var filename = $('#strFileUploadDeathCertificateofSpouse').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadDeathCertificateofSpouse').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadDeathCertificateofSpouse').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofSpouse').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofSpouse').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadDeathCertificateofSpouse').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadPANNoEmployee').on('change', function () {
+        var filename = $('#strFileUploadPANNoEmployee').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadPANNoEmployee').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadPANNoEmployee').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoEmployee').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoEmployee').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoEmployee').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadPANNoBeneficiary').on('change', function () {
+        var filename = $('#strFileUploadPANNoBeneficiary').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadPANNoBeneficiary').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadPANNoBeneficiary').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoBeneficiary').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoBeneficiary').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadPANNoBeneficiary').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadAadharNoEmployee').on('change', function () {
+        var filename = $('#strFileUploadAadharNoEmployee').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadAadharNoEmployee').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadAadharNoEmployee').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoEmployee').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoEmployee').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoEmployee').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadAadharNoBeneficiary').on('change', function () {
+        var filename = $('#strFileUploadAadharNoBeneficiary').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadAadharNoBeneficiary').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadAadharNoBeneficiary').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoBeneficiary').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoBeneficiary').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadAadharNoBeneficiary').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadImageEmployee').on('change', function () {
+        var filename = $('#strFileUploadImageEmployee').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadImageEmployee').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadImageEmployee').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageEmployee').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageEmployee').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageEmployee').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadImageBeneficiary').on('change', function () {
+        var filename = $('#strFileUploadImageBeneficiary').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadImageBeneficiary').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadImageBeneficiary').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageBeneficiary').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageBeneficiary').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadImageBeneficiary').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadCancelledCheque').on('change', function () {
+        var filename = $('#strFileUploadCancelledCheque').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadCancelledCheque').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadCancelledCheque').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadCancelledCheque').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadCancelledCheque').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadCancelledCheque').val('');
+        }
+    });
+
+
+
+    $('#strFileUploadECSMandate').on('change', function () {
+        var filename = $('#strFileUploadECSMandate').val();
+        const size = (this.files[0].size).toFixed(2);
+        var extension = filename.split('.')[1];
+        extension = extension.toLowerCase();
+        
+        var fileExtension = ['pdf','jpeg', 'jpg', 'png'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only '.jpeg','.jpg', '.png' formats are allowed.");
+            $('#strFileUploadECSMandate').val('');
+        }       
+        
+       else if (extension == "pdf" && size > 256000) {
+            alert("File Size Exceeds 250 KB");
+            $('#strFileUploadECSMandate').val('');
+        }
+
+        else if (extension == "png" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadECSMandate').val('');
+        }
+
+        else if (extension == "jpg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadECSMandate').val('');
+        }
+
+         else if (extension == "jpeg" && size > 51200) {
+            alert("File Size Exceeds 50 KB");
+            $('#strFileUploadECSMandate').val('');
+        }
+    });
+
+   
+    //Avi 02-09-2024
+
+    //var hidLifeCertificate = $("#hdstrFileUploadLifeCertificate").val();
+    //var hidservicecertificate = $("#hdstrFileUploadservicecertificate").val();
+
+
+    function submiterror() {
+
+        var noerror = 1;
+
+        var EmplCode = /^\d{5}$/;
+        var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+        var strEmail = $("#strEmail").val();
+        var strEmail_Spouse = $("#strEmail_Spouse").val();
+        var strPremiumStatus = $("#strPremiumStatus").val();
+        var dtPaymentOptDate = $("#dtPaymentOptDate").val();
+        var strEmployeeCode = $("#strEmployeeCode").val();
+        var fk_OfficeMasterId = $("#fk_OfficeMasterId").val();
+        var strLastDesignation = $("#strLastDesignation").val();
+        var strMobile = $("#strMobile").val();
+        var strMobile_Spouse = $("#strMobile_Spouse").val();
+        //var intYearOfRetirement = $("#intYearOfRetirement").val();
+        //var intYearOfRetirement = $("#intYearOfRetirement").val();
+        var IsEmployeeExpired = $("#IsEmployeeExpired").val();
+
+        var strFileUploadservicecertificate = $("#strFileUploadservicecertificate").val();
+        var strFileUploadLifeCertificate = $("#strFileUploadLifeCertificate").val();
+        var strFileUploadLifeCertificateBeneficiary = $("#strFileUploadLifeCertificateBeneficiary").val();
+        var strFileUploadDeathCertificateofEmployee =$("#strFileUploadDeathCertificateofEmployee").val();
+        var strPANNoEmployee = $("#strPANNoEmployee").val();
+        var strFileUploadPANNoEmployee = $("#strFileUploadPANNoEmployee").val();
+        var strPANNoBeneficiary = $("#strPANNoBeneficiary").val();
+        var strFileUploadPANNoBeneficiary = $("#strFileUploadPANNoBeneficiary").val();
+        var strAadharNoEmployee = $("#strAadharNoEmployee").val();
+        var strFileUploadAadharNoEmployee = $("#strFileUploadAadharNoEmployee").val();
+        var strAadharNoBeneficiary = $("#strAadharNoBeneficiary").val();
+        var strFileUploadAadharNoBeneficiary = $("#strFileUploadAadharNoBeneficiary").val();
+        var strFileUploadImageEmployee = $("#strFileUploadImageEmployee").val();
+        var strFileUploadImageBeneficiary = $("#strFileUploadImageBeneficiary").val();
+        var strFileUploadCancelledCheque = $("#strFileUploadCancelledCheque").val();
+//        var strFileUploadECSMandate = $("#strFileUploadECSMandate").val();
+        var strPresentAddress = $("#strPresentAddress").val();
+        var strPermanentAddress = $("#strPermanentAddress").val();
+        var strAccountHolderName = $("#strAccountHolderName").val();
+        var strBankName = $("#strBankName").val();
+        var strIFSCCode = $("#strIFSCCode").val();
+        var strAccountNumber = $("#strAccountNumber").val();
+        var strBankBranchAddresswithPIN = $("#strBankBranchAddresswithPIN").val();
+        var strNomineeName = $("#strNomineeName").val();
+
+        var hidLifeCertificate = $("#hdstrFileUploadLifeCertificate").val();
+        var hidLifeCertificateBeneficiary = $("#hdstrFileUploadLifeCertificateBeneficiary").val();
+        var hidDeathCertificate = $("#strFileUploadDeathCertificateofEmployee").val();
+        var hidservicecertificate = $("#hdstrFileUploadservicecertificate").val();
+        var hidPANNoEmployee = $("#hdstrFileUploadPANNoEmployee").val();
+        var hidPANNoBeneficiary = $("#hdstrFileUploadPANNoBeneficiary").val();
+        var hidAadharNoEmployee= $("#hdstrFileUploadAadharNoEmployee").val();
+        var hidAadharNoBeneficiary = $("#hdstrFileUploadAadharNoBeneficiary").val();
+        var hidImageEmployee = $("#hdstrFileUploadImageEmployee").val();
+        var hidImageBeneficiary= $("#hdstrFileUploadImageBeneficiary").val();
+        var hidCancelledCheque = $("#hdstrFileUploadCancelledCheque").val();
+//        var hidECSMandate = $("#hdstrFileUploadECSMandate").val();
+
+
+        if (strPremiumStatus == "" || strPremiumStatus == 0) {
+            $("#strPremiumStatus").next("span").remove();
+            $("#strPremiumStatus").after("<span style='color:Red'> Premium Status is required</span>");
+            noerror = 0;
+        }
+        if (dtPaymentOptDate == "" || dtPaymentOptDate == null) {
+            $("#dtPaymentOptDate").next("span").remove();
+            $("#dtPaymentOptDate").after("<span style='color:Red'> Premium Payment Opt-Date is required</span>");
+            noerror = 0;
+        }
+        
+        if (strEmployeeCode == "" || strEmployeeCode == 0) {
+        $("#strEmployeeCode").next("span").remove();
+        $("#strEmployeeCode").after("<span style='color:Red'> Employee Code is required</span>");
+        noerror = 0;
+        }
+        if (!EmplCode.test(strEmployeeCode)) {
+            $("#strEmployeeCode").next("span").remove();
+            $("#strEmployeeCode").after("<span style='color:Red'>Please Enter Valid Ex-Employee Code </span>");
+            noerror = 0;
+        }
+        if (fk_OfficeMasterId == "" || fk_OfficeMasterId == 0) {
+        $("#fk_OfficeMasterId").next("span").remove();
+        $("#fk_OfficeMasterId").after("<span style='color:Red'> Office Name is required</span>");
+        noerror = 0;
+        }
+        if (strLastDesignation == "" || strLastDesignation == 0) {
+        $("#strLastDesignation").next("span").remove();
+        $("#strLastDesignation").after("<span style='color:Red'> Last Designation is required</span>");
+        noerror = 0;
+        }
+//        if (intYearOfRetirement == null || intYearOfRetirement == "") {
+//            $("#intYearOfRetirement").next("span").remove();
+//            $("#intYearOfRetirement").after("<span style='color:Red'>Date of Retirement is required</span>");
+//            noerror = 0;
+//        }
+
+        //Self/Single Premium( Self Only)
+       // noerror = 1;
+       // alert("Before Both Self and Spouse or Single Premium( Self Only)   " + noerror);
+        //alert(strPremiumStatus);
+        if (strPremiumStatus == "Both Self and Spouse" || strPremiumStatus == "Single Premium( Self Only)") {
+            //alert("Into Single Premium( Self Only)");
+            if (strEmail == "" || strEmail == 0) {
+                $("#strEmail").next("span").remove();
+                $("#strEmail").after("<span style='color:Red'> Email is required</span>");
+                noerror = 0;
+            }
+            if (!emailReg.test(strEmail)) {
+                $("#strEmail").next("span").remove();
+                $("#strEmail").after("<span style='color:Red'>Please enter valid Email </span>");
+                noerror = 0;
+            }
+            if (strMobile == "" || strMobile == null) {
+                $("#strMobile").next("span").remove();
+                $("#strMobile").after("<span style='color:Red'> Mobile No. is required</span>");
+                noerror = 0;
+            }
+
+            if ((strFileUploadservicecertificate == "" || strFileUploadservicecertificate == null) && (hidservicecertificate == "" || hidservicecertificate == null)) {
+                $("#strFileUploadservicecertificate").next("span").remove();
+                $("#strFileUploadservicecertificate").after("<span style='color:Red'>Service Certificate is required</span>");
+                noerror = 0;
+            }
+            if ((strFileUploadLifeCertificate == "" || strFileUploadLifeCertificate == null) && (hidLifeCertificate == "" || hidLifeCertificate == null)) {
+                $("#strFileUploadLifeCertificate").next("span").remove();
+                $("#strFileUploadLifeCertificate").after("<span style='color:Red'>Life Certificate is required</span>");
+                noerror = 0;
+            }
+
+//             if ((strFileUploadLifeCertificateBeneficiary == "" || strFileUploadLifeCertificateBeneficiary == null) && (hidLifeCertificateBeneficiary == "" || hidLifeCertificateBeneficiary == null)) {
+//                $("#strFileUploadLifeCertificateBeneficiary").next("span").remove();
+//                $("#strFileUploadLifeCertificateBeneficiary").after("<span style='color:Red'>Life Certificate is required</span>");
+//                noerror = 0;
+//            }
+          
+            if (strPANNoEmployee == "" || strPANNoEmployee == null) {
+                $("#strPANNoEmployee").next("span").remove();
+                $("#strPANNoEmployee").after("<span style='color:Red'>PAN No. is required</span>");
+                noerror = 0;
+            }
+            if ((strFileUploadPANNoEmployee == "" || strFileUploadPANNoEmployee == null) && (hidPANNoEmployee == "" || hidPANNoEmployee == null)) {
+                $("#strFileUploadPANNoEmployee").next("span").remove();
+                $("#strFileUploadPANNoEmployee").after("<span style='color:Red'>PAN No. Document is required</span>");
+                noerror = 0;
+            }
+            if (strAadharNoEmployee == "" || strAadharNoEmployee == null) {
+                $("#strAadharNoEmployee").next("span").remove();
+                $("#strAadharNoEmployee").after("<span style='color:Red'>Aadhar No. is required</span>");
+                noerror = 0;
+            }
+            if ((strFileUploadAadharNoEmployee == "" || strFileUploadAadharNoEmployee == null) && (hidAadharNoEmployee == "" || hidAadharNoEmployee == null)) {
+                $("#strFileUploadAadharNoEmployee").next("span").remove();
+                $("#strFileUploadAadharNoEmployee").after("<span style='color:Red'>Aadhar No. Document is required</span>");
+                noerror = 0;
+            }
+            if ((strFileUploadImageEmployee == "" || strFileUploadImageEmployee == null) && (hidImageEmployee == "" || hidImageEmployee == null)) {
+                $("#strFileUploadImageEmployee").next("span").remove();
+                $("#strFileUploadImageEmployee").after("<span style='color:Red'>Image Upload is required</span>");
+                noerror = 0;
+            }
+
+        }
+
+
+        //Spouse
+       // noerror = 1;
+       // alert("Before Single Premium( Spouse Only)   " + noerror);
+        //alert(strPremiumStatus);
+        if (strPremiumStatus == "Both Self and Spouse" || strPremiumStatus == "Single Premium( Spouse Only)") {
+           // alert("Into Single Premium( Spouse Only)");
+            if (strEmail_Spouse == "" || strEmail_Spouse == null) {
+                $("#strEmail_Spouse").next("span").remove();
+                $("#strEmail_Spouse").after("<span style='color:Red'> Email is required</span>");
+                noerror = 0;
+                //alert(strEmail_Spouse);
+            }
+
+            if (!emailReg.test(strEmail_Spouse)) {
+                $("#strEmail_Spouse").next("span").remove();
+                $("#strEmail_Spouse").after("<span style='color:Red'>Please enter valid Email </span>");
+                noerror = 0;
+               // alert("EmailTest  " + emailReg.test(strEmail_Spouse));
+            }
+            if (strMobile_Spouse == "" || strMobile_Spouse == null) {
+                $("#strMobile_Spouse").next("span").remove();
+                $("#strMobile_Spouse").after("<span style='color:Red'> Mobile No. is required</span>");
+                noerror = 0;
+               // alert(strMobile_Spouse);
+            }
+            if (strPANNoBeneficiary == "" || strPANNoBeneficiary == null) {
+                $("#strPANNoBeneficiary").next("span").remove();
+                $("#strPANNoBeneficiary").after("<span style='color:Red'>PAN No. is required</span>");
+                noerror = 0;
+                //alert(strPANNoBeneficiary);
+            }
+            if ((strFileUploadPANNoBeneficiary == "" || strFileUploadPANNoBeneficiary == null) && (hidPANNoBeneficiary == "" || hidPANNoBeneficiary == null)) {
+                $("#strFileUploadPANNoBeneficiary").next("span").remove();
+                $("#strFileUploadPANNoBeneficiary").after("<span style='color:Red'>PAN No. Document is required</span>");
+                noerror = 0;
+                //alert(strFileUploadPANNoBeneficiary);
+            }
+            if (strAadharNoBeneficiary == "" || strAadharNoBeneficiary == null) {
+                $("#strAadharNoBeneficiary").next("span").remove();
+                $("#strAadharNoBeneficiary").after("<span style='color:Red'>Aadhar No. is required</span>");
+                noerror = 0;
+               // alert(strAadharNoBeneficiary);
+            }
+            if ((strFileUploadAadharNoBeneficiary == "" || strFileUploadAadharNoBeneficiary == null) && (hidAadharNoBeneficiary == "" || hidAadharNoEmployee == null)) {
+                $("#strFileUploadAadharNoBeneficiary").next("span").remove();
+                $("#strFileUploadAadharNoBeneficiary").after("<span style='color:Red'>Aadhar No. Document is required</span>");
+                noerror = 0;
+               // alert(strFileUploadAadharNoBeneficiary);
+            }
+            if ((strFileUploadImageBeneficiary == "" || strFileUploadImageBeneficiary == null) && (hidImageBeneficiary == "" || hidImageBeneficiary == null)) {
+                $("#strFileUploadImageBeneficiary").next("span").remove();
+                $("#strFileUploadImageBeneficiary").after("<span style='color:Red'>Image Upload is required</span>");
+                noerror = 0;
+                //alert(strFileUploadImageBeneficiary);
+            }
+            //if ((IsEmployeeExpired == true && (strFileUploadDeathCertificateofEmployee == "" || strFileUploadDeathCertificateofEmployee == null)) && (IsEmployeeExpired == true && (hidDeathCertificate == "" || hidDeathCertificate == null))) {
+            //    $("#strFileUploadDeathCertificateofEmployee").next("span").remove();
+            //    $("#strFileUploadDeathCertificateofEmployee").after("<span style='color:Red'>Death Certificate Upload is required</span>");
+            //    noerror = 0;
+            //    //alert(strFileUploadImageBeneficiary);
+            //}
+        }
+
+
+
+        //if ((strFileUploadservicecertificate == "" || strFileUploadservicecertificate == null) && (hidservicecertificate == "" || hidservicecertificate  ==null)) {
+        //$("#strFileUploadservicecertificate").next("span").remove();
+        //$("#strFileUploadservicecertificate").after("<span style='color:Red'>Service Certificate is required</span>");
+        //noerror = 0;
+        //}
+        //if ((strFileUploadLifeCertificate == "" || strFileUploadLifeCertificate == null) && (hidLifeCertificate == "" || hidLifeCertificate == null)) {
+        //    $("#strFileUploadLifeCertificate").next("span").remove();
+        //    $("#strFileUploadLifeCertificate").after("<span style='color:Red'>Life Certificate is required</span>");
+        //    noerror = 0;
+        //}
+        //if ((hidLifeCertificate == "" || hidLifeCertificate == null) && ((strFileUploadDeathCertificateofEmployee == "" || strFileUploadDeathCertificateofEmployee == null) && (hidDeathCertificate == "" || hidDeathCertificate == null))) {
+        //    $("#strFileUploadDeathCertificateofEmployee").next("span").remove();
+        //    $("#strFileUploadDeathCertificateofEmployee").after("<span style='color:Red'>Death Certificate is required</span>");
+        //    noerror = 0;
+        //}
+
+
+        //if (strPANNoEmployee == "" || strPANNoEmployee == null) {
+        //$("#strPANNoEmployee").next("span").remove();
+        //$("#strPANNoEmployee").after("<span style='color:Red'>PAN No. is required</span>");
+        //noerror = 0;
+        //}
+        //if ((strFileUploadPANNoEmployee == "" || strFileUploadPANNoEmployee == null) && (hidPANNoEmployee == "" || hidPANNoEmployee  == null)) {
+        //$("#strFileUploadPANNoEmployee").next("span").remove();
+        //$("#strFileUploadPANNoEmployee").after("<span style='color:Red'>PAN No. Document is required</span>");
+        //noerror = 0;
+        //}
+        //if (strAadharNoEmployee == "" || strAadharNoEmployee == null) {
+        //    $("#strAadharNoEmployee").next("span").remove();
+        //    $("#strAadharNoEmployee").after("<span style='color:Red'>Aadhar No. is required</span>");
+        //    noerror = 0;
+        //}
+        //if ((strFileUploadAadharNoEmployee == "" || strFileUploadAadharNoEmployee == null) && (hidAadharNoEmployee == "" || hidAadharNoEmployee == null)) {
+        //    $("#strFileUploadAadharNoEmployee").next("span").remove();
+        //    $("#strFileUploadAadharNoEmployee").after("<span style='color:Red'>Aadhar No. Document is required</span>");
+        //    noerror = 0;
+        //}
+
+        //if ((strFileUploadImageEmployee == "" || strFileUploadImageEmployee == null) && (hidImageEmployee == "" || hidImageEmployee == null)) {
+        //    $("#strFileUploadImageEmployee").next("span").remove();
+        //    $("#strFileUploadImageEmployee").after("<span style='color:Red'>Image Upload is required</span>");
+        //    noerror = 0;
+        //}
+
+        if (strPresentAddress == "" || strPresentAddress == null) {
+        $("#strPresentAddress").next("span").remove();
+        $("#strPresentAddress").after("<span style='color:Red'>Present Address is required</span>");
+        noerror = 0;
+        }
+        if (strPermanentAddress == "" || strPermanentAddress == null) {
+        $("#strPermanentAddress").next("span").remove();
+        $("#strPermanentAddress").after("<span style='color:Red'>Permanent Address is required</span>");
+        noerror = 0;
+        }
+        if ((strFileUploadCancelledCheque == "" || strFileUploadCancelledCheque == null) && (hidCancelledCheque == "" || hidCancelledCheque  == null)) {
+        $("#strFileUploadCancelledCheque").next("span").remove();
+        $("#strFileUploadCancelledCheque").after("<span style='color:Red'>Cancelled Cheque Upload is required</span>");
+        noerror = 0;
+        }
+//        if ((strFileUploadECSMandate == "" || strFileUploadECSMandate == null) && (hidECSMandate == "" || hidECSMandate  == null)) {
+//        $("#strFileUploadECSMandate").next("span").remove();
+//        $("#strFileUploadECSMandate").after("<span style='color:Red'>ECS Mandate Document is required</span>");
+//        noerror = 0;
+//        }
+        if (strAccountHolderName == "" || strAccountHolderName == null) {
+        $("#strAccountHolderName").next("span").remove();
+        $("#strAccountHolderName").after("<span style='color:Red'>Account Holder Name is required</span>");
+        noerror = 0;
+        }
+        if (strBankName == "" || strBankName == null) {
+        $("#strBankName").next("span").remove();
+        $("#strBankName").after("<span style='color:Red'>Bank Nameis required</span>");
+        noerror = 0;
+        }
+        if (strIFSCCode == "" || strIFSCCode == null) {
+        $("#strIFSCCode").next("span").remove();
+        $("#strIFSCCode").after("<span style='color:Red'>IFSC Code is required</span>");
+        noerror = 0;
+        }
+        if (strAccountNumber == "" || strAccountNumber == null) {
+        $("#strAccountNumber").next("span").remove();
+        $("#strAccountNumber").after("<span style='color:Red'>Account Number is required</span>");
+        noerror = 0;
+        }
+        if (strBankBranchAddresswithPIN == "" || strBankBranchAddresswithPIN == null) {
+        $("#strBankBranchAddresswithPIN").next("span").remove();
+        $("#strBankBranchAddresswithPIN").after("<span style='color:Red'>Bank Address with PIN is required</span>");
+        noerror = 0;
+        }
+        if (strNomineeName == "" || strNomineeName == null) {
+            $("#strNomineeName").next("span").remove();
+            $("#strNomineeName").after("<span style='color:Red'>Name of Nominee is required</span>");
+            noerror = 0;
+        }
+
+        //alert("NoError " + noerror);
+        if (noerror == 0) {
+        return false;
+        }
+        //Added Later
+        if (noerror == 1) {
+            if (confirm("Are you sure ?")) {
+
+                if ($('#tbl_mstExEmployeeProfileDetails')[0].checkValidity()) {
+                    return true;
+                }
+            }
+            else {
+                return false;
+            }
+        }
+       }
+</script>

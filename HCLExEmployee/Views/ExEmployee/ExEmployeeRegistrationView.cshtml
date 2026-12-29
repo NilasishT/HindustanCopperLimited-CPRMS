@@ -1,0 +1,1152 @@
+﻿@model HCLExEmployee.Models.tbl_mstExEmployeeProfileDetails
+@{
+    ViewBag.Title = "Ex-Employee Registration";
+    Layout = "~/Views/Shared/WebsitePage.cshtml";
+}
+<style>
+    a {
+        color: #6f3706;
+    }
+</style>
+
+@using (Html.BeginForm("ExEmployeeRegistration", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", @autocomplete = "off" }))
+{
+
+    @Html.AntiForgeryToken()
+
+    <div class="row" style="z-index: 1; position: relative">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-12" style="text-align: right">
+                        <span style="color: Red; font-size: 14px; padding-left: 65%">
+                            @*(*) Fields are Mandatory*@
+                        </span>
+                    </div>
+                    <fieldset>
+                        <legend><b><span style="color:#6f3706; font-size:24px; padding-left:40%">Ex-Employee Registration</span>   <span style="color:Red; font-size:14px; padding-left:20%"> (*) Fields are Mandatory </span></b></legend>
+                        <br />
+                        <br />
+                    </fieldset>
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #6f3706;">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Personal Information</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #6f3706">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Code <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+
+                                            @Html.TextBox("strEmployeeCode", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Office Name <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+                                            @Html.DropDownList("fk_OfficeMasterId", null, "--Select--", new { @class = "form-control", @disabled = "disabled" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Beneficiary Name
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strBeneficiaryName", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                            @*@Html.HiddenFor(model => model.pk_intEmployeeId)
+                @Html.HiddenFor(model => model.dtEntryDate)*@
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Designation<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strLastDesignation", null, new { @class = "form-control", @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Relation
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strRelation", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Sex
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strSex", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+
+                                    <label class="col-lg-4 control-label">
+                                        Date of Birth
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtDOB", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+
+                                    <label class="col-lg-4 control-label">
+                                        Age
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("intAge", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Age As on Date
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtAsOnDate", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Age Band
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+                                            @Html.TextBox("strAgeBand_Self", null, new { @class = "form-control", @readonly = "readonly" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Email<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strEmail", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        MobileNo. <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strMobile", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Ex-Employee Grade <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+
+                                            @Html.TextBox("strExEmployeeGrade", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #fff">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Primium Status<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.DropDownList("strPremiumStatus", new List<SelectListItem> {
+                                                                                          new SelectListItem {Text="NA",Value="NA"},
+                                                                                          new SelectListItem {Text="Not Interested",Value="Not Interested"},
+                                                                                          new SelectListItem {Text="Single",Value="Single"}
+                                                                                                                   }, "--Select--", new { @class = "form-control" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Spouse Beneficiary Name
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strBeneficiaryName_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                            @*@Html.HiddenFor(model => model.pk_intEmployeeId)
+                @Html.HiddenFor(model => model.dtEntryDate)*@
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Relation
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strRelation_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Sex
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strSex_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+
+                                    <label class="col-lg-4 control-label">
+                                        Date of Birth
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtDOB_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+
+                                    <label class="col-lg-4 control-label">
+                                        Age
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("intAge_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Age As on Date
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtAsOnDate_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Spouse Age Band
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6" style="padding-top: 1%">
+                                            @Html.TextBox("strAgeBand_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Email<span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("strEmail_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        MobileNo. <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+
+                                            @Html.TextBox("strMobile_Spouse", null, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #6f3706">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Personal Details</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #6f3706">
+                                <fieldset>
+                                 <label class="col-lg-4 control-label">
+                                        Date of Retirement <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBox("dtRetirementDate", null, new { @class = "form-control", @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Service Certificate Upload<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            <input type="file" name="strFileUploadservicecertificate" contenteditable="false"
+                                                   id="strFileUploadservicecertificate" class="form-control" />
+
+                                            @if (Model.strFileUploadservicecertificate != null && Model.strFileUploadservicecertificate != "")
+                                            {
+                                                <span class="text"><a href=@Model.strFileUploadservicecertificate.Replace("~", "../..") target="_blank">View Service Certificate</a>  </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Life Certificate Upload <span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            <input type="file" name="strFileUploadLifeCertificate" contenteditable="false"
+                                                   id="strFileUploadLifeCertificate" class="form-control" />
+                                            @if (Model.strFileUploadLifeCertificate != null && Model.strFileUploadLifeCertificate != "")
+                                            {
+                                                <span class="text"> <a href=@Model.strFileUploadLifeCertificate.Replace("~", "../..") target="_blank">View Life Certificate</a> </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Death Certificate Upload of Ex-Employee(If Any)
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+
+                                            <input type="file" name="strFileUploadDeathCertificateofEmployee" contenteditable="false"
+                                                   id="strFileUploadDeathCertificateofEmployee" class="form-control" />
+                                            @if (Model.strFileUploadDeathCertificateofEmployee != null && Model.strFileUploadDeathCertificateofEmployee != "")
+                                            {
+                                                <span class="text"><a href=@Model.strFileUploadDeathCertificateofEmployee.Replace("~", "../..") target="_blank">View Death Certificate</a>  </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Death Certificate Upload of Spouse(If Any)
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+
+                                            <input type="file" name="strFileUploadDeathCertificateofSpouse" contenteditable="false"
+                                                   id="strFileUploadDeathCertificateofSpouse" class="form-control" />
+                                            @if (Model.strFileUploadDeathCertificateofSpouse != null && Model.strFileUploadDeathCertificateofSpouse != "")
+                                            {
+                                                <span class="text"><a href=@Model.strFileUploadDeathCertificateofSpouse.Replace("~", "../..") target="_blank">View Death Certificate</a>  </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        PAN No.of Ex-Employee <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBoxFor(model => model.strPANNoEmployee, null, new { @class = "form-control", @readonly = "readonly" })
+                                            @Html.ValidationMessageFor(model => model.strPANNoEmployee, null, new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        PAN Card of Ex-Employee Upload <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+
+                                            <input type="file" name="strFileUploadPANNoEmployee" contenteditable="false"
+                                                   id="strFileUploadPANNoEmployee" class="form-control" />
+                                            @if (Model.strFileUploadPANNoEmployee != null && Model.strFileUploadPANNoEmployee != "")
+                                            {
+                                                <span class="text">  <a href=@Model.strFileUploadPANNoEmployee.Replace("~", "../..") target="_blank">View PAN No.Document</a></span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+
+                                    <label class="col-lg-4 control-label">
+                                        Aadhar No. of Ex-Employee <span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBoxFor(model => model.strAadharNoEmployee, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Aadhar Card of Ex-Employee Upload<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            <input type="file" name="strFileUploadAadharNoEmployee" contenteditable="false"
+                                                   id="strFileUploadAadharNoEmployee" class="form-control" />
+                                            @if (Model.strFileUploadAadharNoEmployee != null && Model.strFileUploadAadharNoEmployee != "")
+                                            {<span class="text"><a href=@Model.strFileUploadAadharNoEmployee.Replace("~", "../..") target="_blank">View Aadhar Document</a> </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-4 control-label">
+                                    PAN No. of Beneficiary<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        @Html.TextBoxFor(model => model.strPANNoBeneficiary, null, new { @class = "form-control", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(model => model.strPANNoBeneficiary, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    PAN Card of Beneficiary Upload<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        <input type="file" name="strFileUploadPANNoBeneficiary" contenteditable="false"
+                                               id="strFileUploadPANNoBeneficiary" class="form-control" />
+                                        @if (Model.strFileUploadPANNoBeneficiary != null && Model.strFileUploadPANNoBeneficiary != "")
+                                        {
+                                            <span class="text">  <a href=@Model.strFileUploadPANNoBeneficiary.Replace("~", "../..") target="_blank">View PAN No.Document</a></span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+
+
+
+
+
+
+
+
+
+                                <label class="col-lg-4 control-label">
+                                    Aadhar No. of Beneficiary<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        @Html.TextBoxFor(model => model.strAadharNoBeneficiary, null, new { @class = "form-control", @readonly = "readonly" })
+
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Aadhar Card of Beneficiary Upload <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        <input type="file" name="strFileUploadAadharNoBeneficiary" contenteditable="false"
+                                               id="strFileUploadAadharNoBeneficiary" class="form-control" />
+                                        @if (Model.strFileUploadAadharNoBeneficiary != null && Model.strFileUploadAadharNoBeneficiary != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadAadharNoBeneficiary.Replace("~", "../..") target="_blank">View Aadhar Document</a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Ex-Employee Image Upload <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        <input type="file" name="strFileUploadImageEmployee" contenteditable="false"
+                                               id="strFileUploadImageEmployee" class="form-control" />
+                                        @if (Model.strFileUploadImageEmployee != null && Model.strFileUploadImageEmployee != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadImageEmployee.Replace("~", "../..") target="_blank">View Ex-Employee Photo</a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Beneficiary Image Upload<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+
+                                        <input type="file" name="strFileUploadImageBeneficiary" contenteditable="false"
+                                               id="strFileUploadImageBeneficiary" class="form-control" />
+                                        @if (Model.strFileUploadImageBeneficiary != null && Model.strFileUploadImageBeneficiary != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadImageBeneficiary.Replace("~", "../..") target="_blank">View Spouse Photo</a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                 <label class="col-lg-4 control-label">
+                                        Beneficiary Life Certificate Upload <span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            <input type="file" name="strFileUploadLifeCertificateBeneficiary" contenteditable="false"
+                                                   id="strFileUploadLifeCertificateBeneficiary" class="form-control" />
+                                            @if (Model.strFileUploadLifeCertificateBeneficiary != null && Model.strFileUploadLifeCertificateBeneficiary != "")
+                                            {
+                                                <span class="text"> <a href=@Model.strFileUploadLifeCertificateBeneficiary.Replace("~", "../..") target="_blank">View Life Certificate</a> </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+                                <label class="col-lg-4 control-label">
+                                    Cancelled Cheque Upload<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <input type="file" name="strFileUploadCancelledCheque" contenteditable="false"
+                                               id="strFileUploadCancelledCheque" class="form-control" />
+                                        @if (Model.strFileUploadCancelledCheque != null && Model.strFileUploadCancelledCheque != "")
+                                        {
+                                            <span class="text"><a href="@Model.strFileUploadCancelledCheque.Replace("~","/")" target="_blank"> View Cancelled Cheque Document</a></span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+                                @*<label class="col-lg-4 control-label">
+                                    ECS Mandate Upload<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <input type="file" name="strFileUploadECSMandate" contenteditable="false"
+                                               id="strFileUploadECSMandate" class="form-control" />
+                                        @if (Model.strFileUploadECSMandate != null && Model.strFileUploadECSMandate != "")
+                                        {
+                                            <span class="text"><a href="@Model.strFileUploadECSMandate.Replace("~","/")" target="_blank"> View ECS Mandate Certificate</a></span>
+                                        }
+                                    </div>
+                                </div>*@
+                                @*<label class="col-lg-4 control-label">
+                                    Year of Seperation(If Any)
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                        @Html.TextBoxFor(model => model.dtYearOfSeparation, null, new { @class = "form-control date", @readonly = "readonly" })
+
+                                    </div>
+                                </div>*@
+
+
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #6f3706">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Address Details</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #6f3706">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Present Address<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextAreaFor(model => model.strPresentAddress, new { @class = "form-control", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+                                    <!--<label class="col-lg-4 control-label">
+                                        State<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.DropDownList("strState", null, "Select", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strState, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        District<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.TextBoxFor(model => model.strDistrict, null, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strDistrict, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Post Office <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.TextBoxFor(model => model.strNearestPostOffice, null, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strNearestPostOffice, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Police Station <span style="color: Red">(*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.TextBoxFor(model => model.strNearestPoliceStation, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strNearestPoliceStation, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        PIN<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.TextBoxFor(model => model.strPin, null, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strPin, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Telephone No.(With STD/ISD Code)
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                    @*@Html.TextBoxFor(model => model.strTelephone, null, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.strTelephone, null, new { @class = "text-danger" })*@
+                                    <!--</div>
+                                    </div>-->
+
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-4 control-label">
+                                    Permanent Address <span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextAreaFor(model => model.strPermanentAddress, new { @class = "form-control", @readonly = "readonly" })
+
+                                        <label>
+                                            <input type="radio" name="SameF" id="SameF" runat="server" />Same As Present
+                                            Address
+                                        </label>
+                                    </div>
+                                </div>
+                                <!--<label class="col-lg-4 control-label">
+                                    State<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.DropDownList("strPermanentState", null, "Select", new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    District<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentDistrict, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Post Office <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentNearestPostOffice, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Police Station <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentNearestPoliceStation, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    PIN<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentPinCode, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Telephone No.(With STD/ISD Code)
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentTelephoneNo, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <div class="joint">
+                                    <label class="col-lg-4 control-label">
+                                        Address as per photo id(2nd Applicant)<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">-->
+                                @*@Html.TextAreaFor(model => model.strPermanentAddress2, new { @class = "form-control" })*@
+
+                                <!--<label>
+                                            <input type="radio" name="SameF2" id="SameF2" runat="server" />Same As Correspondence
+                                            Address
+                                        </label>
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    State(2nd Applicant)<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.DropDownList("strPermanentState2", null, "Select", new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    District(2nd Applicant)<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentDistrict2, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Post Office(2nd Applicant) <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentNearestPostOffice2, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Police Station (2nd Applicant) <span style="color: Red">(*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentNearestPoliceStation2, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    PIN(2nd Applicant)<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentPinCode2, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Telephone No.(With STD/ISD Code)(2nd Applicant)
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">-->
+                                @*@Html.TextBoxFor(model => model.strPermanentTelephoneNo2, null, new { @class = "form-control" })*@
+
+                                <!--</div>
+                                    </div>
+                                </div>-->
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; color: #6f3706; margin: 8px; border: solid 1px #6f3706">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size: medium">
+                                        <b>Details of Bank A/c.</b>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal" style="border-right: 1px solid #6f3706">
+                                <fieldset>
+                                    <label class="col-lg-4 control-label">
+                                        Account Holder Name<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBoxFor(model => model.strAccountHolderName, new { @class = "form-control", @readonly = "readonly" })
+                                            @Html.ValidationMessageFor(model => model.strAccountHolderName, null, new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        Name of the Bank<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBoxFor(model => model.strBankName, new { @class = "form-control", @readonly = "readonly" })
+                                            @Html.ValidationMessageFor(model => model.strBankName, null, new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <label class="col-lg-4 control-label">
+                                        IFS Code<span style="color: Red"> (*)</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @Html.TextBoxFor(model => model.strIFSCCode, new { @class = "form-control", @readonly = "readonly" })
+                                            @Html.ValidationMessageFor(model => model.strIFSCCode, null, new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-4 control-label">
+                                    Account No<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strAccountNumber, new { @class = "form-control", @readonly = "readonly" })
+                                        @*<span style="color: red; font-weight: bold">[First/ sole applicant's A/C No. Only allowes]</span>*@
+                                        @Html.ValidationMessageFor(model => model.strAccountNumber, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Branch Address with PIN code<span style="color: Red"> (*)</span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @Html.TextBoxFor(model => model.strBankBranchAddresswithPIN, new { @class = "form-control", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(model => model.strBankBranchAddresswithPIN, null, new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12" style="border-top: 1px solid #6f3706">
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div class="col-lg-10 col-lg-offset-5">
+                                @if (Model.pk_intEmployeeId == 0)
+                                {
+                                    <button type="submit" class="btn btn-primary" value="Submit" name="strSubmit" id="Submit" onclick="return error()">
+                                        Save
+                                    </button>
+                                }
+                                <button type="button" class="btn btn-primary" onclick="location.href = '../ExEmployee/Dashboard';"
+                                        value="Submit" name="strSubmit">
+                                    Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="padding-top: 10px">
+                        <div class="form-group">
+                            <div style="color: Red; text-align: center; font-size: 16px">@ViewBag.Message</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            var aa = "@ViewBag.Message";
+            alert(aa);
+        };
+    </script>
+}
+<script type="text/javascript">
+    //SameAddress
+    $('#SameF').click(function () {
+       // alert("in");
+        if (this.checked) {
+            var strPresentAddress = $("#strPresentAddress").val();
+            $("#strPermanentAddress").val(strPresentAddress);
+        }
+
+        else {
+            $("#strPermanentAddress").val("");
+        }
+    });
+
+    $('#strEmployeeCode').change(function () {
+        var strEmployeeCode = $('#strEmployeeCode').val();
+       // alert(strEmployeeCode);
+        if (strEmployeeCode != "") {
+            $.ajax({
+                type: 'POST',
+                dataType: 'json',
+                url: '../ExEmployee/ExEmployeeDetailsbyEmpCode',
+                data: { 'strEmployeeCode': strEmployeeCode },
+                success: function (Data) {
+                    if (Object.keys(Data).length > 0 ) {
+                        //alert(Object.keys(Data).length);
+                        console.log(Data);
+                        //alert(Data);
+
+                        if (Data.Data !== null) {
+                            $.each(Data, function (result) {
+                                //if (result != null) {
+
+                                $.each(this, function (index, itemdata) {
+                                    var pattern = /Date\(([^)]+)\)/;
+                                    var strOfficeCode_Self = this.strOfficeCode_Self;
+                                    var strBeneficiaryName_Self = this.strBeneficiaryName_Self;
+                                    var strSex_Self = this.strSex_Self;
+                                    var age_Self = this.intAge_Self;
+                                    var strRelation_Self = this.strRelation_Self;
+                                    var strExEmployeeGrade_Self = this.strExEmployeeGrade_Self;
+                                    var strMobile_Self = this.strMobile_Self;
+                                    var strEmail_Self = this.strEmail_Self;
+                                    var strAgeBand_Self = this.strAgeBand_Self;
+
+                                    var resultsSelf = pattern.exec(this.dtDOB_Self);
+                                    var dt = new Date(parseFloat(resultsSelf[1]));
+                                    var dtDOB_Self = dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+                                    
+                                    var resultsSelf = pattern.exec(this.dtRetirementDate_Self);
+                                    var dt = new Date(parseFloat(resultsSelf[1]));
+                                    var dtRetirementDate_Self = dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+
+                                    var ageAsOn_Self = pattern.exec(this.dtAsOnDate_Self);
+                                    var dtasonDate = new Date(parseFloat(ageAsOn_Self[1]));
+                                    var ageOnDate_Self = dtasonDate.getDate() + "/" + (dtasonDate.getMonth() + 1) + "/" + dtasonDate.getFullYear();
+
+
+
+                                    $('#strBeneficiaryName').val(strBeneficiaryName_Self);
+                                    $('#strOfficeCode').val(strOfficeCode_Self);
+                                    $('#strSex').val(strSex_Self);
+                                    $('#dtDOB').val(dtDOB_Self);
+                                    $('#dtRetirementDate').val(dtRetirementDate_Self);
+                                    $('#strRelation').val(strRelation_Self);
+                                    $('#strExEmployeeGrade').val(strExEmployeeGrade_Self);
+                                    $('#intAge').val(age_Self);
+                                    $('#dtAsOnDate').val(ageOnDate_Self);
+                                    $('#strMobile').val(strMobile_Self);
+                                    $('#strEmail').val(strEmail_Self);
+                                    $('#strAgeBand_Self').val(strAgeBand_Self);
+
+
+
+
+
+                                    var strOfficeCode_Spouse = this.strOfficeCode_Spouse;
+                                    var strBeneficiaryName_Spouse = this.strBeneficiaryName_Spouse;
+                                    var strSex_Spouse = this.strSex_Spouse;
+
+                                    var resultsSpouse = pattern.exec(this.dtDOB_Spouse);
+                                    var dtspouse = new Date(parseFloat(resultsSpouse[1]));
+                                    var dtDOB_Spouse = dtspouse.getDate() + "/" + (dtspouse.getMonth() + 1) + "/" + dtspouse.getFullYear();
+
+
+                                    var age_Spouse = this.intAge_Spouse;
+
+                                    var ageAsOn_Spouse = pattern.exec(this.dtAsOnDate_Spouse);
+                                    var dtasonDate_Spouse = new Date(parseFloat(ageAsOn_Spouse[1]));
+                                    var ageOnDate_Spouse = dtasonDate_Spouse.getDate() + "/" + (dtasonDate_Spouse.getMonth() + 1) + "/" + dtasonDate_Spouse.getFullYear();
+
+                                    var strRelation_Spouse = this.strRelation_Spouse;
+                                    var strExEmployeeGrade_Spouse = this.strExEmployeeGrade_Spouse;
+                                    var strMobile_Spouse = this.strMobile_Spouse;
+                                    var strEmail_Spouse = this.strEmail_Spouse;
+                                    var strAgeBand_Spouse = this.strAgeBand_Spouse;
+
+                                    $('#strOfficeCode_Spouse').val(strOfficeCode_Spouse);
+                                    $('#strBeneficiaryName_Spouse').val(strBeneficiaryName_Spouse);
+                                    $('#strSex_Spouse').val(strSex_Spouse);
+                                    $('#dtDOB_Spouse').val(dtDOB_Spouse);
+                                    $('#strRelation_Spouse').val(strRelation_Spouse);
+                                    $('#strExEmployeeGrade_Spouse').val(strExEmployeeGrade_Spouse);
+                                    $('#intAge_Spouse').val(age_Spouse);
+                                    $('#dtAsOnDate_Spouse').val(ageOnDate_Spouse);
+                                    $('#strMobile_Spouse').val(strMobile_Spouse);
+                                    $('#strEmail_Spouse').val(strEmail_Spouse);
+                                    $('#strAgeBand_Spouse').val(strAgeBand_Spouse);
+
+
+                                });
+                            });
+                        }
+                        else {
+                          alert("This EmployeeCode is not found, please enter your all information ");
+                            window.location.href = "/ExEmployee/Dashboard";
+
+                        }
+                    }
+                },
+                error: function () {
+                    alert("Error");
+                }
+            });
+        }
+        else {
+            $('#strBeneficiaryName').val('');
+            $('#strOfficeCode').val('');
+            $('#strSex').val('');;
+            $('#dtDOB').val('');
+            $('#dtRetirementDate').val('');
+            $('#strRelation').val('');
+            $('#strExEmployeeGrade').val('');
+            $('#intAge').val('');
+            $('#dtAsOnDate').val('');
+            $('#strMobile').val('');
+            $('#strEmail').val('');
+
+            $('#strOfficeCode_Spouse').val('');
+            $('#strBeneficiaryName_Spouse').val('');
+            $('#strSex_Spouse').val('');
+            $('#dtDOB_Spouse').val('');
+            $('#strRelation_Spouse').val('');
+            $('#strExEmployeeGrade_Spouse').val('');
+            $('#intAge_Spouse').val('');
+            $('#dtAsOnDate_Spouse').val('');
+            $('#strMobile_Spouse').val('');
+            $('#strEmail_Spouse').val('');
+            $('#fk_OfficeMasterId').prop('selectedIndex', 0);
+            @*@Html.DropDownList("fk_OfficeMasterId", null, "--Select--", new { @class = "form-control" })*@
+
+        }
+
+    });
+
+    function DateDiff(date1, date2) {
+        var DMY = date1.split('/'); //splits the date string by '/' and stores in a array.
+        var DMY1 = date2.split('/');
+
+        var day = DMY[0];
+        var month = DMY[1];
+        var year = DMY[2];
+
+        var day1 = DMY1[0];
+        var month1 = DMY1[1];
+        var year1 = DMY1[2];
+
+        var dateTemp1 = new Date(year, (parseInt(month) - 1), day);
+        var dateTemp2 = new Date(year1, (parseInt(month1) - 1), day1);
+        var Days = Math.ceil(((dateTemp2.getTime() - dateTemp1.getTime()) / (1000 * 60 * 60 * 24)));
+        return Days + 1;
+
+    }
+
+    $("#dtDOB").change(function () {
+        var fromDate = this.value;
+        var toDate = "01-01-2024";
+        var x = DateDiff(fromDate.toString().replace('-', '/').replace('-', '/'), toDate.toString().replace('-', '/').replace('-', '/'));
+        var y = 365;
+        var y2 = 30;
+        var remainder = x % y;
+        var casio = remainder % y2;
+        year = (x - remainder) / y;
+        month = (remainder - casio) / y2;
+
+        $("#intAge").val(year);
+        //$("#AgeMonthdfs").val(month);
+    });
+
+    $("#dtDOB_Spouse").change(function () {
+        var fromDate = this.value;
+        var toDate = "01-01-2024";
+        var x = DateDiff(fromDate.toString().replace('-', '/').replace('-', '/'), toDate.toString().replace('-', '/').replace('-', '/'));
+        var y = 365;
+        var y2 = 30;
+        var remainder = x % y;
+        var casio = remainder % y2;
+        year = (x - remainder) / y;
+        month = (remainder - casio) / y2;
+
+        $("#intAge_Spouse").val(year);
+        //$("#AgeMonthdfs").val(month);
+    });
+</script>

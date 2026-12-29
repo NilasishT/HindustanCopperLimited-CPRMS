@@ -1,0 +1,133 @@
+﻿@model HCLExEmployee.Models.tbl_mstExEmployeeProfileDetails
+
+@{
+    ViewBag.Title = "Email Verification";
+    Layout = "~/Views/Shared/Applicant.cshtml";
+}
+
+
+<div class="col-lg-10">
+    <div class="well bs-component">
+
+        @using (Html.BeginForm("Verification", "ExEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", @autocomplete = "off" }))
+        {
+            @Html.AntiForgeryToken()
+        <fieldset>
+            <legend><b><span style="color: #6f3706; font-size: 24px; padding-left: 40%">Email Verification</span></b></legend>
+
+            @if (Model!= null && Model.strEmployeeName != "" && Model.strEmployeeName != null)
+            {
+                <div class="form-group">
+                    <label class="col-lg-4 control-label">Ex-Employee Name </label>
+                    <div class="col-lg-4">
+                     
+                        @Html.TextBoxFor(model => model.strEmployeeName, new { @class = "form-control", @readonly = "readonly" })                     
+                       
+                        @Html.HiddenFor(model => model.pk_intEmployeeId)
+
+                        @*@Html.HiddenFor(model => model.strName)
+                    @Html.HiddenFor(model => model.strPassword)
+                    @Html.HiddenFor(model => model.strPANNo)
+                    @Html.HiddenFor(model => model.strVoterCardIdNo)
+                    @Html.HiddenFor(model => model.strAadharNo)
+                    @Html.HiddenFor(model => model.strPassportNumber)
+                    @Html.HiddenFor(model => model.strNRIOCI)
+                    @Html.HiddenFor(model => model.strOCICardNo)*@
+                    </div>
+                </div>
+            }
+          else
+            { 
+                <div class="form-group">
+                    <label class="col-lg-4 control-label">Spouse Name </label>
+                    <div class="col-lg-4">
+                        @Html.TextBoxFor(model => model.strSpouseName, new { @class = "form-control", @readonly = "readonly" })
+                        @Html.HiddenFor(model => model.pk_intEmployeeId)
+
+                    </div>
+                </div>
+            }
+
+            <div class="form-group">
+                <label class="col-lg-4 control-label">Email ID</label>
+                <div class="col-lg-4">
+                    @Html.TextBoxFor(model => model.strEmail, new { @class = "form-control", @readonly = "readonly" })
+                   
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                <label class="col-lg-4 control-label">Email OTP </label>
+                <div class="col-lg-4">
+                    @Html.TextBox("strEmailOTPValue", null, new { @class = "form-control" })
+                </div>
+            </div>
+
+            @*Captcha*@
+                     <div class="form-group">     
+                      <label class="col-lg-4 control-label"></label>
+                      <div class="col-lg-3" style="font-size:20px;">
+                      <label id="CaptchaQuery"> @HttpContext.Current.Session["query"].ToString()  = ? </label><br />
+                      <input type="text" placeholder="Answer" name="answer" class="form-control" required="" autocomplete="off"/>
+                      <p><a style="cursor:pointer" title="Click for a new shape" id="ReCaptcha"> <img style="width:20%; height:10%; margin:0; padding:0" src="@Url.Content("~/Content/images/reCAPTCHA.gif")"/></a></p>
+                     </div>                                            
+                        </div>
+                        @*Captcha*@
+
+
+
+
+            <div class="form-group">
+                <div class="col-lg-6 col-lg-offset-5">
+                    <button type="submit" class="btn btn-primary" name="strBtn" value="Submit">Submit</button>
+                    <button type="submit" class="btn btn-primary" name="strBtn" value="Resend">Resend</button>
+
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-lg-6 col-lg-offset-3">
+
+                    <div style="color:Red; text-align: center; font-size: 16px">@ViewBag.Message</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-lg-6 col-lg-offset-3">
+
+                    <div style="color: #6f3706; text-align: center; font-size: 16px">@ViewBag.Message1</div>
+                </div>
+            </div>
+        </fieldset>
+        }
+
+    </div>
+</div>
+
+
+
+ @*ReCaptcha*@
+    <script type="text/javascript">
+        $("#ReCaptcha").click(function () {
+
+            $.ajax({
+                type: 'POST',
+                dataType: 'json',
+                url: 'https://hindustancopper.com/cprms/ExEmployee/ReCaptcha',
+                success: function (result) {
+                    $("#CaptchaQuery").html(result);
+
+                },
+                error: function () {
+                }
+            });
+
+
+        });
+
+</script>
+@*ReCaptcha*@
+
+
+

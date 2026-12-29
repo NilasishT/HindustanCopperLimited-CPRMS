@@ -1,0 +1,713 @@
+﻿
+@model HCLExEmployee.Models.VW_ExEmployeeBeneficiary
+@{
+    ViewBag.Title = "Employee Details by EmployeeCode";
+    Layout = "~/Views/Shared/Applicant.cshtml";
+}
+
+
+<style>
+    .text {
+        display: block;
+        width: 100%;
+        padding: 4px 12px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.44;
+        text-align: left;
+    }
+
+    a {
+        color: blue;
+    }
+
+    .form-group {
+        margin-bottom: 0px;
+    }
+
+    .col-lg-12 {
+        border: 1px solid black;
+        margin: 8px 0px 20px 0px;
+    }
+
+    .form-horizontal {
+        margin: 8px 0px 20px 0px;
+    }
+    .col-lg-6 {
+      font-size:15px;
+    }
+</style>
+@using (Html.BeginForm("EmployeeDetailsbyEmployeeCode", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+
+    @Html.AntiForgeryToken()
+
+    <div class="row" style=" z-index: 1; position: relative " id="print">
+        <div class="col-md-12">
+            <div class="row">
+
+
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; margin: 8px; color: #6f3706;">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size:x-large;border: 9px; border-block-color: #6f3706;"><b>Applied Details</b></label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align:center">
+                        <div class="form-horizontal">
+                            <fieldset style="border:12px;">
+                                <label class="col-lg-6 control-label">Ex-Employee Code</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.DisplayFor(x => x.strEmployeeCode)</span>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </div>
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-6 control-label">Office Code</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.DisplayFor(x => x.strOfficeCode) </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        @*<div class="form-horizontal">
+                    <fieldset>
+                        <label class="col-lg-6 control-label">Office Grade</label>
+                        <div class="form-group">
+                            <div class="col-lg-4">
+                                <span class="text"> @Html.Display("strOfficeCode") </span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                </div>*@
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-6 control-label">Ex-Employee Grade</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.DisplayFor(x => x.strExEmployeeGrade) </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-6 control-label">Last Designation</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.DisplayFor(x => x.strLastDesignation) </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-6 control-label">Single Premium Status</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.DisplayFor(x => x.strPremiumStatus) </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label class="col-lg-6 control-label"> Premium Payment Opt Date</label>
+                                <div class="form-group">
+                                    <div class="col-lg-4">
+                                        <span class="text"> @Html.Display("dtPaymentOptDate") </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                @if ((Model != null && Model.strPremiumStatus == "Both Self and Spouse") || Model != null && Model.strPremiumStatus == "Single Premium( Self Only)")
+                { 
+               
+                    <div class="col-lg-12" style="border: 1px solid black">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; margin: 4px; color: #6f3706;">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size:20px;"><b>Personal Information of Ex-Employee</b></label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal">
+
+                                <fieldset style="padding-left:130px;">
+                                    @foreach (var item in ViewBag.ExEmployeeDetails)
+                                    {
+                                        <label class="col-lg-4 control-label">Beneficiary Name:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text"> @item.strBeneficiaryName</span>
+                                                @*@Html.HiddenFor(model => model.fk_CandidateId)*@
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label"> Date of Birth:</label>
+
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">@item.dtDOB </span>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-lg-4 control-label"> Age:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text"> @item.intAge</span>
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label"> Age as on Date:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">  @item.dtAsOnDate</span>
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label"> Email ID:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">  @item.strEmail  </span>
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">Mobile No.:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text"> @item.strMobile</span>
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label"> Gender:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">  @item.strSex</span>
+                                            </div>
+                                        </div>
+                                        <label class="col-lg-4 control-label">Relation:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">  @item.strRelation</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <label class="col-lg-4 control-label">Date of Retirement:</label>
+                                        <div class="form-group">
+                                            <div class="col-lg-6">
+                                                <span class="text">  @item.dtRetirementDate</span>
+                                            </div>
+                                        </div>
+                                    }
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="col-lg-4 control-label">Service Cerificate:</label>
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadservicecertificate != null && Model.strFileUploadservicecertificate != "")
+                                        {
+                                            <span class="text"> <a href=@Model.strFileUploadservicecertificate.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height:40px;width:40px;" /></a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">Life Certificate:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadLifeCertificate != null && Model.strFileUploadLifeCertificate != "")
+                                        {
+                                            <span class="text"> <a href=@Model.strFileUploadLifeCertificate.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">PAN No.:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <span class="text">  @Html.DisplayFor(model => model.strPANNoEmployee)</span>
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label"> PAN Card Document:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadPANNoEmployee != null && Model.strFileUploadPANNoEmployee != "")
+                                        {
+                                            <span class="text">  <a href=@Model.strFileUploadPANNoEmployee.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a></span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+
+                                <label class="col-lg-4 control-label">Aadhar No.:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <span class="text">  @Html.DisplayFor(model => model.strAadharNoEmployee)</span>
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">
+                                    Aadhar No.Document:<span style="color:Red">
+                                    </span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadAadharNoEmployee != null && Model.strFileUploadAadharNoEmployee != "")
+                                        {<span class="text"><a href=@Model.strFileUploadAadharNoEmployee.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+
+                                <label class="col-lg-4 control-label">Image of Ex-Employee:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadImageEmployee != null && Model.strFileUploadImageEmployee != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadImageEmployee.Replace("~", "../..") target="_blank"><img src="~/Content/images/EmpIcon.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+
+                                <label class="col-lg-4 control-label">
+                                    Death Certificate(If Any):<span style="color:Red">
+                                    </span>
+                                </label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadDeathCertificateofEmployee != null && Model.strFileUploadDeathCertificateofEmployee != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadDeathCertificateofEmployee.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                        </div>
+                    </div>
+                }
+
+                @*Spouse Details *@
+                @if ((Model != null && Model.strPremiumStatus == "Both Self and Spouse") || Model != null && Model.strPremiumStatus == "Single Premium( Spouse Only)")
+                {
+                    <div class="col-lg-12">
+                        <div class="well bs-component" style="text-align: center; padding: 4px; margin: 8px; color: #6f3706;">
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <label style="font-size:20px;"><b> Personal Information of Spouse</b></label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="well bs-component">
+                            <div class="form-horizontal">
+                                @if (ViewBag.ExSpouseDetails != null)
+                                {
+                                    <fieldset style="padding-left:130px;">
+                                        @foreach (var item in ViewBag.ExSpouseDetails)
+                                        {
+                                            <label class="col-lg-4 control-label">Beneficiary Name:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text"> @item.strBeneficiaryName</span>
+                                                    @*@Html.HiddenFor(model => model.fk_CandidateId)*@
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label"> Date of Birth:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text">@item.dtDOB</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label"> Age:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text"> @item.intAge</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label"> Age as on Date:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text">  @item.dtAsOnDate</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label"> Email ID:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text">  @item.strEmail</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label">Mobile No.:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text"> @item.strMobile</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label"> Gender:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text">  @item.strSex</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label">Relation:</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    <span class="text">  @item.strRelation</span>
+                                                </div>
+                                            </div>
+                                            <label class="col-lg-4 control-label">Year of Separation(If Any):</label>
+                                            <div class="form-group">
+                                                <div class="col-lg-6">
+                                                    @if (Model != null && Model.intYearOfSeparation != null && Model.intYearOfSeparation.HasValue)
+                                                    {
+                                                        <span class="text">  @Model.intYearOfSeparation</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text">NA</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </fieldset>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <div class="form-group">
+                                    @*<label class="col-lg-4 control-label">Service Cerificate</label>
+                            <div class="col-lg-6">
+                                <span class="text"><a href=@Model.strFileUploadservicecertificate.Replace("~", "../..") target="_blank">View Service Certificate</a> </span>
+
+                            </div>*@
+                                </div>
+                                @* <label class="col-lg-4 control-label">Life Certificate:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadLifeCertificateBeneficiary != null && Model.strFileUploadLifeCertificateBeneficiary != "")
+                                        {
+                                            <span class="text"> <a href=@Model.strFileUploadLifeCertificateBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>*@
+                                <label class="col-lg-4 control-label">PAN No.:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <span class="text">  @Html.DisplayFor(model => model.strPANNoBeneficiary)</span>
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">PAN Card Document:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadPANNoBeneficiary != null && Model.strFileUploadPANNoBeneficiary != "")
+                                        {
+                                            <span class="text">  <a href=@Model.strFileUploadPANNoBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a></span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">Aadhar No.:<span style="color:Red"></span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <span class="text">  @Html.DisplayFor(model => model.strAadharNoBeneficiary)</span>
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">Aadhar Card Document:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadAadharNoBeneficiary != null && Model.strFileUploadAadharNoBeneficiary != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadAadharNoBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a> </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                                <label class="col-lg-4 control-label">Image of Spouse:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadImageBeneficiary != null && Model.strFileUploadImageBeneficiary != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadImageBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/SpouseIcon.png" style="height:40px;width:45px;" /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+                                <label class="col-lg-4 control-label">
+                                        Life Certificate Document: <span style="color: Red"> </span>
+                                    </label>
+                                    <div class="form-group">
+                                        <div class="col-lg-6">
+                                            @if (Model.strFileUploadLifeCertificateBeneficiary != null && Model.strFileUploadLifeCertificateBeneficiary != "")
+                                            {
+                                                <span class="text"> <a href=@Model.strFileUploadLifeCertificateBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height:40px;width:45px;" /></a>  </span>
+                                            }
+                                            else
+                                            {<span class="text">File not uploaded</span>}
+                                        </div>
+                                    </div>
+
+                                <label class="col-lg-4 control-label">Death Certificate(If Any):<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadDeathCertificateofSpouse != null && Model.strFileUploadDeathCertificateofSpouse != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadDeathCertificateofSpouse.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+
+                                @*<label class="col-lg-4 control-label">Life Certificate:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadLifeCertificateBeneficiary != null && Model.strFileUploadLifeCertificateBeneficiary != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadLifeCertificateBeneficiary.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>*@
+                            </fieldset>
+                        </div>
+                    </div>
+                }
+                @*///////////////////////////*@
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; margin: 8px; color: #6f3706;">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size:20px;"><b>Address Details</b> </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="well bs-component">
+                        <div class="form-horizontal">
+                            <fieldset style="padding-left:130px;">
+
+                                <label class="col-lg-4 control-label">Permanent Address:</label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        <span class="text">  @Html.DisplayFor(model => model.strPermanentAddress)</span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset style="padding-left:130px;">
+                            <label class="col-lg-4 control-label">Present Address:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strPresentAddress)</span>
+
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="well bs-component" style="text-align: center; padding: 4px; margin: 8px; color: #6f3706;">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                <label style="font-size:20px;"><b>Bank Account Details</b> </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset style="padding-left:130px;">
+                            <label class="col-lg-4 control-label">Account Holder Name:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strAccountHolderName)</span>
+                                </div>
+                            </div>
+                            <label class="col-lg-4 control-label">Name of the Bank:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strBankName)</span>
+                                </div>
+                            </div>
+                            <label class="col-lg-4 control-label">IFSC Code:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strIFSCCode)</span>
+                                </div>
+                            </div>
+
+                            <label class="col-lg-4 control-label">Branch Address with Pin code:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strBankBranchAddresswithPIN)</span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-horizontal">
+                        <fieldset>
+
+                            <label class="col-lg-4 control-label">Account No:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strAccountNumber)</span>
+                                </div>
+                            </div>
+
+                            @*<label class="col-lg-4 control-label">ECS Mandate Certificate:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @if (Model != null && Model.strFileUploadECSMandate != null && Model.strFileUploadECSMandate != "")
+                                    {
+                                        <span class="text"><a href="@Model.strFileUploadECSMandate.Replace("~", "/")" target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a></span>
+                                    }
+                                    else
+                                    {<span class="text">File not uploaded</span>}
+                                </div>
+                            </div>
+                            <label class="col-lg-4 control-label">Cancelled Cheque Upload:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    @if (Model != null && Model.strFileUploadCancelledCheque != null && Model.strFileUploadCancelledCheque != "")
+                                    {
+                                        <span class="text"><a href="@Model.strFileUploadCancelledCheque.Replace("~", "/")" target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a></span>
+                                    }
+                                    else
+                                    {<span class="text">File not uploaded</span>}
+                                </div>
+                            </div>*@
+
+
+                           @* <label class="col-lg-4 control-label">ECS Mandate Certificate:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadECSMandate != null && Model.strFileUploadECSMandate != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadECSMandate.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+*@
+
+
+                             <label class="col-lg-4 control-label">Cancelled Cheque Upload:<span style="color:Red"> </span></label>
+                                <div class="form-group">
+                                    <div class="col-lg-6">
+                                        @if (Model != null && Model.strFileUploadCancelledCheque != null && Model.strFileUploadCancelledCheque != "")
+                                        {
+                                            <span class="text"><a href=@Model.strFileUploadCancelledCheque.Replace("~", "../..") target="_blank"><img src="~/Content/images/documents.png" style="height: 40px; width: 40px; " /></a>  </span>
+                                        }
+                                        else
+                                        {<span class="text">File not uploaded</span>}
+                                    </div>
+                                </div>
+                            <label class="col-lg-4 control-label"> Nominee:</label>
+                            <div class="form-group">
+                                <div class="col-lg-6">
+                                    <span class="text">  @Html.DisplayFor(model => model.strNomineeName)</span>
+                                </div>
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="well bs-component">
+                        <div class="form-horizontal">
+                            <fieldset style="padding-left:130px;">
+                                <div class="form-group" style="padding-top:-7px; padding-bottom:50px">
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-lg-4 control-label" style="color: #6f3706; font-size:large;padding-top:20px; padding-bottom:20px;">Admin Remarks</label>
+                                    <div class="col-lg-4">
+                                        @Html.TextArea("strRemarks", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="form-group" style="padding:25px">
+                                    <div class="col-lg-8 col-lg-offset-4">
+                                        @if (Model.IsAdminApproved == true)
+                                        {
+                                            <button type="submit" class="btn btn-primary" disabled value="Approve" name="btnSubmit">Approve</button>
+
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-primary" value="Approve" name="btnSubmit">Approve</button>
+
+                                        }
+
+                                        @*<button type="submit" class="btn btn-primary" value="Reject" name="btnSubmit">Reject</button>*@
+                                        <button type="button" class="btn btn-primary" onclick="location.href = '../ExEmployeeInfoDetails';"
+                                                value="Submit" name="strSubmit">
+                                            Dashboard
+                                        </button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+                    window.onload = function () {
+                        var aa = "@ViewBag.Message";
+                        alert(aa);
+                        window.location.href = "../ExEmployeeInfoDetails";
+                    };
+    </script>
+}
